@@ -106,9 +106,9 @@ For worked examples of every method, see **[API_USAGE.md](https://datatreehouse.
 
 | Method | What it does |
 |---|---|
-| [`m.read(source, format=None, graph=None)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Reads Turtle, N-Triples, N-Quads, TriG, RDF/XML, JSON-LD, HDT or CIM/XML from a path, an object storage URL, bytes or a file-like object. N-Triples, N-Quads, RDF/XML and CIM/XML are parsed in parallel by default, Turtle with `parallel=True`. |
+| [`m.read(source, format=None, graph=None)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Reads Turtle, N-Triples, N-Quads, TriG, RDF/XML, JSON-LD, HDT, Jelly or CIM/XML from a path, an object storage URL, bytes or a file-like object. N-Triples, N-Quads, RDF/XML and CIM/XML are parsed in parallel by default, Turtle with `parallel=True`. |
 | [`m.reads(string, format)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Reads triples from a string. |
-| [`m.write(target, format, graph=None)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Writes Turtle (pretty-printed), N-Triples, N-Quads, TriG, RDF/XML, JSON-LD or HDT to a path, an object storage URL or a binary file-like object. For dataset formats, `graph` can be a list of graphs. |
+| [`m.write(target, format, graph=None)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Writes Turtle (pretty-printed), N-Triples, N-Quads, TriG, RDF/XML, JSON-LD, HDT or Jelly to a path, an object storage URL or a binary file-like object. For dataset formats, `graph` can be a list of graphs. |
 | [`m.writes(format)`](https://datatreehouse.github.io/fastrdf/usage.html#bytes-and-file-like-objects), [`m.write_bytes(format)`](https://datatreehouse.github.io/fastrdf/usage.html#bytes-and-file-like-objects) | Write to a string, or to bytes (any format, including HDT). |
 | [`m.write_cim_xml(path, profile_graph)`](https://datatreehouse.github.io/fastrdf/usage.html#cimxml) | Writes IEC 61970-552 / CGMES-compliant CIM/XML, driven by the profile ontologies. |
 | [`m.cim`](https://datatreehouse.github.io/fastrdf/usage.html#cutting-a-part-of-a-cim-grid) | The CIM grid tools bound to the model: cutting out part of a grid (`m.cim.cut_to_graph`), serves relations, and [time series of measurements and meter readings, and events such as earth faults and meter events](https://datatreehouse.github.io/fastrdf/usage.html#cim-time-series-mcim), virtualized from a database. |
@@ -193,6 +193,8 @@ Install it in Claude Code:
 ```
 
 Or copy the folder `skills/using-fastrdf` of that repository to `~/.claude/skills/` (for all your projects) or to `.claude/skills/` in a project.
+
+See [Claude Code skill](https://datatreehouse.github.io/fastrdf/skill.html) for what it covers.
 
 ## License
 
