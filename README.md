@@ -39,7 +39,7 @@ m = Model()
 
 # Load: any RDF format, from a path, a URL or s3:// / gs:// / az://
 m.read("ontology.ttl")                     # ex:CentrifugalPump rdfs:subClassOf ex:Pump
-m.read("plant.ttl")                        # ex:pump1 a ex:CentrifugalPump ; ct:hasTimeseries ex:ts1 ...
+m.read("plant.ttl")                        # ex:pump1 a ex:CentrifugalPump ; fastrdf:hasTimeseries ex:ts1 ...
 m.read("shapes.ttl", graph="urn:shapes")   # SHACL: every ex:Pump needs an ex:ratedPower
 
 # Infer: RDFS reasoning makes every centrifugal pump an ex:Pump
@@ -50,10 +50,11 @@ report = m.validate(shape_graph="urn:shapes")
 print(report.conforms, report.results())   # the violations, as a DataFrame
 
 # Virtualize: readings stay in DuckDB and are fetched only when a query needs them
-m.add_template("""@prefix ct: <https://github.com/DataTreehouse/chrontext#> .
-ct:Speed [ xsd:string ?id, xsd:dateTime ?timestamp, xsd:double ?value ] :: {
-  ottr:Triple(?id, ct:hasDataPoint, ?dp) , ottr:Triple(?dp, ct:hasTimestamp, ?timestamp) ,
-  ottr:Triple(?dp, ct:hasValue, ?value) } .""")
+m.add_template("""@prefix fastrdf: <https://datatreehouse.github.io/fastrdf/vocab#> .
+@prefix ex: <http://example.org/> .
+ex:Speed [ xsd:string ?id, xsd:dateTime ?timestamp, xsd:double ?value ] :: {
+  ottr:Triple(?id, fastrdf:hasDataPoint, ?dp) , ottr:Triple(?dp, fastrdf:hasTimestamp, ?timestamp) ,
+  ottr:Triple(?dp, fastrdf:hasValue, ?value) } .""")
 db = DuckDBDatabase(duckdb.connect("plant.duckdb"))
 m.add_virtualization(VirtualizedDatabase(db, resource_sql_map={"speed": "SELECT id, timestamp, value FROM speed"}),
                      resources={"speed": m.get_templates()[0]})
@@ -61,10 +62,10 @@ m.add_virtualization(VirtualizedDatabase(db, resource_sql_map={"speed": "SELECT 
 # Query the graph, the inferred types and the time series in one SPARQL query; returns a Polars DataFrame
 print(m.query("""
 PREFIX ex: <http://example.org/>
-PREFIX ct: <https://github.com/DataTreehouse/chrontext#>
+PREFIX fastrdf: <https://datatreehouse.github.io/fastrdf/vocab#>
 SELECT ?pump (AVG(?speed) AS ?avg_speed) WHERE {
-    ?pump a ex:Pump ; ct:hasTimeseries ?ts .                # ex:Pump comes from inference
-    ?ts ct:hasDataPoint ?dp . ?dp ct:hasValue ?speed .      # the data points come from DuckDB
+    ?pump a ex:Pump ; fastrdf:hasTimeseries ?ts .                # ex:Pump comes from inference
+    ?ts fastrdf:hasDataPoint ?dp . ?dp fastrdf:hasValue ?speed .      # the data points come from DuckDB
 } GROUP BY ?pump"""))
 ```
 
@@ -200,6 +201,7 @@ fastrdf is licensed under the Business Source License 1.1 (`BUSL-1.1`); see [LIC
 - Individuals may also use it for free in production for personal use: for their own, non-commercial purposes, and not on behalf of anyone else.
 - Accredited educational institutions may also use it for free in production, for teaching, learning and their own research.
 - All other production use, including by companies and government institutions, requires a commercial license from [Data Treehouse AS](https://www.data-treehouse.com/): info@data-treehouse.com.
+- Each version becomes available under the Apache License 2.0 four years after it is published.
 
 ## Learn more
 
