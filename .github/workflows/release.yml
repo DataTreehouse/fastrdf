@@ -1,0 +1,31 @@
+# Publishes the wheels attached to a GitHub release of this repository to PyPI.
+
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/fastrdf
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download the release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist --pattern '*.whl' --pattern '*.tar.gz'
+          ls -l dist
+          test -n "$(ls dist/*.whl 2>/dev/null)" || { echo "The release has no wheels"; exit 1; }
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

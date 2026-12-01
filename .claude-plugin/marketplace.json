@@ -1,0 +1,11 @@
+{
+  "name": "fastrdf",
+  "owner": { "name": "Data Treehouse AS" },
+  "plugins": [
+    {
+      "name": "fastrdf",
+      "source": "./",
+      "description": "Teaches Claude to use fastrdf for RDF, SPARQL, SHACL and reasoning in Python, in place of rdflib."
+    }
+  ]
+}

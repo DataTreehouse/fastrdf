@@ -1,0 +1,9 @@
+{
+  "name": "fastrdf",
+  "description": "Teaches Claude to use fastrdf for RDF, SPARQL, SHACL and reasoning in Python, in place of rdflib.",
+  "author": { "name": "Data Treehouse AS", "url": "https://www.data-treehouse.com" },
+  "homepage": "https://datatreehouse.github.io/fastrdf/",
+  "repository": "https://github.com/DataTreehouse/fastrdf",
+  "license": "BUSL-1.1",
+  "keywords": ["rdf", "sparql", "shacl", "knowledge-graph", "rdflib"]
+}
