@@ -9,6 +9,7 @@ Contents:
 - [Reading triples](#reading-triples)
 - [SPARQL](#sparql)
 - [Named graphs](#named-graphs)
+- [Comparing and canonicalizing graphs](#comparing-and-canonicalizing-graphs)
 - [pyshacl, owlrl and SPARQLWrapper](#pyshacl-owlrl-and-sparqlwrapper)
 - [A worked translation](#a-worked-translation)
 - [What has no counterpart](#what-has-no-counterpart)
@@ -209,6 +210,39 @@ One `Model` is a dataset. There is no separate class for it:
 | `ds.graphs()` | `SELECT DISTINCT ?g WHERE { GRAPH ?g { ?s ?p ?o } }`, or `print(m.describe())` |
 | a query over the union of graphs | `m.query(q, include_graphs=["urn:g1", "urn:g2"])` |
 
+## Comparing and canonicalizing graphs
+
+| rdflib | fastrdf |
+|---|---|
+| `rdflib.compare.isomorphic(g1, g2)`, `g1.isomorphic(g2)` | `m1.isomorphic(m2)` |
+| `to_isomorphic(g1) == to_isomorphic(g2)` | `m1.isomorphic(m2)` |
+| comparing two `Dataset`s graph by graph | `m1.isomorphic_dataset(m2)` (one renaming of blank nodes for all graphs) |
+| two graphs of one dataset | `m.isomorphic(m, graph="urn:g1", other_graph="urn:g2")` |
+| `to_canonical_graph(g)` | `c = m.canonicalize()`, then `c.writes()` for the canonical N-Quads |
+| `to_isomorphic(g).graph_digest()` | `m.canonical_hash()` (RDFC-1.0, SHA-256, in hex) |
+| `g.serialize(format="nt")` sorted, to get a stable file | `m.write("out.nt", canonical=True)` |
+| `graph_diff(g1, g2)` | read both into one model as named graphs and subtract with SPARQL, see below |
+
+`rdflib.compare` uses its own canonical labels, while fastrdf implements the W3C recommendation
+RDF Dataset Canonicalization (RDFC-1.0), so digests from the two libraries differ. Compare digests
+only when both come from fastrdf, or from another RDFC-1.0 implementation.
+
+`isomorphic` is exact. Graphs with many blank nodes that look alike can take long to compare, so
+pass `timeout=` (seconds, raises `QueryTimeoutError`) for graphs that come from elsewhere.
+
+The triples that one graph has and another lacks, for triples without blank nodes:
+
+```python
+d = Model()
+d.reads(f"<{EX}a> <{EX}p> 1 , 2 .", format="turtle", graph="urn:graph:old")
+d.reads(f"<{EX}a> <{EX}p> 2 , 3 .", format="turtle", graph="urn:graph:new")
+added = d.query("""
+SELECT ?s ?p ?o WHERE { GRAPH <urn:graph:new> { ?s ?p ?o } MINUS { GRAPH <urn:graph:old> { ?s ?p ?o } } }
+""")
+```
+
+The details are in [reading-writing.md](reading-writing.md#comparing-and-canonicalizing-graphs).
+
 ## pyshacl, owlrl and SPARQLWrapper
 
 | Library call | fastrdf |
@@ -275,7 +309,6 @@ m.write("people.ttl", prefixes={"ex": EX})
 | rdflib feature | What to do |
 |---|---|
 | N3, RDFa, TriX, HexTuples parsers | parse with rdflib and pass N-Triples on: `m.reads(g.serialize(format="nt"), format="ntriples")` |
-| `rdflib.compare.isomorphic`, `to_canonical_graph`, `graph_diff` | without blank nodes, compare `set(m.writes(format="ntriples").splitlines())`; with blank nodes, compare in rdflib over the bridge below |
 | `Graph` subclasses, plugin stores (SQLAlchemy, Berkeley DB, Oxigraph) | `Model()` in memory, `m.serialize` to save it; `Model(storage="disk", storage_folder=...)` for graphs larger than memory |
 | A Python object per triple or per resource (`Resource`, `g.resource(...)`) | work on DataFrames from `SELECT`, or `DESCRIBE` for one resource |
 | `Graph.namespace_manager`, `g.qname(uri)`, `g.compute_qname` | write a small helper over the prefix dict that was given to `add_prefixes` |

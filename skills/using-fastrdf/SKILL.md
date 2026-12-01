@@ -154,6 +154,8 @@ object swapped). Syntax errors raise `FastrdfException` with the position and a 
 | Remote SPARQL endpoints | `m.query_external(q, url)`, `SERVICE` with `m.set_federation(...)` | [querying.md](references/querying.md) |
 | RDFS and OWL 2 RL reasoning, Datalog rules | `m.infer_rdfs()`, `m.infer(profile="owl-rl")`, `m.infer(rules)` | [reasoning-validation.md](references/reasoning-validation.md) |
 | SHACL validation | `m.validate(shape_graph=...)` | [reasoning-validation.md](references/reasoning-validation.md) |
+| Compare two graphs up to blank node labels | `m.isomorphic(other)`, `m.blank_node_mapping(other)` | [reading-writing.md](references/reading-writing.md) |
+| Canonical form or hash of a graph (RDFC-1.0) | `m.canonicalize()`, `m.canonical_hash()`, `m.write(path, canonical=True)` | [reading-writing.md](references/reading-writing.md) |
 | Translate rdflib, pyshacl, owlrl, SPARQLWrapper code | | [rdflib-migration.md](references/rdflib-migration.md) |
 
 Read the reference file for the task before writing code that goes beyond the quick start. For a
@@ -162,8 +164,8 @@ https://datatreehouse.github.io/fastrdf/.
 
 ## When something else is needed
 
-fastrdf has no Python object per triple, no graph isomorphism or canonicalisation, and no N3 or RDFa
-parser. For these, keep the data in fastrdf and hand a copy to rdflib through N-Triples:
+fastrdf has no Python object per triple and no N3 or RDFa parser. For these, keep the data in
+fastrdf and hand a copy to rdflib through N-Triples:
 
 ```python
 import rdflib

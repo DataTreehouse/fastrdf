@@ -8,6 +8,7 @@ Contents:
 - [Object storage and URLs](#object-storage-and-urls)
 - [Named graphs](#named-graphs)
 - [The transient graph](#the-transient-graph)
+- [Comparing and canonicalizing graphs](#comparing-and-canonicalizing-graphs)
 - [Saving and reloading a model](#saving-and-reloading-a-model)
 - [Looking at a model](#looking-at-a-model)
 
@@ -148,6 +149,61 @@ print(m.query("ASK { ex:a ex:helper ex:x }"))                        # True
 print(m.query("ASK { ex:a ex:helper ex:x }", include_graphs=[]))     # False
 print("helper" in m.writes(format="ntriples"))                       # False
 ```
+
+## Comparing and canonicalizing graphs
+
+Two graphs with the same data rarely have the same triples, because blank nodes get new labels
+every time a file is read. Do not compare serialized text or sorted lines when the data has blank
+nodes: use `isomorphic`, or compare canonical forms.
+
+```python
+a, b = Model(), Model()
+a.reads(f'_:x <{EX}knows> _:y . _:y <{EX}name> "Bob" .', format="turtle")
+b.reads(f'_:n <{EX}name> "Bob" . _:m <{EX}knows> _:n .', format="turtle")
+
+same = a.isomorphic(b)                                   # True
+mapping = a.blank_node_mapping(b)                        # DataFrame: blank_node, other_blank_node
+same_dataset = a.isomorphic_dataset(b)                   # all graphs of both models
+
+c = a.canonicalize()                                     # RDFC-1.0
+text = c.writes()                                        # canonical N-Quads, blank nodes as _:c14n0, ...
+labels = c.blank_node_map                                # dict: label in the model -> canonical label
+equal = a.canonical_hash() == b.canonical_hash()         # True: the SHA-256 of the canonical N-Quads
+a.write("canonical.nt", canonical=True)                  # a file that is the same for isomorphic graphs
+```
+
+`isomorphic(other, graph=None, other_graph=None, timeout=None)`:
+
+- says whether the two graphs hold the same triples once the blank nodes of one are renamed. IRIs
+  and literals must be the same. `other` may be the model itself, to compare two of its graphs.
+- compares literals as they are stored, so `"01"^^xsd:integer` and `"1"^^xsd:integer` are the same.
+- is exact. Most graphs are settled fast, but structures made only of blank nodes that all look
+  alike can take very long: pass `timeout=` (seconds) for graphs that are not your own, and catch
+  `QueryTimeoutError`.
+- `blank_node_mapping(other, ...)` returns the renaming as a DataFrame with the columns
+  `blank_node` and `other_blank_node`, written as queries return them, or `None` when the graphs
+  are not isomorphic.
+- `isomorphic_dataset(other)` and `blank_node_mapping_dataset(other)` compare all graphs with one
+  renaming: every named graph must match the graph of the same name.
+
+`canonicalize(graph=None, hash_algorithm=None, max_work=None)`:
+
+- implements W3C RDF Dataset Canonicalization (RDFC-1.0). Without `graph` it canonicalizes the
+  whole dataset, with a graph IRI that graph, and with a list of IRIs the dataset of those graphs.
+- returns a `Canonicalization` with `writes()` and `write(path)` for the canonical N-Quads,
+  `digest()` for their hash in hex, `blank_node_map` (a dict) and `blank_node_frame()` (a
+  DataFrame). `len(c)` is the number of quads.
+- `hash_algorithm` is `"sha256"` (the default) or `"sha384"`.
+- `max_work` bounds the steps spent telling blank nodes apart, and `CanonicalizationLimitError` is
+  raised above it. Set it for graphs that are not your own.
+- `m.canonical_hash(graph=None, ...)` is the digest directly. Use it for content hashes, cache keys
+  and change detection. To test whether two graphs are equal, prefer `isomorphic`.
+- `write`, `writes` and `write_bytes` take `canonical=True` for `"ntriples"` and `"nquads"`.
+
+These methods are newer than the rest of this file. When `hasattr(Model, "isomorphic")` or
+`hasattr(Model, "canonicalize")` is false, the installed fastrdf does not have them yet: tell the
+user to upgrade, and until then compare through rdflib
+(`rdflib.compare.isomorphic` on graphs parsed from `m.writes(format="ntriples")`).
 
 ## Saving and reloading a model
 
