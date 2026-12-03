@@ -145,6 +145,7 @@ Ctrl-C stops a running query, and syntax errors show the offending source with a
 | [`m.infer_rdfs()`](https://datatreehouse.github.io/fastrdf/usage.html#infer_rdfs) | Applies RDFS entailment (subclass, subproperty, domain and range) and puts the inferred triples in the transient graph. |
 | [`m.infer(rules)`](https://datatreehouse.github.io/fastrdf/usage.html#datalog-infer) | Runs Datalog rules to a fixpoint. |
 | [`m.infer(profile=...)`](https://datatreehouse.github.io/fastrdf/usage.html#reasoning-profiles-inferprofile) | Materializes a built-in reasoning profile with the Datalog engine: `"owl-rl"` (OWL 2 RL), `"rdfs-plus"` or `"rdfs"` (all RDFS entailment rules). Puts the inferred triples in the transient graph and returns a `ReasoningResult` with the count and the consistency violations. |
+| [`m.infer(shape_graph=...)`](https://datatreehouse.github.io/fastrdf/usage.html#shacl-rules-infershape_graph) | Runs the SHACL rules of a shape graph without validating, and puts the inferred triples in the transient graph or in `target_graph`. |
 | [`m.validate(shape_graph=...)`](https://datatreehouse.github.io/fastrdf/usage.html#shacl-validate) | Validates the graph with SHACL Core and SHACL-SPARQL, evaluating shapes in parallel, and runs SHACL rules (`sh:rule`). Returns a `ValidationReport` with `.conforms`, `.results()` and `.details()` as DataFrames, and can also write the report as RDF. |
 
 ### Virtualize time series
