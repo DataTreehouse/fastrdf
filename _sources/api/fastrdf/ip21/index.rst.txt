@@ -1,0 +1,332 @@
+fastrdf.ip21
+============
+
+.. py:module:: fastrdf.ip21
+
+.. autoapi-nested-parse::
+
+   Virtualization of AspenTech InfoPlus.21 (IP.21) historians through the aspenONE Process Data REST API
+   (``https://<server>/ProcessData/AtProcessDataREST.dll``, the API behind aspenONE Process Explorer).
+
+   Requires the requests package (pip install requests). For Windows authentication, pass an ``auth``
+   object from requests-kerberos or requests-ntlm.
+
+   Usage::
+
+       from fastrdf import Model
+       from fastrdf.ip21 import map_ip21
+
+       m = Model()
+       map_ip21(m, "https://ip21server/ProcessData/AtProcessDataREST.dll", "IP21",
+                tag_filter="FIC*", default_start_time="2024-01-01T00:00:00Z")
+       m.query('''
+           PREFIX ip21: <urn:fastrdf_ip21:>
+           PREFIX fastrdf: <https://datatreehouse.github.io/fastrdf/vocab#>
+           SELECT ?name ?t ?v WHERE {
+               ?tag a ip21:Tag ; ip21:name ?name ; fastrdf:hasTimeseries ?ts .
+               ?ts fastrdf:hasDataPoint ?dp . ?dp fastrdf:hasTimestamp ?t ; fastrdf:hasValue ?v .
+               FILTER(?t >= "2024-06-01T00:00:00Z"^^xsd:dateTime)
+           }''')
+
+   map_ip21 adds a node per tag found by the tag search (name, description, engineering units and
+   default map) with a time series that is virtualized by an IP21Database. IP21Database can also be
+   used directly with VirtualizedDatabase and your own resource templates; the external ids of the
+   time series are IP.21 tag names.
+
+   Pushdown: time conditions in the top level conjunctions of filters restrict the time range read
+   from IP.21 (actual values, i.e. raw history). Grouping by ``fastrdf:FloorDateTimeToSecondsInterval``
+   of the timestamp with MIN, MAX or AVG of the value is answered by IP.21 aggregates over periods of
+   that many seconds (the average of the actual values in each period, not time weighted), when the
+   time range starts and ends on the bucket grid. Everything else is evaluated with polars on the
+   actual values.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   fastrdf.ip21.CHRONTEXT
+   fastrdf.ip21.DATETIME
+   fastrdf.ip21.DATE_BIN
+   fastrdf.ip21.FASTRDF
+   fastrdf.ip21.FLOOR_DATE_TIME_TO_SECONDS_INTERVAL
+   fastrdf.ip21.IP21_NAMESPACE
+   fastrdf.ip21.IP21_RESOURCE
+   fastrdf.ip21.RDFS_LABEL
+   fastrdf.ip21.RDF_TYPE
+   fastrdf.ip21.RT_ACTUAL
+   fastrdf.ip21.RT_AVG
+   fastrdf.ip21.RT_MAX
+   fastrdf.ip21.RT_MIN
+   fastrdf.ip21.TIME_UNIT
+   fastrdf.ip21.XSD
+   fastrdf.ip21.XSD_DURATION
+   fastrdf.ip21.XSD_INTEGER
+   fastrdf.ip21.logger
+
+
+Exceptions
+----------
+
+.. autoapisummary::
+
+   fastrdf.ip21.IP21Error
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.ip21.IP21Client
+   fastrdf.ip21.IP21Database
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fastrdf.ip21.ip21_resource_template
+   fastrdf.ip21.map_ip21
+
+
+Module Contents
+---------------
+
+.. py:exception:: IP21Error
+
+   Bases: :py:obj:`Exception`
+
+
+   Common base class for all non-exit exceptions.
+
+
+.. py:class:: IP21Client(url: str, data_source: str, username: Optional[str] = None, password: Optional[str] = None, token: Optional[str] = None, auth: Any = None, verify_ssl: Union[bool, str] = True, timeout: Optional[float] = 60.0, max_rows: int = 100000)
+
+   A client of the aspenONE Process Data REST API, as used by aspenONE Process Explorer.
+
+
+   .. py:method:: actual(tag: str, start_ms: int, end_ms: int) -> List[Dict[str, Any]]
+
+      All actual (raw) values of a tag from start_ms to end_ms, reading max_rows at a time.
+
+
+
+   .. py:method:: aggregates(tag: str, start_ms: int, end_ms: int, rt: int, period_s: int) -> List[Dict[str, Any]]
+
+      Aggregates of periods of period_s seconds from start_ms (inclusive) to end_ms (exclusive).
+
+
+
+   .. py:method:: browse(tag_filter: str = '*', max_tags: int = 100000) -> List[str]
+
+      Names of the tags matching the filter, where * matches any characters.
+
+
+
+   .. py:method:: default_map(tag: str) -> Optional[str]
+
+      The name of the default map of a tag.
+
+
+
+   .. py:method:: history(tag: str, start_ms: int, end_ms: int, rt: int = RT_ACTUAL, period_s: Optional[int] = None) -> List[Dict[str, Any]]
+
+      One request to the History endpoint. Returns the samples (t, v, l, s, ...).
+
+
+
+   .. py:method:: tag_attributes(tag: str, attributes: List[str]) -> Dict[str, str]
+
+      The current values of map attributes of a tag (e.g. DSCR, Units).
+
+
+
+   .. py:attribute:: data_source
+
+
+   .. py:attribute:: max_rows
+      :value: 100000
+
+
+
+   .. py:attribute:: session
+
+
+   .. py:attribute:: timeout
+      :value: 60.0
+
+
+
+   .. py:attribute:: url
+
+
+.. py:class:: IP21Database(url: str, data_source: str, username: Optional[str] = None, password: Optional[str] = None, token: Optional[str] = None, auth: Any = None, verify_ssl: Union[bool, str] = True, timeout: Optional[float] = 60.0, default_start_time: Union[None, str, datetime.datetime] = None, default_end_time: Union[None, str, datetime.datetime] = None, max_rows: int = 100000, max_concurrency: int = 8, aggregate_pushdown: bool = True, parameters: Optional[Dict[str, str]] = None)
+
+   Answers virtualized queries over IP.21 tags. The external ids of the time series are tag names.
+   The resource templates may have the parameters id, timestamp, value (xsd:double),
+   status (xsd:long, the quality status of the value, 0 is good) and good (xsd:boolean, status is 0).
+
+
+   .. py:method:: query(vq) -> polars.DataFrame
+
+
+   .. py:attribute:: aggregate_pushdown
+      :value: True
+
+
+
+   .. py:attribute:: client
+
+
+   .. py:attribute:: default_end_ms
+      :value: None
+
+
+
+   .. py:attribute:: default_start_ms
+      :value: None
+
+
+
+   .. py:attribute:: max_concurrency
+      :value: 8
+
+
+
+   .. py:attribute:: parameters
+
+
+   .. py:attribute:: pushdowns
+      :value: ['value_conditions', 'group_by']
+
+
+
+   .. py:attribute:: tags
+      :type:  List[str]
+      :value: []
+
+
+
+.. py:function:: ip21_resource_template()
+
+   The template of the values of an IP.21 tag.
+
+   The pattern of the template::
+
+       ?id fastrdf:hasDataPoint ?dp .
+       ?dp fastrdf:hasTimestamp ?timestamp ; fastrdf:hasValue ?value ;
+           ip21:hasStatus ?status ; ip21:isGood ?good .
+
+
+.. py:function:: map_ip21(model: fastrdf.Model, url: str, data_source: str, tag_filter: str = '*', username: Optional[str] = None, password: Optional[str] = None, token: Optional[str] = None, auth: Any = None, verify_ssl: Union[bool, str] = True, graph: Optional[str] = None, base_iri: Optional[str] = None, default_start_time: Union[None, str, datetime.datetime] = None, default_end_time: Union[None, str, datetime.datetime] = None, read_metadata: bool = True, max_tags: int = 100000, max_rows: int = 100000, max_concurrency: int = 8, timeout: Optional[float] = 60.0, aggregate_pushdown: bool = True) -> IP21Database
+
+   Adds the IP.21 tags matching tag_filter to the model, and virtualizes their history, so that
+   their values can be queried in SPARQL. Replaces any existing virtualization of the model.
+
+   For each tag, with t the tag name percent-encoded::
+
+       <{base_iri}tag/t> a ip21:Tag ; rdfs:label "name" ; ip21:name "name" ; ip21:dataSource "IP21" ;
+           ip21:description "..." ; ip21:engineeringUnits "..." ; ip21:map "IP_AnalogMap" ;
+           fastrdf:hasTimeseries <{base_iri}timeseries/t> .
+       <{base_iri}timeseries/t> a ip21:Timeseries ; rdfs:label "name" ;
+           fastrdf:hasResource "ip21" ; fastrdf:hasExternalId "name" .
+
+   and the values of a time series are
+   ``?ts fastrdf:hasDataPoint ?dp . ?dp fastrdf:hasTimestamp ?t ; fastrdf:hasValue ?v ; ip21:hasStatus ?s ; ip21:isGood ?g``.
+   The description, units and map are only read with read_metadata, two requests per tag.
+   The prefixes ip21 and fastrdf are added to the model.
+
+   :param model: The model to add the tags to.
+   :param url: The root of the Process Data REST API, e.g. https://server/ProcessData/AtProcessDataREST.dll.
+   :param data_source: The name of the IP.21 data source, as shown in aspenONE Process Explorer.
+   :param tag_filter: Tag names to add, where * matches any characters, e.g. "FIC*".
+   :param username: User name for basic authentication (secret).
+   :param password: Password for basic authentication (secret).
+   :param token: Bearer token (secret).
+   :param auth: A requests authentication object, e.g. requests_kerberos.HTTPKerberosAuth().
+   :param verify_ssl: Verify the certificate of the server, or the path of a CA bundle.
+   :param graph: The graph to add the tags to. The default graph if None.
+   :param base_iri: The prefix of the IRIs of the tags and time series. Defaults to urn:fastrdf_ip21:
+   :param default_start_time: The start time when a query has no lower bound on the timestamp.
+   :param default_end_time: The end time when a query has no upper bound on the timestamp. Defaults to now.
+   :param read_metadata: Read the description, engineering units and default map of each tag.
+   :param max_tags: The maximum number of tags returned by the tag search.
+   :param max_rows: The number of actual values read per request.
+   :param max_concurrency: The number of requests made at the same time.
+   :param timeout: Request timeout in seconds.
+   :param aggregate_pushdown: Answer MIN, MAX and AVG per time bucket with IP.21 aggregates.
+   :return: The IP21Database virtualizing the tags. Its tags attribute lists the tag names.
+
+
+.. py:data:: CHRONTEXT
+   :value: 'https://datatreehouse.github.io/fastrdf/vocab#'
+
+
+.. py:data:: DATETIME
+
+.. py:data:: DATE_BIN
+   :value: 'https://datatreehouse.github.io/fastrdf/vocab#dateBin'
+
+
+.. py:data:: FASTRDF
+   :value: 'https://datatreehouse.github.io/fastrdf/vocab#'
+
+
+.. py:data:: FLOOR_DATE_TIME_TO_SECONDS_INTERVAL
+   :value: 'https://datatreehouse.github.io/fastrdf/vocab#FloorDateTimeToSecondsInterval'
+
+
+.. py:data:: IP21_NAMESPACE
+   :value: 'urn:fastrdf_ip21:'
+
+
+.. py:data:: IP21_RESOURCE
+   :value: 'ip21'
+
+
+.. py:data:: RDFS_LABEL
+   :value: 'http://www.w3.org/2000/01/rdf-schema#label'
+
+
+.. py:data:: RDF_TYPE
+   :value: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'
+
+
+.. py:data:: RT_ACTUAL
+   :value: 0
+
+
+.. py:data:: RT_AVG
+   :value: 12
+
+
+.. py:data:: RT_MAX
+   :value: 13
+
+
+.. py:data:: RT_MIN
+   :value: 14
+
+
+.. py:data:: TIME_UNIT
+   :value: 'ns'
+
+
+.. py:data:: XSD
+   :value: 'http://www.w3.org/2001/XMLSchema#'
+
+
+.. py:data:: XSD_DURATION
+   :value: 'http://www.w3.org/2001/XMLSchema#duration'
+
+
+.. py:data:: XSD_INTEGER
+   :value: 'http://www.w3.org/2001/XMLSchema#integer'
+
+
+.. py:data:: logger
+

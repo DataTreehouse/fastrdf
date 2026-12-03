@@ -1,0 +1,739 @@
+fastrdf.config
+==============
+
+.. py:module:: fastrdf.config
+
+.. autoapi-nested-parse::
+
+   fastrdf's configuration as triples, in the model itself.
+
+   The configuration of a model, what it virtualizes, which indexes it has and how it caches query
+   results, is kept in a named graph of its own, CONFIG_GRAPH, in the namespace CONFIG
+   (https://datatreehouse.github.io/fastrdf/config#), together with its common questions (saved SPARQL
+   queries, CommonQuestion) and its prefixes (PrefixConfig, SHACL prefix declarations). It travels
+   with the model: written, serialized and served like any other graph, and applied with
+   apply_config. See CONFIG_GRAPH.md for the vocabulary.
+
+   Secrets are never stored: a secret parameter names the environment variable that holds it, read
+   when the configuration is applied.
+
+   >>> from fastrdf.config import VirtualizationConfig, VirtualizationResource, write_virtualization, apply_config
+   >>> write_virtualization(m, VirtualizationConfig(
+   ...     iri="urn:example:readings",
+   ...     database="snowflake",
+   ...     parameters={"account": "acme", "user": "fastrdf", "warehouse": "wh", "database": "meters", "schema": "public"},
+   ...     secrets={"password": "SNOWFLAKE_PASSWORD"},
+   ...     resources=[VirtualizationResource(name="readings", sql="SELECT id, ts AS timestamp, value FROM readings",
+   ...                                       template=READINGS_TEMPLATE)],
+   ... ))
+   >>> apply_config(m)  # connects and virtualizes
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   fastrdf.config.CHRONTEXT
+   fastrdf.config.CONFIG
+   fastrdf.config.CONFIG_GRAPH
+   fastrdf.config.DATABASES
+   fastrdf.config.DATABASE_PARAMETERS
+   fastrdf.config.DATABASE_SECRETS
+   fastrdf.config.DCTERMS
+   fastrdf.config.FASTRDF
+   fastrdf.config.GENERAL_SQL
+   fastrdf.config.GENERATED_PREFIXES
+   fastrdf.config.KQL_DATABASES
+   fastrdf.config.LEGACY_CHRONTEXT
+   fastrdf.config.OWL
+   fastrdf.config.PREFIXES
+   fastrdf.config.QUERY_FORMS
+   fastrdf.config.QUERY_LANGUAGES
+   fastrdf.config.QUESTION_DOMAINS
+   fastrdf.config.QUESTION_DOMAIN_LABELS
+   fastrdf.config.QUESTION_IRI_PREFIX
+   fastrdf.config.RDFS_LABEL
+   fastrdf.config.RDF_TYPE
+   fastrdf.config.RESOURCE_OPTIONS
+   fastrdf.config.SELF_DESCRIBING
+   fastrdf.config.SHACL
+   fastrdf.config.SQL_DATABASES
+   fastrdf.config.SQL_DIALECTS
+   fastrdf.config.TSQL_DATABASES
+   fastrdf.config.XSD
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.config.CommonQuestion
+   fastrdf.config.IndexingConfig
+   fastrdf.config.PrefixConfig
+   fastrdf.config.QueryCacheConfig
+   fastrdf.config.SQLAlchemyDatabase
+   fastrdf.config.VirtualizationConfig
+   fastrdf.config.VirtualizationResource
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fastrdf.config.apply_config
+   fastrdf.config.apply_prefixes
+   fastrdf.config.apply_properties
+   fastrdf.config.apply_query_cache
+   fastrdf.config.apply_virtualization
+   fastrdf.config.generate_prefixes
+   fastrdf.config.namespace_of
+   fastrdf.config.prefix_iri
+   fastrdf.config.prefix_name_for
+   fastrdf.config.probe
+   fastrdf.config.query_form
+   fastrdf.config.question_iri
+   fastrdf.config.read_indexing
+   fastrdf.config.read_prefixes
+   fastrdf.config.read_query_cache
+   fastrdf.config.read_questions
+   fastrdf.config.read_virtualizations
+   fastrdf.config.remove_prefix
+   fastrdf.config.remove_query_cache
+   fastrdf.config.remove_question
+   fastrdf.config.remove_virtualization
+   fastrdf.config.well_known_prefixes
+   fastrdf.config.write_indexing
+   fastrdf.config.write_prefix
+   fastrdf.config.write_prefixes
+   fastrdf.config.write_query_cache
+   fastrdf.config.write_question
+   fastrdf.config.write_virtualization
+
+
+Module Contents
+---------------
+
+.. py:class:: CommonQuestion
+
+   A saved SPARQL query with a name and a description: a question people ask the model often.
+   In the config graph a mcfg:CommonQuestion, which is a SHACL-AF SPARQL executable (sh:select,
+   sh:construct or sh:ask holds the query).
+
+
+   .. py:attribute:: applies_to
+      :type:  Optional[str]
+      :value: None
+
+
+      mcfg:appliesTo: the vocabulary (namespace IRI) of the data it is about, e.g. one of
+      QUESTION_DOMAINS; None for a question about any model.
+
+
+
+   .. py:attribute:: bundled
+      :type:  bool
+      :value: False
+
+
+      mcfg:bundled: one of the questions fastrdf ships (fastrdf.bundled_questions).
+
+
+
+   .. py:attribute:: description
+      :type:  str
+      :value: ''
+
+
+      dcterms:description: what the question answers.
+
+
+
+   .. py:property:: domain
+      :type: Optional[str]
+
+
+      The name of its domain in QUESTION_DOMAINS (e.g. "cim"), if it is one of those.
+
+
+
+   .. py:property:: form
+      :type: str
+
+
+      The query form: select, construct, ask or describe.
+
+
+
+   .. py:attribute:: iri
+      :type:  str
+
+
+   .. py:attribute:: name
+      :type:  str
+
+      dcterms:title (and rdfs:label).
+
+
+
+   .. py:attribute:: order
+      :type:  Optional[int]
+      :value: None
+
+
+      sh:order: where it is listed, lowest first (then by name).
+
+
+
+   .. py:attribute:: query
+      :type:  str
+
+      The SPARQL query, with its PREFIX declarations: SELECT, CONSTRUCT, ASK or DESCRIBE.
+
+
+
+.. py:class:: IndexingConfig
+
+   The indexes of the model.
+
+
+   .. py:method:: any() -> bool
+
+      Whether an index beyond the defaults is configured.
+
+
+
+   .. py:method:: options() -> fastrdf.IndexingOptions
+
+      The IndexingOptions that create these indexes.
+
+
+
+   .. py:attribute:: fts
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: geo
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: object_sort_all
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: object_sort_some
+      :type:  List[str]
+      :value: []
+
+
+
+.. py:class:: PrefixConfig
+
+   A prefix of the model: a short name for a namespace, used to write and show IRIs (ex:Pump for
+   http://example.org/Pump). In the config graph a SHACL prefix declaration (sh:prefix, sh:namespace),
+   declared (sh:declare) by the owl:Ontology PREFIXES.
+
+
+   .. py:attribute:: generated
+      :type:  bool
+      :value: False
+
+
+      mcfg:generated: made by generate_prefixes, not by a person.
+
+
+
+   .. py:attribute:: name
+      :type:  str
+
+      sh:prefix, e.g. ex.
+
+
+
+   .. py:attribute:: namespace
+      :type:  str
+
+      sh:namespace, e.g. http://example.org/.
+
+
+
+.. py:class:: QueryCacheConfig
+
+   The query result cache of the model (Model.set_query_cache). Results are kept until a
+   write changes the triples they read, per named graph and predicate.
+
+
+   .. py:method:: options() -> fastrdf.QueryCacheOptions
+
+      The QueryCacheOptions for Model.set_query_cache.
+
+
+
+   .. py:attribute:: cache_virtualized
+      :type:  bool
+      :value: False
+
+
+
+   .. py:attribute:: enabled
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: max_bytes
+      :type:  int
+      :value: 268435456
+
+
+
+   .. py:attribute:: max_entries
+      :type:  int
+      :value: 1024
+
+
+
+   .. py:attribute:: max_entry_bytes
+      :type:  int
+      :value: 16777216
+
+
+
+   .. py:attribute:: min_run_time
+      :type:  float
+      :value: 0.0
+
+
+
+   .. py:attribute:: ttl
+      :type:  Optional[float]
+      :value: None
+
+
+
+.. py:class:: SQLAlchemyDatabase(url: str, sql_dialect: str, password: Optional[str] = None)
+
+   Any database SQLAlchemy connects to, by URL, queried with the given SQL dialect.
+
+
+   .. py:method:: query(sql: str)
+
+
+   .. py:attribute:: engine
+
+
+   .. py:attribute:: sql_dialect
+
+
+.. py:class:: VirtualizationConfig
+
+   A virtualized database: how to connect to it, and the resources it holds.
+
+
+   .. py:attribute:: database
+      :type:  str
+
+      One of DATABASES.
+
+
+
+   .. py:attribute:: enabled
+      :type:  bool
+      :value: True
+
+
+
+   .. py:attribute:: iri
+      :type:  str
+
+
+   .. py:attribute:: label
+      :type:  Optional[str]
+      :value: None
+
+
+
+   .. py:attribute:: parameters
+      :type:  Dict[str, str]
+
+      Connection parameters, e.g. account and warehouse for Snowflake.
+
+
+
+   .. py:attribute:: resources
+      :type:  List[VirtualizationResource]
+      :value: []
+
+
+
+   .. py:attribute:: secrets
+      :type:  Dict[str, str]
+
+      Secret connection parameters: the parameter name and the environment variable holding it.
+
+
+
+   .. py:attribute:: sql_dialect
+      :type:  Optional[str]
+      :value: None
+
+
+      Overrides the database's dialect, one of SQL_DIALECTS.
+
+
+
+.. py:class:: VirtualizationResource
+
+   A resource of a virtualized database: its rows (SQL) and the template they instantiate.
+
+
+   .. py:attribute:: name
+      :type:  str
+
+      The resource name, the value of fastrdf:hasResource on what it virtualizes.
+
+
+
+   .. py:attribute:: options
+      :type:  Dict[str, str]
+
+      Further settings of the resource, e.g. for CDF id_type (external_id, id or instance_id).
+
+
+
+   .. py:attribute:: properties
+      :type:  Dict[str, str]
+
+      Static properties of the objects it virtualizes: predicate IRI to object IRI, e.g. the unit of
+      a measurement (cim:Measurement.unitSymbol to cim:UnitSymbol.W). Applying the virtualization
+      writes them as ordinary triples on each object with fastrdf:hasResource the resource name (in the
+      default graph), replacing the values those objects had for the predicate. Constant triples in a
+      virtualized template are not supported by chrontext, so this is where such facts go.
+
+
+
+   .. py:attribute:: sql
+      :type:  Optional[str]
+      :value: None
+
+
+      For an SQL database: the SQL giving its rows, with columns named as the template's parameters.
+
+
+
+   .. py:attribute:: template
+      :type:  str
+
+      The template, as a stOTTR document, or the IRI of a template already in the model.
+
+
+
+.. py:function:: apply_config(m: fastrdf.Model, environ: Optional[Mapping[str, str]] = None) -> List[str]
+
+   Applies the configuration in the model's config graph: makes the configured prefixes known to
+   the model, creates the configured indexes, sets the query result cache and virtualizes the
+   enabled databases.
+
+   :param m: The model.
+   :param environ: Where the secrets are read from, by default the environment variables.
+   :return: The IRIs of the virtualizations applied.
+
+
+.. py:function:: apply_prefixes(m: fastrdf.Model, prefixes: Optional[List[PrefixConfig]] = None)
+
+   Makes the configured prefixes (read from the config graph when not given) known to the
+   model, for parsing SPARQL, Datalog and OTTR (Model.add_prefixes).
+
+
+.. py:function:: apply_properties(m: fastrdf.Model, config: VirtualizationConfig)
+
+   Writes the static properties of the resources (VirtualizationResource.properties) on the
+   objects they virtualize, those with fastrdf:hasResource the resource name, in the default graph.
+   A property replaces the values the objects had for its predicate, so changing a unit and
+   applying again leaves only the new one.
+
+
+.. py:function:: apply_query_cache(m: fastrdf.Model, config: Optional[QueryCacheConfig] = None)
+
+   Sets the model's query result cache to the configuration (read from the config graph when
+   not given). Does nothing when the configuration has none.
+
+
+.. py:function:: apply_virtualization(m: fastrdf.Model, config: VirtualizationConfig, environ: Optional[Mapping[str, str]] = None)
+
+   Connects to a configured database and virtualizes its resources in the model.
+
+
+.. py:function:: generate_prefixes(m: fastrdf.Model, graph: Union[None, str, List[Optional[str]]] = None, max_generated: int = GENERATED_PREFIXES, write: bool = True) -> List[PrefixConfig]
+
+   Makes prefixes for the namespaces the data uses: the usual prefix of each well-known vocabulary
+   in it (fastrdf.well_known_prefixes(): rdf, rdfs, xsd, owl, sh, skos, dcterms, prov, geo, cim, opc, ...),
+   and a short name (prefix_name_for) for the max_generated namespaces it uses most besides these.
+   Namespaces that have a prefix already (in the config graph, or declared with sh:prefix in any
+   graph) keep it, and names in use are not given again.
+
+   :param m: The model.
+   :param graph: The named graph whose data is looked at, by default the default graph; or a list
+       of graphs (None in it for the default graph), whose uses of each namespace are added up.
+   :param max_generated: How many namespaces that are not well known get a prefix at most.
+   :param write: Writes the new prefixes to the config graph (as generated, mcfg:generated true).
+   :return: The new prefixes.
+
+
+.. py:function:: namespace_of(iri: str) -> Optional[str]
+
+   The namespace of an IRI: up to its last '#' or '/' (for http and https IRIs), or its last ':'
+   for other schemes (urn:example:pump:1 has urn:example:pump:). None when there is no local name.
+
+
+.. py:function:: prefix_iri(name: str) -> str
+
+   The IRI of the declaration of a prefix in the config graph.
+
+
+.. py:function:: prefix_name_for(namespace: str) -> str
+
+   A short prefix name for a namespace: its last telling path segment (http://example.org/plant/
+   is plant), else the name of its host (http://data.example.org/ is example).
+
+
+.. py:function:: probe(config: VirtualizationConfig, sql: Optional[str] = None, environ: Optional[Mapping[str, str]] = None) -> dict
+
+   Checks a configuration against the database itself, without changing any model: connects and,
+   for an SQL database, runs the SQL (LIMIT 5, in KQL: take 5) and returns its columns and a sample; for Cognite
+   Data Fusion inspects the token and lists some time series; for InfluxDB without SQL, and InfluxDB 2,
+   lists the measurements; for OPC UA connects to the endpoint; for IP.21 searches for some tags.
+
+   :return: A dict with "message", and "columns" (name and polars type) and "sample" (rows) when
+       there are rows to show.
+
+
+.. py:function:: query_form(query: str) -> str
+
+   The form of a SPARQL query (select, construct, ask or describe), after its prologue and
+   comments. Raises ValueError for an update or anything else that is not a query.
+
+
+.. py:function:: question_iri(name: str) -> str
+
+   A new IRI for a common question, from its name and a random part.
+
+
+.. py:function:: read_indexing(m: fastrdf.Model) -> IndexingConfig
+
+   The indexes in the configuration (none when it does not say).
+
+
+.. py:function:: read_prefixes(m: fastrdf.Model) -> List[PrefixConfig]
+
+   The prefixes in the configuration (the SHACL prefix declarations in the config graph), by name.
+
+
+.. py:function:: read_query_cache(m: fastrdf.Model) -> Optional[QueryCacheConfig]
+
+   The query result cache in the configuration, None when it does not say.
+
+
+.. py:function:: read_questions(m: fastrdf.Model, domain: Optional[str] = None) -> List[CommonQuestion]
+
+   The common questions in the configuration, in their order (sh:order, then name). With a domain
+   (one of QUESTION_DOMAINS, or a vocabulary IRI), only those that apply to it and those that apply
+   to any model.
+
+
+.. py:function:: read_virtualizations(m: fastrdf.Model) -> List[VirtualizationConfig]
+
+   The virtualized databases in the configuration.
+
+
+.. py:function:: remove_prefix(m: fastrdf.Model, name: str)
+
+   Removes a prefix from the configuration.
+
+
+.. py:function:: remove_query_cache(m: fastrdf.Model)
+
+   Removes the query result cache from the configuration (the model's setting stays).
+
+
+.. py:function:: remove_question(m: fastrdf.Model, iri: str)
+
+   Removes a common question from the configuration.
+
+
+.. py:function:: remove_virtualization(m: fastrdf.Model, iri: str)
+
+   Removes a virtualized database from the configuration (a virtualization already applied stays).
+
+
+.. py:function:: well_known_prefixes() -> Dict[str, str]
+
+   fastrdf's well-known prefixes, from namespace to name (fastrdf.well_known_prefixes(), the
+   one table of default prefixes, kept in Rust): the names generate_prefixes gives the
+   vocabularies it finds. cim is CIM100; CIM16 is cim16.
+
+
+.. py:function:: write_indexing(m: fastrdf.Model, config: IndexingConfig)
+
+   Sets the indexes of the model in the configuration.
+
+
+.. py:function:: write_prefix(m: fastrdf.Model, prefix: PrefixConfig)
+
+   Adds a prefix to the configuration, or replaces the one with its name.
+
+
+.. py:function:: write_prefixes(m: fastrdf.Model, prefixes: List[PrefixConfig])
+
+   Adds prefixes to the configuration, replacing those with the same names. A namespace has one
+   prefix: writing a prefix for a namespace that has another one raises ValueError.
+
+
+.. py:function:: write_query_cache(m: fastrdf.Model, config: QueryCacheConfig)
+
+   Sets the query result cache of the model in the configuration.
+
+
+.. py:function:: write_question(m: fastrdf.Model, question: CommonQuestion)
+
+   Adds a common question to the configuration, or replaces the one with its IRI.
+
+
+.. py:function:: write_virtualization(m: fastrdf.Model, config: VirtualizationConfig)
+
+   Adds a virtualized database to the configuration, or replaces the one with its IRI.
+
+
+.. py:data:: CHRONTEXT
+   :value: 'https://datatreehouse.github.io/fastrdf/vocab#'
+
+
+   Deprecated alias of FASTRDF: the time series virtualization vocabulary moved from the chrontext
+   namespace (LEGACY_CHRONTEXT) to the fastrdf vocabulary.
+
+
+.. py:data:: CONFIG
+   :value: 'https://datatreehouse.github.io/fastrdf/config#'
+
+
+   The namespace of fastrdf's configuration vocabulary.
+
+
+.. py:data:: CONFIG_GRAPH
+   :value: 'https://datatreehouse.github.io/fastrdf/config#ConfigGraph'
+
+
+   The named graph that holds the configuration of a model.
+
+
+.. py:data:: DATABASES
+   :type:  Dict[str, str]
+
+.. py:data:: DATABASE_PARAMETERS
+   :type:  Dict[str, List[str]]
+
+.. py:data:: DATABASE_SECRETS
+   :type:  Dict[str, List[str]]
+
+.. py:data:: DCTERMS
+   :value: 'http://purl.org/dc/terms/'
+
+
+.. py:data:: FASTRDF
+   :value: 'https://datatreehouse.github.io/fastrdf/vocab#'
+
+
+   The fastrdf vocabulary, which holds the time series virtualization vocabulary (fastrdf:hasTimeseries,
+   fastrdf:hasDataPoint, fastrdf:hasTimestamp, fastrdf:hasValue, fastrdf:hasResource, fastrdf:hasExternalId,
+   fastrdf:FloorDateTimeToSecondsInterval, fastrdf:dateBin, ...).
+
+
+.. py:data:: GENERAL_SQL
+   :value: 'sql'
+
+
+.. py:data:: GENERATED_PREFIXES
+   :value: 8
+
+
+.. py:data:: KQL_DATABASES
+   :value: ('kusto',)
+
+
+.. py:data:: LEGACY_CHRONTEXT
+   :value: 'https://github.com/DataTreehouse/chrontext#'
+
+
+   The former namespace of the time series virtualization vocabulary. Deprecated: its IRIs are still
+   accepted in queries, in the predicates of data and in virtualization templates, and are read as the
+   IRI with the same local name in FASTRDF.
+
+
+.. py:data:: OWL
+   :value: 'http://www.w3.org/2002/07/owl#'
+
+
+.. py:data:: PREFIXES
+   :value: 'https://datatreehouse.github.io/fastrdf/config#prefixes'
+
+
+.. py:data:: QUERY_FORMS
+   :type:  Dict[str, tuple]
+
+.. py:data:: QUERY_LANGUAGES
+   :type:  Dict[str, str]
+
+.. py:data:: QUESTION_DOMAINS
+   :type:  Dict[str, str]
+
+.. py:data:: QUESTION_DOMAIN_LABELS
+   :type:  Dict[str, str]
+
+.. py:data:: QUESTION_IRI_PREFIX
+   :value: 'urn:fastrdf:config:question:'
+
+
+.. py:data:: RDFS_LABEL
+   :value: 'http://www.w3.org/2000/01/rdf-schema#label'
+
+
+.. py:data:: RDF_TYPE
+   :value: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'
+
+
+.. py:data:: RESOURCE_OPTIONS
+   :type:  Dict[str, List[str]]
+
+.. py:data:: SELF_DESCRIBING
+   :value: ('osipi', 'pi_points', 'ip21', 'insights_hub')
+
+
+.. py:data:: SHACL
+   :value: 'http://www.w3.org/ns/shacl#'
+
+
+.. py:data:: SQL_DATABASES
+   :value: ('sql', 'duckdb', 'snowflake', 'bigquery', 'databricks', 'timescale', 'fabric_lakehouse',...
+
+
+.. py:data:: SQL_DIALECTS
+   :value: ('duckdb', 'postgres', 'snowflake', 'bigquery', 'databricks')
+
+
+.. py:data:: TSQL_DATABASES
+   :value: ('fabric_warehouse',)
+
+
+.. py:data:: XSD
+   :value: 'http://www.w3.org/2001/XMLSchema#'
+
+

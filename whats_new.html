@@ -1,0 +1,799 @@
+
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="fastrdf API usage guide" href="usage.html"><link rel="prev" title="fastrdf" href="index.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>What’s new - fastrdf 0.31.1</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">fastrdf 0.31.1</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">fastrdf 0.31.1</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">What’s new</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">fastrdf API usage guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config_graph.html">The config graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vocab.html">Vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating from maplib to fastrdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skill.html">Claude Code skill</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/fastrdf/index.html">fastrdf</a><input aria-label="Toggle navigation of fastrdf" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/bundled_questions/index.html">fastrdf.bundled_questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/cim/index.html">fastrdf.cim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/config/index.html">fastrdf.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/describe/index.html">fastrdf.describe</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/fastrdf/graph_explorer/index.html">fastrdf.graph_explorer</a><input aria-label="Toggle navigation of fastrdf.graph_explorer" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/fastrdf/graph_explorer/explore_endpoint/index.html">fastrdf.graph_explorer.explore_endpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/ip21/index.html">fastrdf.ip21</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/fastrdf/opcua/index.html">fastrdf.opcua</a><input aria-label="Toggle navigation of fastrdf.opcua" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/fastrdf/opcua/history/index.html">fastrdf.opcua.history</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/outbound/index.html">fastrdf.outbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/serve/index.html">fastrdf.serve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/storage/index.html">fastrdf.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/virtualization/index.html">fastrdf.virtualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/vq/index.html">fastrdf.vq</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="what-s-new">
+<span id="whats-new"></span><h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">¶</a></h1>
+<section id="what-s-new-in-v0-28-0">
+<span id="whats-new-in-v0280"></span><h2>What’s new in v0.28.0<a class="headerlink" href="#what-s-new-in-v0-28-0" title="Link to this heading">¶</a></h2>
+<p>A release of fastrdf with RML mappings, a summary of a model’s graphs and a SHACL fix. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong>RML.</strong> <code class="docutils literal notranslate"><span class="pre">Model.map_rml</span></code> maps CSV, JSON and XML sources with an RML mapping, in the W3C community group’s vocabulary or the first RML vocabulary, on the R2RML engine. It reads language and datatype maps, XPath with namespaces, and <code class="docutils literal notranslate"><span class="pre">rml:null</span></code>, <code class="docutils literal notranslate"><span class="pre">rml:compression</span></code> and <code class="docutils literal notranslate"><span class="pre">rml:encoding</span></code> on sources, and passes 214 of the 225 cases of the RML-Core, RML-IO and RMLio test suites. <code class="docutils literal notranslate"><span class="pre">Model.map_r2rml</span></code> can also read its mapping from a graph of the model.</p></li>
+<li><p><strong>IRI templates keep letters outside ASCII.</strong> As R2RML defines IRI-safe, <code class="docutils literal notranslate"><span class="pre">http://example.com/{name}</span></code> with <code class="docutils literal notranslate"><span class="pre">Zoë</span></code> gives <code class="docutils literal notranslate"><span class="pre">&lt;http://example.com/Zoë&gt;</span></code> instead of <code class="docutils literal notranslate"><span class="pre">&lt;http://example.com/Zo%C3%AB&gt;</span></code>. <strong>This changes the IRIs</strong> that <code class="docutils literal notranslate"><span class="pre">map_r2rml</span></code> and <code class="docutils literal notranslate"><span class="pre">map_rml</span></code> generate from such values; <code class="docutils literal notranslate"><span class="pre">rr:termType</span> <span class="pre">rml:URI</span></code> gives the earlier encoding.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Model.describe</span></code>.</strong> A summary of each graph: its predicates with the types of their objects and distinct counts, its classes and namespaces, and on request subjects, links between classes, literals, dangling IRIs and overlap between graphs. It prints as aligned tables of bounded length or as Markdown, and its tables are DataFrames.</p></li>
+<li><p><strong>Counts per predicate from the stored tables.</strong> <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">?p</span> <span class="pre">(COUNT(DISTINCT</span> <span class="pre">?s))</span> <span class="pre">(COUNT(DISTINCT</span> <span class="pre">?o))</span> <span class="pre">WHERE</span> <span class="pre">{</span> <span class="pre">?s</span> <span class="pre">?p</span> <span class="pre">?o</span> <span class="pre">}</span> <span class="pre">GROUP</span> <span class="pre">BY</span> <span class="pre">?p</span></code> takes 2.1 ms instead of 55 ms on 3M triples.</p></li>
+<li><p><strong>SHACL.</strong> <code class="docutils literal notranslate"><span class="pre">Model.validate</span></code> no longer panics on a property shape with several values of <code class="docutils literal notranslate"><span class="pre">sh:qualifiedValueShape</span></code>, and <code class="docutils literal notranslate"><span class="pre">m.opcua.add_typing_shapes</span></code> gives a declaration shared by several types one qualified value shape.</p></li>
+<li><p><strong>Graph portal.</strong> The Validator’s Difference page compares two validations in SPARQL and counts the unchanged results instead of listing them (6 s instead of 69 s for 100k results), and the Validator pages show the newest validation when a remembered one is gone.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-27-0">
+<span id="whats-new-in-v0270"></span><h2>What’s new in v0.27.0<a class="headerlink" href="#what-s-new-in-v0-27-0" title="Link to this heading">¶</a></h2>
+<p>A release of fastrdf that makes small queries and small steps cheaper and keeps the full text search index in a serialization. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong>Full text search after deserializing.</strong> <code class="docutils literal notranslate"><span class="pre">m.serialize(path,</span> <span class="pre">raw_db=True)</span></code> keeps the full text search index, so a deserialized model is searched right away instead of indexing every string again: for 4M indexed strings, the first search comes 0.7 s after deserializing into disk storage instead of 5.0 s. Serializing takes longer and is larger with the index.</p></li>
+<li><p><strong>Smaller fixed cost per query.</strong> The small steps of a query, of property paths and of formatting results run on one thread instead of Polars’ streaming engine, and results of plain values and <code class="docutils literal notranslate"><span class="pre">VALUES</span></code> need no plan: the smallest <code class="docutils literal notranslate"><span class="pre">VALUES</span></code> query takes 6.6 ms instead of 27 ms, and BSBM’s explore mix about 29 ms instead of 45 ms.</p></li>
+<li><p><strong>Faster joins, counts and paths.</strong> Index nested loops look up the objects of all rows in one scan, <code class="docutils literal notranslate"><span class="pre">COUNT(DISTINCT)</span></code> over one datatype skips a filter, and <code class="docutils literal notranslate"><span class="pre">DISTINCT</span></code> over a sequence path with <code class="docutils literal notranslate"><span class="pre">+</span></code> or <code class="docutils literal notranslate"><span class="pre">*</span></code> is evaluated for its distinct ends.</p></li>
+<li><p><strong>Small steps outside queries.</strong> <code class="docutils literal notranslate"><span class="pre">map_df</span></code>, R2RML on small tables and the Turtle and HDT writers of small graphs avoid the streaming engine too, up to 1.45 times as fast.</p></li>
+<li><p><strong>Fixes of 0.26.2 slowdowns.</strong> OPTIONAL sub-selects are evaluated with the left side’s values only where virtualized time series use them (the Model portal’s equipment lookup takes 8 ms again instead of 15 ms), and splitting a Kusto query copies only the ids of each part.</p></li>
+<li><p><strong>Graph portal.</strong> The bundled portal browses Cognite Data Fusion projects on the Assets page, keeps the map where it is on a click, no longer crashes on Served power’s whole grid, opens the containment tree to the selected object and scrolls full pages on phones.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-26-2">
+<span id="whats-new-in-v0262"></span><h2>What’s new in v0.26.2<a class="headerlink" href="#what-s-new-in-v0-26-2" title="Link to this heading">¶</a></h2>
+<p>A fix release of fastrdf for the Graph portal’s Served power page. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong>Meter readings through usage points.</strong> Queries that aggregate the readings of many consumers ask the virtualized database only for the time series and aggregates they need: an OPTIONAL sub-select per consumer is evaluated with the consumers it is joined with, also under another name, and GROUP BY is pushed down past <code class="docutils literal notranslate"><span class="pre">EXISTS</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">EXISTS</span></code> and <code class="docutils literal notranslate"><span class="pre">MINUS</span></code> without time series. On a stand-in with 164,000 consumers, one consumer’s Served power series takes 0.06 s instead of 104 s, and the coverage of every consumer for a day 9.9 s instead of 105 s.</p></li>
+<li><p><strong>Filters on static and virtualized variables.</strong> <code class="docutils literal notranslate"><span class="pre">FILTER(?x</span> <span class="pre">=</span> <span class="pre">&lt;...&gt;</span> <span class="pre">&amp;&amp;</span> <span class="pre">?t</span> <span class="pre">&gt;=</span> <span class="pre">...)</span></code> with <code class="docutils literal notranslate"><span class="pre">?x</span></code> not projected gave no solutions; it now filters as written.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-26-1">
+<span id="whats-new-in-v0261"></span><h2>What’s new in v0.26.1<a class="headerlink" href="#what-s-new-in-v0-26-1" title="Link to this heading">¶</a></h2>
+<p>A fix release of fastrdf. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong>Whole-grid queries to Azure Data Explorer.</strong> A virtualized query over many time series is sent as several KQL queries of at most <code class="docutils literal notranslate"><span class="pre">KustoDatabase(max_ids_per_query=2000)</span></code> ids, up to <code class="docutils literal notranslate"><span class="pre">max_concurrent_queries=4</span></code> at once, and their answers are combined. Queries over a grid’s 200,000 usage points no longer go over Azure Data Explorer’s 2 MB query limit; with a 50 ms round trip such a query takes 2.2 s.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">MIN</span></code> and <code class="docutils literal notranslate"><span class="pre">MAX</span></code> over language-tagged strings.</strong> They follow the order of <code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span></code>, by value and then language, instead of giving an unbound value.</p></li>
+<li><p><strong>Faster casts and less memory after reads.</strong> A cast chain over dictionary-encoded literals, as in BSBM BI Q4, is 1.7 times as fast. Reading a file of 16 MiB or more gives the memory it freed back to the OS (613 MB kept instead of 916 MB for 2M long strings), and hybrid and disk storage keep 1081 MB instead of 1760 MB after reading them in batches.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-26-0">
+<span id="whats-new-in-v0260"></span><h2>What’s new in v0.26.0<a class="headerlink" href="#what-s-new-in-v0-26-0" title="Link to this heading">¶</a></h2>
+<p>A release of fastrdf. It needs Python 3.10 or newer (see Breaking changes in <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a>, which has every change).</p>
+<ul class="simple">
+<li><p><strong>Python 3.10 or newer.</strong> fastrdf no longer declares Python 3.9 support; the wheels were already built for Python 3.10 and newer. The release has one wheel per platform.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">geof:simplify</span></code>.</strong> Simplifies a geometry with the Douglas-Peucker algorithm, as in the GeoSPARQL draft after 1.1. The Graph portal’s map uses it to read lighter grid lines.</p></li>
+<li><p><strong>Fewer ids sent to virtualized databases.</strong> A query that restricts time series in one part, e.g. a usage point by its EAN before an <code class="docutils literal notranslate"><span class="pre">OPTIONAL</span></code> or a joined subquery, or with an aggregate named like a variable of its pattern, sends only the ids of the matching time series, not all of them. A query over 222,217 usage points no longer goes over Azure Data Explorer’s 2 MB query limit.</p></li>
+<li><p><strong>Time zones of virtualized databases.</strong> Timestamps a database answers with in a time zone other than UTC are read as UTC instants.</p></li>
+<li><p><strong>Any CIM version.</strong> The Graph portal loads a grid in the CIM namespace of its data, CIM16 or CIM100, and <code class="docutils literal notranslate"><span class="pre">cim.add_reading_types</span></code> types reading types in the namespace it is given.</p></li>
+<li><p><strong>Graph portal.</strong> Large areas sum their time series in the database, the map reads the grid only when the view leaves what was read, and queries an endpoint dropped after a long time are not sent again.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-25-3">
+<span id="whats-new-in-v0253"></span><h2>What’s new in v0.25.3<a class="headerlink" href="#what-s-new-in-v0-25-3" title="Link to this heading">¶</a></h2>
+<p>A release of fastrdf with two speed-ups and three fixes. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong>Faster paths and aggregates.</strong> A zero-length property path between two unbound variables, e.g. <code class="docutils literal notranslate"><span class="pre">?a</span> <span class="pre">ex:p*</span> <span class="pre">?b</span></code>, reads the graph’s nodes from the stored columns: on 10M nodes a <code class="docutils literal notranslate"><span class="pre">COUNT</span></code> over it takes 0.11 s instead of 1.22 s. <code class="docutils literal notranslate"><span class="pre">MIN</span></code> and <code class="docutils literal notranslate"><span class="pre">MAX</span></code> over a column of several types scan each group once instead of sorting it, 15 to 35 times faster.</p></li>
+<li><p><strong>Virtualized queries.</strong> With several time series resources, a virtualized query goes only to the resources whose template has its predicates, so queries without a class pattern no longer give empty rows or fail.</p></li>
+<li><p><strong>Memory limits.</strong> With <code class="docutils literal notranslate"><span class="pre">abort_above_mb</span></code> on a machine with many cores, a large join is stopped with a <code class="docutils literal notranslate"><span class="pre">MemoryError</span></code> before the process is aborted.</p></li>
+<li><p><strong>Graph portal.</strong> The bundled portal stores the times of its model summaries as UTC without a time zone again, so it no longer rewrites them on every start.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-25-2">
+<span id="whats-new-in-v0252"></span><h2>What’s new in v0.25.2<a class="headerlink" href="#what-s-new-in-v0-25-2" title="Link to this heading">¶</a></h2>
+<p>A fix release of fastrdf. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong>Time zones of mapped date-times.</strong> A time zone aware Polars <code class="docutils literal notranslate"><span class="pre">Datetime</span></code> column mapped to an <code class="docutils literal notranslate"><span class="pre">xsd:dateTime</span></code> or <code class="docutils literal notranslate"><span class="pre">xsd:dateTimeStamp</span></code> template parameter keeps its time zone, written as <code class="docutils literal notranslate"><span class="pre">Z</span></code>; it was dropped. A value with a time zone no longer equals the same value without one, as XSD defines them.</p></li>
+<li><p><strong>Virtualized values.</strong> A triple pattern on a value from a virtualized database whose predicate has no template, e.g. <code class="docutils literal notranslate"><span class="pre">?type</span> <span class="pre">cim:IdentifiedObject.name</span> <span class="pre">?name</span></code> for the type of a meter event, is now evaluated on the virtualized results instead of being dropped, so its variables are bound.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-25-1">
+<span id="whats-new-in-v0251"></span><h2>What’s new in v0.25.1<a class="headerlink" href="#what-s-new-in-v0-25-1" title="Link to this heading">¶</a></h2>
+<p>A release of fastrdf with CIM events and two fixes for virtualized time series. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong>CIM events.</strong> Faults, meter events and other CIM events can stay in a database and be queried with CIM predicates only, through the event templates of <code class="docutils literal notranslate"><span class="pre">m.cim</span></code>. The usage guide shows earth faults and meter events in DuckDB, and the Graph portal shows a grid’s faults and meter events in an Events tab of the asset panel and a Faults list on the map.</p></li>
+<li><p><strong>Fixes.</strong> A constant object of a virtualized triple pattern, e.g. a fault kind or an event reason, is now sent to the database as a condition; it was ignored, so every row came back. A template parameter of type <code class="docutils literal notranslate"><span class="pre">ottr:IRI</span></code> filled by the database now comes back as an IRI instead of a string, so comparisons with IRIs match.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-25-0">
+<span id="whats-new-in-v0250"></span><h2>What’s new in v0.25.0<a class="headerlink" href="#what-s-new-in-v0-25-0" title="Link to this heading">¶</a></h2>
+<p>A small release on top of v0.24.0. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">m.cim</span></code>.</strong> The CIM grid tools are bound to the model: <code class="docutils literal notranslate"><span class="pre">m.cim.cut_to_graph(...)</span></code> cuts part of a grid out, and <code class="docutils literal notranslate"><span class="pre">m.cim.add_serves</span></code>, <code class="docutils literal notranslate"><span class="pre">m.cim.add_reading_types</span></code> and the meter reading templates work on the model directly. <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">cim</span></code> still works.</p></li>
+<li><p><strong>CIM measurement time series.</strong> The values of Analog, Discrete, Accumulator and StringMeasurement measurements, and meter readings, can stay in a database and be queried with CIM predicates only. <code class="docutils literal notranslate"><span class="pre">m.cim.measurement_template</span></code> and <code class="docutils literal notranslate"><span class="pre">m.cim.meter_readings_template</span></code> are the Model portal’s CIM templates, which you give to <code class="docutils literal notranslate"><span class="pre">m.add_virtualization</span></code> for your own resources. The usage guide shows it with DuckDB.</p></li>
+<li><p><strong>Breaking.</strong> <code class="docutils literal notranslate"><span class="pre">cim</span></code> no longer has default chrontext resources, since they vary between deployments: <code class="docutils literal notranslate"><span class="pre">add_meter_readings_virtualization</span></code>, <code class="docutils literal notranslate"><span class="pre">meter_readings_resources</span></code> and <code class="docutils literal notranslate"><span class="pre">METER_READINGS_RESOURCE</span></code> are gone, and the meter reading templates, shapes and annotations take the resource name. Register resources with <code class="docutils literal notranslate"><span class="pre">m.add_virtualization(vdb,</span> <span class="pre">resources={name:</span> <span class="pre">m.cim.meter_readings_template(name)})</span></code>.</p></li>
+<li><p><strong>Fix.</strong> A query over virtualized time series whose static part is a join of joins, such as the meter readings under a root on the Model portal’s Served power page, failed; it now answers.</p></li>
+</ul>
+</section>
+<section id="what-s-new-in-v0-24-0">
+<span id="whats-new-in-v0240"></span><h2>What’s new in v0.24.0<a class="headerlink" href="#what-s-new-in-v0-24-0" title="Link to this heading">¶</a></h2>
+<p>A performance release: most SPARQL queries run on fastrdf’s dictionary codes instead of building RDF terms, and small queries cost about half as much. It also fixes wrong or failing results for <code class="docutils literal notranslate"><span class="pre">OPTIONAL</span></code>, <code class="docutils literal notranslate"><span class="pre">MINUS</span></code>, <code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span></code> and property paths. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has every change.</p>
+<section id="changed-results">
+<h3>Changed results<a class="headerlink" href="#changed-results" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Sequence property paths with a closure step, e.g. <code class="docutils literal notranslate"><span class="pre">?s</span> <span class="pre">ex:includes/rdf:rest+</span> <span class="pre">?o</span></code>, give one solution per intermediate node, as SPARQL joins the steps of a sequence. They gave each pair of ends once, so queries that relied on that now need <code class="docutils literal notranslate"><span class="pre">DISTINCT</span></code>.</p></li>
+<li><p>Zero-length paths whose ends are both unbound, e.g. <code class="docutils literal notranslate"><span class="pre">?s</span> <span class="pre">ex:p*</span> <span class="pre">?o</span></code>, match every subject and object of the graph to itself, as SPARQL defines them.</p></li>
+</ul>
+</section>
+<section id="highlights">
+<h3>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Smaller fixed cost per query.</strong> A query no longer switches to a fresh 1 GB stack, and small plans are collected on a helper thread instead of Polars’ thread pool: small queries take about half as long.</p></li>
+<li><p><strong>Joins on codes.</strong> Joins push their values into the next lookup as dictionary codes, <code class="docutils literal notranslate"><span class="pre">COUNT(*)</span></code> over stars, chains, <code class="docutils literal notranslate"><span class="pre">EXISTS</span></code>, <code class="docutils literal notranslate"><span class="pre">OPTIONAL</span></code>, <code class="docutils literal notranslate"><span class="pre">MINUS</span></code> and <code class="docutils literal notranslate"><span class="pre">UNION</span></code> is counted without building rows, and selective basic graph patterns from a constant subject or object are evaluated by index nested loops when their estimated time is below the general path’s (BSBM explore mix 1.6 times as fast).</p></li>
+<li><p><strong>Statistics.</strong> Each segment keeps a sketch of its subjects and objects, exact distinct counts and Bloom filters, used to order joins and skip segments; <code class="docutils literal notranslate"><span class="pre">Model.analyze(deep=True)</span></code> adds exact counts of the codes two tables share.</p></li>
+<li><p><strong>Counts and paths.</strong> Whole-graph counts are answered from the stored tables, <code class="docutils literal notranslate"><span class="pre">COUNT(DISTINCT)</span></code> uses a bitset over codes and is cached, and transitive paths walk the tables’ indexes on codes.</p></li>
+<li><p><strong>Updates and storage.</strong> Small updates are buffered per table, hybrid and disk dictionaries stay out of memory with a Bloom filter for absent strings, and dropped models give back their memory and threads.</p></li>
+<li><p><strong>Fixes.</strong> <code class="docutils literal notranslate"><span class="pre">OPTIONAL</span></code> over <code class="docutils literal notranslate"><span class="pre">UNION</span></code>, <code class="docutils literal notranslate"><span class="pre">MINUS</span></code> and <code class="docutils literal notranslate"><span class="pre">OPTIONAL</span></code> on variables of several types, nested negations in linear time, <code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span></code> across numeric datatypes, control characters in N-Triples and SPARQL JSON, and SHACL-SPARQL <code class="docutils literal notranslate"><span class="pre">MINUS</span></code> with pre-bound variables.</p></li>
+</ul>
+</section>
+</section>
+<section id="what-s-new-in-v0-23-1">
+<span id="whats-new-in-v0231"></span><h2>What’s new in v0.23.1<a class="headerlink" href="#what-s-new-in-v0-23-1" title="Link to this heading">¶</a></h2>
+<p>A fix release for v0.23.0: <code class="docutils literal notranslate"><span class="pre">FILTER</span> <span class="pre">(NOT)</span> <span class="pre">EXISTS</span></code> over virtualized time series works again, and the Linux wheels that were missing from PyPI for v0.23.0 are published. It also uses less memory and time in three places: a small <code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">DATA</span></code> no longer takes time in proportion to the model (about 2 ms for one triple in a model of 1.4M triples, in every storage mode), writing Turtle, RDF/XML and JSON-LD no longer holds the whole output in memory (68 MB instead of 587 MB above the model for 117 MB of N-Triples), and reading files with many predicates has no fixed cost per predicate (204 MB instead of 507 MB for 2,000 predicates, and 2 to 3 times faster). See <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a>.</p>
+</section>
+<section id="what-s-new-in-v0-23-0">
+<span id="whats-new-in-v0230"></span><h2>What’s new in v0.23.0<a class="headerlink" href="#what-s-new-in-v0-23-0" title="Link to this heading">¶</a></h2>
+<p>A short guide to v0.23.0, which adds features and fixes to v0.22.1 and changes some APIs (see Breaking changes). <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has the full details, <a class="reference internal" href="usage.html"><span class="std std-doc">API_USAGE.md</span></a> has worked examples, and the <a class="reference external" href="https://datatreehouse.github.io/fastrdf/">documentation site</a> has both with the API reference.</p>
+<section id="id1">
+<span id="highlights-1"></span><h3>Highlights<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Graph algorithms.</strong> <code class="docutils literal notranslate"><span class="pre">fastrdf:component</span></code>, <code class="docutils literal notranslate"><span class="pre">fastrdf:bridge</span></code> and <code class="docutils literal notranslate"><span class="pre">fastrdf:articulationPoint</span></code> find connected components, bridges and articulation points as magic predicates, with <code class="docutils literal notranslate"><span class="pre">fastrdf:avoid</span></code> for what-if analysis.</p></li>
+<li><p><strong>CIM grids.</strong> <code class="docutils literal notranslate"><span class="pre">cim.scissors.cut_to_graph</span></code> cuts part of a grid out with SPARQL, and <code class="docutils literal notranslate"><span class="pre">cim.add_serves</span></code> reads the serves relations from several graphs.</p></li>
+<li><p><strong>Memory limits per query.</strong> <code class="docutils literal notranslate"><span class="pre">Model.query(max_memory_mb=...)</span></code> stops a query at its own memory limit, and a timed-out or abandoned query stops at once instead of running on.</p></li>
+<li><p><strong>One set of default prefixes.</strong> <code class="docutils literal notranslate"><span class="pre">fastrdf.well_known_prefixes()</span></code> is fastrdf’s only table of defaults, with <code class="docutils literal notranslate"><span class="pre">cim</span></code> for CIM100, and prefixes can be kept in the config graph.</p></li>
+<li><p><strong>Durable portal writes.</strong> The writable Model portal answers a write only once it is published, and leaves a rebuilt default graph out of its snapshots.</p></li>
+<li><p><strong>SPARQL additions.</strong> DESCRIBE, the XPath math functions (<code class="docutils literal notranslate"><span class="pre">math:sqrt</span></code>, <code class="docutils literal notranslate"><span class="pre">math:pow</span></code>, …), parameterised updates and per-row REGEX patterns.</p></li>
+<li><p><strong>Faster reading.</strong> Turtle, TriG, N-Triples, N-Quads, RDF/XML and CIM/XML parse faster, and <code class="docutils literal notranslate"><span class="pre">map_json</span></code>/<code class="docutils literal notranslate"><span class="pre">map_xml</span></code> map many documents at once.</p></li>
+<li><p><strong>Correct results.</strong> Fixes for joins of mixed types, FILTER placement, string comparisons, GROUP BY and numeric type promotion, checked against the W3C SPARQL 1.0 and RDF 1.0 suites, which now run with the tests.</p></li>
+</ul>
+</section>
+<section id="major-features">
+<h3>Major features<a class="headerlink" href="#major-features" title="Link to this heading">¶</a></h3>
+<p><strong>Graph algorithms.</strong> <code class="docutils literal notranslate"><span class="pre">?n</span> <span class="pre">fastrdf:component</span> <span class="pre">?o</span></code> (or strongly connected with <code class="docutils literal notranslate"><span class="pre">fastrdf:strong</span> <span class="pre">true</span></code>), <code class="docutils literal notranslate"><span class="pre">?a</span> <span class="pre">fastrdf:bridge</span> <span class="pre">?o</span></code> and <code class="docutils literal notranslate"><span class="pre">?n</span> <span class="pre">fastrdf:articulationPoint</span> <span class="pre">?o</span></code> run union-find and iterative Tarjan over the cached integer graph. Edges come from predicates or from other patterns’ rows (<code class="docutils literal notranslate"><span class="pre">fastrdf:edgeSource</span></code>/<code class="docutils literal notranslate"><span class="pre">fastrdf:edgeTarget</span></code>), and <code class="docutils literal notranslate"><span class="pre">fastrdf:avoid</span></code> leaves nodes out without changing the model. They are checked against brute force and the LDBC Graphalytics validation graphs.</p>
+<p><strong>Memory limits.</strong> A timeout stops a runaway query on time but not its memory. <code class="docutils literal notranslate"><span class="pre">max_memory_mb</span></code> on <code class="docutils literal notranslate"><span class="pre">query</span></code> and <code class="docutils literal notranslate"><span class="pre">update</span></code>, and a default with <code class="docutils literal notranslate"><span class="pre">fastrdf.set_memory_limit(max_query_memory_mb=...)</span></code> that served queries use too, stop a query when it grows past its limit. Joins of timed-out or cancelled queries stop without aborting the process, and the next query waits for their memory to be freed.</p>
+<p><strong>Prefixes.</strong> <code class="docutils literal notranslate"><span class="pre">fastrdf.well_known_prefixes()</span></code> lists the 43 default prefixes (<code class="docutils literal notranslate"><span class="pre">cim</span></code> is CIM100, <code class="docutils literal notranslate"><span class="pre">cim16</span></code> CIM16). <code class="docutils literal notranslate"><span class="pre">fastrdf.config</span></code> keeps a model’s own prefixes in its config graph as SHACL prefix declarations, and <code class="docutils literal notranslate"><span class="pre">generate_prefixes</span></code> suggests names for the namespaces a graph uses.</p>
+<p><strong>SPARQL.</strong> DESCRIBE returns the triples of the described IRIs. The XPath 3.1 math functions run the specification’s examples as tests. <code class="docutils literal notranslate"><span class="pre">update(bindings=...)</span></code> parameterises updates, <code class="docutils literal notranslate"><span class="pre">REGEX</span></code> and <code class="docutils literal notranslate"><span class="pre">STRBEFORE</span></code>/<code class="docutils literal notranslate"><span class="pre">STRAFTER</span></code> take arguments that differ per row, and <code class="docutils literal notranslate"><span class="pre">query(bindings=...)</span></code> accepts Python <code class="docutils literal notranslate"><span class="pre">bool</span></code>, <code class="docutils literal notranslate"><span class="pre">int</span></code> and <code class="docutils literal notranslate"><span class="pre">float</span></code>.</p>
+<p><strong>Performance.</strong> The vendored oxttl parsers and the RDF/XML parser are faster; <code class="docutils literal notranslate"><span class="pre">map_json</span></code> and <code class="docutils literal notranslate"><span class="pre">map_xml</span></code> add up to a thousand documents at once (20,000 JSON documents: 36 s to 0.31 s); vector literals are stored packed (about two fifths of the memory); joins on two shared variables no longer take quadratic memory; reasoning with <code class="docutils literal notranslate"><span class="pre">owl:sameAs</span></code> uses one representative per group; small-batch steps of streams and <code class="docutils literal notranslate"><span class="pre">scratch_graphs</span></code> cost less, especially in hybrid and disk storage.</p>
+</section>
+<section id="fixes">
+<h3>Fixes<a class="headerlink" href="#fixes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Joins on variables with values of several kinds no longer match values of different kinds, which gave wrong <code class="docutils literal notranslate"><span class="pre">owl:sameAs</span></code> merges and OPTIONAL results.</p></li>
+<li><p>A FILTER after VALUES, a property path, GRAPH or SERVICE is no longer dropped, and a FILTER in a nested group no longer sees the enclosing group’s variables.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXISTS</span></code> and <code class="docutils literal notranslate"><span class="pre">NOT</span> <span class="pre">EXISTS</span></code> treat a variable left unbound by OPTIONAL, UNION or VALUES as free, as SPARQL 1.1 says, and use less memory.</p></li>
+<li><p>String comparisons and MIN/MAX of stored strings use codepoint order.</p></li>
+<li><p>GROUP BY a variable the grouped pattern does not bind gives one group, and a SELECT expression that is a GROUP BY expression is the group’s value.</p></li>
+<li><p>Arithmetic follows SPARQL’s numeric type promotion, without overflow on small integer types, and no longer runs away in memory on many datatypes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-(0.0e0)</span></code> is negative zero, an empty <code class="docutils literal notranslate"><span class="pre">rdf:parseType=&quot;Literal&quot;</span></code> is read, and property paths with a constant of another type give no solutions instead of panicking.</p></li>
+<li><p>Security: quick-xml 0.41 and zstd 0.13.4, and DuckDB 1.5.6.</p></li>
+</ul>
+</section>
+<section id="breaking-changes">
+<h3>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Change</p></th>
+<th class="head"><p>Migration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Model.reason(profile,</span> <span class="pre">...)</span></code> is now <code class="docutils literal notranslate"><span class="pre">Model.infer(profile=...,</span> <span class="pre">...)</span></code></p></td>
+<td><p>Rename the call; the parameters and <code class="docutils literal notranslate"><span class="pre">ReasoningResult</span></code> are the same</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Model.update(update,</span> <span class="pre">graph=G)</span></code> writes to <code class="docutils literal notranslate"><span class="pre">G</span></code>, as <code class="docutils literal notranslate"><span class="pre">WITH</span> <span class="pre">&lt;G&gt;</span></code></p></td>
+<td><p>Updates that relied on writing to the default graph must add <code class="docutils literal notranslate"><span class="pre">GRAPH</span></code> or drop <code class="docutils literal notranslate"><span class="pre">graph=</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>A misspelt magic predicate, or <code class="docutils literal notranslate"><span class="pre">fastrdf:fts</span></code> without an index, is an error</p></td>
+<td><p>Fix the predicate name, or add the full text index</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STRSTARTS</span></code>, <code class="docutils literal notranslate"><span class="pre">STRENDS</span></code> and <code class="docutils literal notranslate"><span class="pre">CONTAINS</span></code> with a non-string second argument from the data are unbound</p></td>
+<td><p>Check filters that relied on the query failing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">*</span></code> give the promoted XPath datatype, e.g. <code class="docutils literal notranslate"><span class="pre">xsd:integer</span></code> for two <code class="docutils literal notranslate"><span class="pre">xsd:int</span></code></p></td>
+<td><p>Check code that read the result’s datatype</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="what-s-new-in-v0-22-1">
+<span id="whats-new-in-v0221"></span><h2>What’s new in v0.22.1<a class="headerlink" href="#what-s-new-in-v0-22-1" title="Link to this heading">¶</a></h2>
+<p>A short guide to v0.22.1, which adds features and fixes to v0.22.0. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has the full details, and <a class="reference internal" href="usage.html"><span class="std std-doc">API_USAGE.md</span></a> has worked examples.</p>
+<section id="id2">
+<span id="highlights-2"></span><h3>Highlights<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Reasoning.</strong> <code class="docutils literal notranslate"><span class="pre">m.reason(profile=&quot;owl-rl&quot;</span> <span class="pre">|</span> <span class="pre">&quot;rdfs-plus&quot;</span> <span class="pre">|</span> <span class="pre">&quot;rdfs&quot;)</span></code> materializes OWL 2 RL, RDFS-Plus or RDFS entailments and reports violations.</p></li>
+<li><p><strong>R2RML.</strong> <code class="docutils literal notranslate"><span class="pre">m.map_r2rml(mapping,</span> <span class="pre">database=...)</span></code> maps relational data with W3C R2RML mappings, column by column in parallel.</p></li>
+<li><p><strong>Microsoft Fabric.</strong> <code class="docutils literal notranslate"><span class="pre">m.map_fabric(ontology,</span> <span class="pre">lakehouse=...,</span> <span class="pre">eventhouse=...)</span></code> maps a Fabric IQ ontology and its data, and virtualizes its time series.</p></li>
+<li><p><strong>SPARQL extensions.</strong> Window functions, ORDER BY inside aggregates, <code class="docutils literal notranslate"><span class="pre">LATERAL</span></code>, GRAPH blocks in CONSTRUCT, and <code class="docutils literal notranslate"><span class="pre">update</span></code> reports what it changed.</p></li>
+<li><p><strong>Keyset pagination.</strong> <code class="docutils literal notranslate"><span class="pre">m.query_pages(query,</span> <span class="pre">page_size=...)</span></code> iterates over large SELECT results page by page, and <code class="docutils literal notranslate"><span class="pre">serve</span></code> pages them with <code class="docutils literal notranslate"><span class="pre">page_size</span></code> and <code class="docutils literal notranslate"><span class="pre">page_token</span></code>.</p></li>
+<li><p><strong>Vector search.</strong> <code class="docutils literal notranslate"><span class="pre">fastrdf:vector</span></code> literals hold embeddings, and <code class="docutils literal notranslate"><span class="pre">fastrdf:vectorSearch</span></code> finds the nearest ones.</p></li>
+<li><p><strong>Streams on a persistent model.</strong> <code class="docutils literal notranslate"><span class="pre">stream=True,</span> <span class="pre">in_place=True</span></code> maps each batch into the model itself, so steps can join batches with the model’s other graphs.</p></li>
+<li><p><strong>Outbound connection policy.</strong> <code class="docutils literal notranslate"><span class="pre">fastrdf.set_outbound_policy(mode=&quot;public&quot;</span> <span class="pre">|</span> <span class="pre">&quot;allowlist&quot;,</span> <span class="pre">allow=[...])</span></code> decides which hosts fastrdf may connect to, against SSRF; cloud metadata services are always refused.</p></li>
+<li><p><strong>SHACL entailment.</strong> Shapes graphs that declare <code class="docutils literal notranslate"><span class="pre">sh:entailment</span></code> RDFS or OWL are validated over the matching <code class="docutils literal notranslate"><span class="pre">reason</span></code> profile, and complex result paths are kept in reports.</p></li>
+<li><p><strong>Graph management with a storage folder.</strong> <code class="docutils literal notranslate"><span class="pre">CLEAR</span></code>, <code class="docutils literal notranslate"><span class="pre">DROP</span></code>, <code class="docutils literal notranslate"><span class="pre">COPY</span></code>, <code class="docutils literal notranslate"><span class="pre">MOVE</span></code> and <code class="docutils literal notranslate"><span class="pre">truncate_graph</span></code> work in hybrid and disk storage.</p></li>
+</ul>
+</section>
+<section id="id3">
+<span id="major-features-1"></span><h3>Major features<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p><strong>Reasoning profiles.</strong> <code class="docutils literal notranslate"><span class="pre">m.reason(profile=...,</span> <span class="pre">graph=None,</span> <span class="pre">target_graph=None)</span></code> runs a built-in ruleset on the Datalog engine and returns a <code class="docutils literal notranslate"><span class="pre">ReasoningResult</span></code> with the number of inferred triples and the violations found. <code class="docutils literal notranslate"><span class="pre">&quot;owl-rl&quot;</span></code> implements the OWL 2 RL/RDF rules, <code class="docutils literal notranslate"><span class="pre">&quot;rdfs-plus&quot;</span></code> adds the common OWL property rules to RDFS, and <code class="docutils literal notranslate"><span class="pre">&quot;rdfs&quot;</span></code> is RDFS alone. The profiles are tested with the W3C OWL 2 RL, RDF 1.1 Semantics and SPARQL 1.1 entailment suites.</p>
+<p><strong>R2RML.</strong> <code class="docutils literal notranslate"><span class="pre">m.map_r2rml(mapping,</span> <span class="pre">database=None,</span> <span class="pre">tables=None,</span> <span class="pre">base_iri=None,</span> <span class="pre">graph=None)</span></code> runs each logical table once, against a database in <code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization</span></code>, a DuckDB connection or polars DataFrames, and evaluates the term maps column by column in parallel. It is tested with the W3C R2RML test cases.</p>
+<p><strong>Microsoft Fabric.</strong> <code class="docutils literal notranslate"><span class="pre">m.map_fabric(...)</span></code> turns a Fabric IQ ontology into OWL, maps the bound lakehouse data with a generated R2RML mapping (which it returns), and virtualizes time series in the lakehouse (SQL) or eventhouse (KQL).</p>
+<p><strong>SPARQL additions.</strong></p>
+<ul class="simple">
+<li><p>Window functions: <code class="docutils literal notranslate"><span class="pre">ROW_NUMBER()</span></code>, <code class="docutils literal notranslate"><span class="pre">RANK()</span></code>, <code class="docutils literal notranslate"><span class="pre">DENSE_RANK()</span></code> and the aggregates with <code class="docutils literal notranslate"><span class="pre">OVER</span> <span class="pre">(PARTITION</span> <span class="pre">BY</span> <span class="pre">...</span> <span class="pre">ORDER</span> <span class="pre">BY</span> <span class="pre">...</span> <span class="pre">ROWS</span> <span class="pre">BETWEEN</span> <span class="pre">...)</span></code>, in SELECT, BIND, FILTER and HAVING.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GROUP_CONCAT(?x;</span> <span class="pre">SEPARATOR=&quot;,</span> <span class="pre">&quot;</span> <span class="pre">ORDER</span> <span class="pre">BY</span> <span class="pre">?y)</span></code> and <code class="docutils literal notranslate"><span class="pre">SAMPLE(?x</span> <span class="pre">ORDER</span> <span class="pre">BY</span> <span class="pre">?y)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LATERAL</span></code> correlated subqueries (SEP-0006), e.g. the top N per entity.</p></li>
+<li><p>GRAPH blocks in CONSTRUCT templates, as in Apache Jena; <code class="docutils literal notranslate"><span class="pre">insert</span></code> writes each block to its graph in one pass.</p></li>
+<li><p>Statistical aggregates from Apache Jena: <code class="docutils literal notranslate"><span class="pre">agg:stdev</span></code>, <code class="docutils literal notranslate"><span class="pre">agg:variance</span></code> and their sample and population variants, also as window functions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m.update(...)</span></code> returns the triples really inserted and deleted per graph, and with <code class="docutils literal notranslate"><span class="pre">return_triples=True</span></code> the triples themselves.</p></li>
+</ul>
+<p><strong>Vectors.</strong> Polars array columns map to <code class="docutils literal notranslate"><span class="pre">fastrdf:vector</span></code> literals. With <code class="docutils literal notranslate"><span class="pre">IndexingOptions(vectors=True)</span></code>, <code class="docutils literal notranslate"><span class="pre">fastrdf:vectorSearch</span></code> finds the nearest vectors by cosine, dot product or Euclidean distance, exactly or with an approximate index.</p>
+<p><strong>In-place streams.</strong> <code class="docutils literal notranslate"><span class="pre">m.map(...,</span> <span class="pre">stream=True,</span> <span class="pre">in_place=True)</span></code> runs every batch in the model under its write lock. <code class="docutils literal notranslate"><span class="pre">.drop_graphs([...])</span></code> removes per-batch graphs, and <code class="docutils literal notranslate"><span class="pre">compact_every=N</span></code> compacts the model as it goes. <code class="docutils literal notranslate"><span class="pre">m.drop_graphs(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">m.scratch_graphs(...):</span></code> do the same outside streams.</p>
+<p><strong>Outbound policy.</strong> Every connection fastrdf makes for a configuration, a virtualized database, <code class="docutils literal notranslate"><span class="pre">query_external</span></code>, <code class="docutils literal notranslate"><span class="pre">map_osipi</span></code>, <code class="docutils literal notranslate"><span class="pre">map_insights_hub</span></code>, <code class="docutils literal notranslate"><span class="pre">map_cdf</span></code>, IP.21 or OPC UA is checked against the policy before connecting, including redirects and every address a host resolves to. Refusals raise <code class="docutils literal notranslate"><span class="pre">fastrdf.OutboundError</span></code>. <code class="docutils literal notranslate"><span class="pre">fastrdf.outbound</span></code> has the same checks for your own clients.</p>
+<p><strong>Keyset pagination.</strong> <code class="docutils literal notranslate"><span class="pre">m.query_pages(query,</span> <span class="pre">page_size=10000)</span></code> and <code class="docutils literal notranslate"><span class="pre">m.query_page(query,</span> <span class="pre">page_token=...)</span></code> return pages of a SELECT query ordered by its ORDER BY, with a token for the next page, so deep pages cost the same as the first. Pages can be SPARQL JSON results. <code class="docutils literal notranslate"><span class="pre">serve</span></code> exposes them on its endpoints, and applies the <code class="docutils literal notranslate"><span class="pre">limit</span></code> and <code class="docutils literal notranslate"><span class="pre">offset</span></code> protocol parameters.</p>
+</section>
+<section id="id4">
+<span id="fixes-1"></span><h3>Fixes<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The FILTER of an OPTIONAL can use variables bound before the OPTIONAL, and variables left unbound by an OPTIONAL or UNION join correctly with the rest of their group.</p></li>
+<li><p>Deeply nested <code class="docutils literal notranslate"><span class="pre">REGEX</span></code>, <code class="docutils literal notranslate"><span class="pre">SUBSTR</span></code> and <code class="docutils literal notranslate"><span class="pre">REPLACE</span></code> calls parse in linear time (they could hang <code class="docutils literal notranslate"><span class="pre">map_csvw</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FILTER</span> <span class="pre">(NOT)</span> <span class="pre">EXISTS</span></code> is correct next to variable predicate patterns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GRAPH</span> <span class="pre">?g</span> <span class="pre">{</span> <span class="pre">…</span> <span class="pre">}</span></code> keeps <code class="docutils literal notranslate"><span class="pre">?g</span></code> in scope on a model without named graphs, so <code class="docutils literal notranslate"><span class="pre">GROUP</span> <span class="pre">BY</span> <span class="pre">?g</span></code> gives an empty result instead of an error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">COUNT(DISTINCT</span> <span class="pre">?x)</span></code> no longer counts unbound as a value; <code class="docutils literal notranslate"><span class="pre">SAMPLE</span></code> skips unbound values, and <code class="docutils literal notranslate"><span class="pre">AVG</span></code> of nothing is 0.</p></li>
+<li><p>ORDER BY sorts numbers of different datatypes by value, and puts blank nodes before IRIs as SPARQL specifies.</p></li>
+<li><p>Virtualized time series queries now match materialized results for subqueries in joins, GROUP BY on timestamps, empty aggregates and repeated data point patterns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GraphSnapshots</span></code> no longer duplicates graphs on restore or rewrites them all after it, and backs off when the store fails.</p></li>
+<li><p>Vector functions and search agree with numpy and scipy on edge cases.</p></li>
+<li><p>Streams hand their blank node counters back, so later streams don’t reuse labels.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fastrdf.storage</span></code> gives the same version token on every backend.</p></li>
+</ul>
+</section>
+<section id="id5">
+<span id="breaking-changes-1"></span><h3>Breaking changes<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Change</p></th>
+<th class="head"><p>Migration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Model.update</span></code> returns the changes per graph instead of <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Ignore the result, or use it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IRI()</span></code>, <code class="docutils literal notranslate"><span class="pre">URI()</span></code> and <code class="docutils literal notranslate"><span class="pre">fn:castToIRI</span></code> give unbound for invalid or relative IRIs</p></td>
+<td><p>Check queries that built IRIs from unvalidated strings</p></td>
+</tr>
+<tr class="row-even"><td><p>The time series vocabulary moved from <code class="docutils literal notranslate"><span class="pre">chrontext:</span></code> to <code class="docutils literal notranslate"><span class="pre">fastrdf:</span></code> (<code class="docutils literal notranslate"><span class="pre">fastrdf:hasTimeseries</span></code>, <code class="docutils literal notranslate"><span class="pre">fastrdf:hasDataPoint</span></code>, …)</p></td>
+<td><p>Nothing for queries and data: the old IRIs are still read. Custom Python virtualized databases that compare function IRIs must compare with the <code class="docutils literal notranslate"><span class="pre">fastrdf:</span></code> ones</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AVG</span></code> of integers is <code class="docutils literal notranslate"><span class="pre">xsd:decimal</span></code> (and of floats <code class="docutils literal notranslate"><span class="pre">xsd:float</span></code>)</p></td>
+<td><p>Check code that read the AVG column as an integer or double type</p></td>
+</tr>
+<tr class="row-even"><td><p>Rust: <code class="docutils literal notranslate"><span class="pre">UpdateResult</span></code> has <code class="docutils literal notranslate"><span class="pre">changes</span></code>, and <code class="docutils literal notranslate"><span class="pre">delete_construct_result</span></code>/<code class="docutils literal notranslate"><span class="pre">delete_triples_vec</span></code> take <code class="docutils literal notranslate"><span class="pre">keep_triples</span></code></p></td>
+<td><p>Pass <code class="docutils literal notranslate"><span class="pre">keep_triples=false</span></code> for the old behaviour</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="what-s-new-in-v0-22-0-since-v0-20-32">
+<span id="whats-new-in-v0220-since-v02032"></span><h2>What’s new in v0.22.0 (since v0.20.32)<a class="headerlink" href="#what-s-new-in-v0-22-0-since-v0-20-32" title="Link to this heading">¶</a></h2>
+<p>A short guide for deciding whether to upgrade from v0.20.32 to v0.22.0. It covers v0.20.33, v0.21.0 and v0.22.0. <a class="reference internal" href="changes.html"><span class="std std-doc">CHANGES.md</span></a> has the full details, and <a class="reference internal" href="usage.html"><span class="std std-doc">API_USAGE.md</span></a> has worked examples.</p>
+<section id="id6">
+<span id="highlights-3"></span><h3>Highlights<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Queries no longer run out of memory.</strong> Over a memory limit (80% of system memory by default), joins, aggregations, sorts and results spill to disk.</p></li>
+<li><p><strong>Much faster.</strong> Turtle is read 40–60% faster, RDF/XML is written 56× faster, SHACL validation is 67–93% faster, and Datalog is about 2× faster.</p></li>
+<li><p><strong>Graphs larger than RAM.</strong> <code class="docutils literal notranslate"><span class="pre">Model(storage=&quot;memory&quot;</span> <span class="pre">|</span> <span class="pre">&quot;hybrid&quot;</span> <span class="pre">|</span> <span class="pre">&quot;disk&quot;)</span></code> keeps dictionaries and triple tables on disk.</p></li>
+<li><p><strong>One-file models.</strong> <code class="docutils literal notranslate"><span class="pre">m.serialize()</span></code> writes a single Parquet-based <code class="docutils literal notranslate"><span class="pre">.fastrdf</span></code> file, locally or to <code class="docutils literal notranslate"><span class="pre">s3://</span></code>, <code class="docutils literal notranslate"><span class="pre">gs://</span></code> or <code class="docutils literal notranslate"><span class="pre">az://</span></code>.</p></li>
+<li><p><strong>More SPARQL.</strong> Federated <code class="docutils literal notranslate"><span class="pre">SERVICE</span></code> and <code class="docutils literal notranslate"><span class="pre">LOAD</span></code>, length-constrained and shortest paths, <code class="docutils literal notranslate"><span class="pre">ASK</span></code>, date and duration arithmetic, <code class="docutils literal notranslate"><span class="pre">INSERT</span> <span class="pre">DATA</span></code>/<code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">DATA</span></code>, and many W3C compliance fixes.</p></li>
+<li><p><strong>Serve and stream.</strong> <code class="docutils literal notranslate"><span class="pre">m.serve()</span></code> exposes a model over the SPARQL 1.1 Protocol and Arrow Flight, and <code class="docutils literal notranslate"><span class="pre">stream=True</span></code> maps unbounded inputs batch by batch.</p></li>
+<li><p><strong>Timeouts.</strong> <code class="docutils literal notranslate"><span class="pre">query</span></code> and <code class="docutils literal notranslate"><span class="pre">update</span></code> take <code class="docutils literal notranslate"><span class="pre">timeout=</span></code> and stop long queries; <code class="docutils literal notranslate"><span class="pre">serve</span></code> stops queries at a timeout and when their client disconnects.</p></li>
+<li><p><strong>Models kept in object storage.</strong> <code class="docutils literal notranslate"><span class="pre">serve</span></code> snapshots a served model after changes, and the writable Model portal keeps one file per graph, shared by several writers.</p></li>
+</ul>
+</section>
+<section id="id7">
+<span id="major-features-2"></span><h3>Major features<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p><strong>Storage modes.</strong> <code class="docutils literal notranslate"><span class="pre">Model(storage=...,</span> <span class="pre">storage_folder=...)</span></code>, also for <code class="docutils literal notranslate"><span class="pre">Model.deserialize</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;memory&quot;</span></code> is the default. <code class="docutils literal notranslate"><span class="pre">&quot;hybrid&quot;</span></code> keeps the IRI and literal dictionaries on disk (what <code class="docutils literal notranslate"><span class="pre">storage_folder</span></code> alone used to mean, and still does). <code class="docutils literal notranslate"><span class="pre">&quot;disk&quot;</span></code> also keeps the triple tables on disk as Parquet. Disk-mode subject lookups are about 10× faster than before.</p>
+<p><strong>Single-file <code class="docutils literal notranslate"><span class="pre">.fastrdf</span></code> serialization.</strong> Serialization is Parquet throughout. <code class="docutils literal notranslate"><span class="pre">serialize</span></code> writes one file by default (<code class="docutils literal notranslate"><span class="pre">./model.fastrdf</span></code>), never leaves a partial file behind, and is about 4× faster to write and 3× smaller than the old DuckDB dictionaries. <code class="docutils literal notranslate"><span class="pre">deserialize</span></code> reads files, folders and older serializations. <code class="docutils literal notranslate"><span class="pre">raw_db=True</span></code> keeps DuckDB dictionaries, which hybrid and disk storage can use in place.</p>
+<p><strong>Object storage.</strong> <code class="docutils literal notranslate"><span class="pre">read</span></code>, <code class="docutils literal notranslate"><span class="pre">read_template</span></code>, <code class="docutils literal notranslate"><span class="pre">write</span></code>, <code class="docutils literal notranslate"><span class="pre">write_cim_xml</span></code>, <code class="docutils literal notranslate"><span class="pre">serialize</span></code> and <code class="docutils literal notranslate"><span class="pre">deserialize</span></code> accept <code class="docutils literal notranslate"><span class="pre">s3://</span></code>, <code class="docutils literal notranslate"><span class="pre">gs://</span></code>, <code class="docutils literal notranslate"><span class="pre">az://</span></code>/<code class="docutils literal notranslate"><span class="pre">abfss://</span></code>, HTTP(S) and <code class="docutils literal notranslate"><span class="pre">file://</span></code> URLs. Credentials come from the cloud SDKs or from <code class="docutils literal notranslate"><span class="pre">storage_options</span></code>. A folder serialization publishes atomically, so readers see either the old model or the new one.: a disk-mode model deserialized from object storage downloads its triple tables only when they are first read, with an optional local cache size.</p>
+<p><strong>Streaming with <code class="docutils literal notranslate"><span class="pre">ModelStream</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">m.map(...,</span> <span class="pre">stream=True)</span></code> (also <code class="docutils literal notranslate"><span class="pre">map_triples</span></code>, <code class="docutils literal notranslate"><span class="pre">map_json</span></code> and <code class="docutils literal notranslate"><span class="pre">map_xml</span></code>) returns a lazy pipeline of <code class="docutils literal notranslate"><span class="pre">.update()</span></code>, <code class="docutils literal notranslate"><span class="pre">.insert()</span></code>, <code class="docutils literal notranslate"><span class="pre">.infer()</span></code> and <code class="docutils literal notranslate"><span class="pre">.write()</span></code> steps. <code class="docutils literal notranslate"><span class="pre">.collect()</span></code> runs the pipeline one batch at a time, so memory use depends on the batch size, not the input size. <code class="docutils literal notranslate"><span class="pre">map_json</span></code> and <code class="docutils literal notranslate"><span class="pre">map_xml</span></code> also take an iterable of documents, e.g. JSON Lines.</p>
+<p><strong>CSV on the Web.</strong> <code class="docutils literal notranslate"><span class="pre">m.map_csvw(source,</span> <span class="pre">metadata=None,</span> <span class="pre">...)</span></code> implements the W3C CSVW recommendations (standard and minimal mode, dialects, datatypes, foreign keys) and is tested against the W3C test suite.</p>
+<p><strong>SPARQL additions.</strong></p>
+<ul class="simple">
+<li><p>Federated query: <code class="docutils literal notranslate"><span class="pre">SERVICE</span></code>, <code class="docutils literal notranslate"><span class="pre">SERVICE</span> <span class="pre">SILENT</span></code> and <code class="docutils literal notranslate"><span class="pre">SERVICE</span> <span class="pre">?endpoint</span></code>, evaluated as bind joins. SPARQL Update <code class="docutils literal notranslate"><span class="pre">LOAD</span></code>. Configure both with <code class="docutils literal notranslate"><span class="pre">m.set_federation(...)</span></code>; <code class="docutils literal notranslate"><span class="pre">LOAD</span></code> is off until <code class="docutils literal notranslate"><span class="pre">allow_load=True</span></code>.</p></li>
+<li><p>Length-constrained property paths (<code class="docutils literal notranslate"><span class="pre">ex:p{2,4}</span></code>), plus the <code class="docutils literal notranslate"><span class="pre">fastrdf:path</span></code> and <code class="docutils literal notranslate"><span class="pre">fastrdf:shortestPath</span></code> magic predicates (weights, k shortest paths, path nodes).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ASK</span></code>, <code class="docutils literal notranslate"><span class="pre">INSERT</span> <span class="pre">DATA</span></code>/<code class="docutils literal notranslate"><span class="pre">DELETE</span> <span class="pre">DATA</span></code>, <code class="docutils literal notranslate"><span class="pre">isNUMERIC</span></code>, <code class="docutils literal notranslate"><span class="pre">RAND</span></code>, <code class="docutils literal notranslate"><span class="pre">SHA256</span></code>/<code class="docutils literal notranslate"><span class="pre">SHA384</span></code>/<code class="docutils literal notranslate"><span class="pre">SHA512</span></code>.</p></li>
+<li><p>Arithmetic and comparisons on <code class="docutils literal notranslate"><span class="pre">xsd:dayTimeDuration</span></code>, <code class="docutils literal notranslate"><span class="pre">xsd:yearMonthDuration</span></code>, dates, dateTimes and times.</p></li>
+<li><p>Many corrections from the W3C test suites: typed <code class="docutils literal notranslate"><span class="pre">COUNT</span></code> and <code class="docutils literal notranslate"><span class="pre">SUM</span></code>/<code class="docutils literal notranslate"><span class="pre">AVG</span></code>/<code class="docutils literal notranslate"><span class="pre">MIN</span></code>/<code class="docutils literal notranslate"><span class="pre">MAX</span></code>, decimal division, <code class="docutils literal notranslate"><span class="pre">GROUP_CONCAT</span></code>, casts, effective boolean values, and left-associative arithmetic.</p></li>
+<li><p>Syntax errors in SPARQL and stOTTR are reported compiler-style, with the line, the source and hints.</p></li>
+</ul>
+<p><strong>Formats and I/O.</strong> HDT is read 12× and written 28× faster (see Performance). TriG and N-Quads are read and written. JSON-LD output is compacted JSON-LD 1.1. <code class="docutils literal notranslate"><span class="pre">graph=[DEFAULT_GRAPH,</span> <span class="pre">&quot;http://…/g1&quot;]</span></code> writes exactly those graphs. <code class="docutils literal notranslate"><span class="pre">m.read</span></code> takes bytes or file-like objects, and <code class="docutils literal notranslate"><span class="pre">m.write_bytes(format=...)</span></code> and <code class="docutils literal notranslate"><span class="pre">write(&lt;binary</span> <span class="pre">file-like&gt;)</span></code> write to memory. RDF/XML is read in parallel and written by a new pretty serializer.</p>
+<p><strong>Query result cache.</strong> <code class="docutils literal notranslate"><span class="pre">m.set_query_cache(QueryCacheOptions(...))</span></code> keeps query results until a write changes a graph and predicate they read. It is shared with <code class="docutils literal notranslate"><span class="pre">serve</span></code>, and <code class="docutils literal notranslate"><span class="pre">query_cache_stats()</span></code> and <code class="docutils literal notranslate"><span class="pre">clear_query_cache()</span></code> report on it and empty it. It is off by default.</p>
+<p><strong>The config graph.</strong> A model keeps its configuration (virtualized databases, indexes, the query cache) as triples in <code class="docutils literal notranslate"><span class="pre">fastrdf.config.CONFIG_GRAPH</span></code>. <code class="docutils literal notranslate"><span class="pre">fastrdf.config</span></code> writes and reads that configuration, and <code class="docutils literal notranslate"><span class="pre">apply_config(m)</span></code> connects and applies it. Secrets are never stored, only the names of the environment variables that hold them. See <a class="reference internal" href="config_graph.html"><span class="std std-doc">CONFIG_GRAPH.md</span></a>.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">serve</span></code> and <code class="docutils literal notranslate"><span class="pre">explore</span></code>.</strong> <code class="docutils literal notranslate"><span class="pre">m.serve()</span></code> serves a live model over the SPARQL 1.1 Protocol, the Graph Store Protocol and Arrow Flight, with a query log and optional static web apps. Updates, <code class="docutils literal notranslate"><span class="pre">SERVICE</span></code> and <code class="docutils literal notranslate"><span class="pre">LOAD</span></code> are refused unless you allow them. <code class="docutils literal notranslate"><span class="pre">m.query(q,</span> <span class="pre">endpoint=server.url)</span></code> queries another fastrdf server. <code class="docutils literal notranslate"><span class="pre">m.explore()</span></code> now runs the full Model portal on the model.</p>
+<p><strong>GeoSPARQL and full-text search.</strong> <code class="docutils literal notranslate"><span class="pre">IndexingOptions(geo=True)</span></code> indexes WKT, WKB and GeoJSON geometries spatially and supports the GeoSPARQL relation, measurement and construction functions. Full-text search now uses DuckDB on the stored dictionaries, with options for which predicates, local names and IRIs to index.</p>
+<p><strong>Time series virtualization.</strong> One model can use several virtualized databases together. New connectors: SQL databases through <code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization</span></code> (DuckDB, Snowflake, BigQuery, Databricks, TimescaleDB, Microsoft Fabric warehouses and lakehouses, SQL Server), InfluxDB 1.8/2/3, Azure Data Explorer and Fabric Eventhouses (KQL), OPC UA History Access, AspenTech IP.21, OSIsoft PI (<code class="docutils literal notranslate"><span class="pre">map_osipi</span></code>, <code class="docutils literal notranslate"><span class="pre">map_pi_points</span></code>), Siemens Insights Hub (<code class="docutils literal notranslate"><span class="pre">map_insights_hub</span></code>) and Cognite Data Fusion (<code class="docutils literal notranslate"><span class="pre">map_cdf</span></code>). Queries over virtualized models now use the same SPARQL evaluation as the rest of fastrdf. <code class="docutils literal notranslate"><span class="pre">ASK</span></code> and <code class="docutils literal notranslate"><span class="pre">CONSTRUCT</span></code> work instead of panicking, and several wrong results are fixed, in <code class="docutils literal notranslate"><span class="pre">MINUS</span></code>, <code class="docutils literal notranslate"><span class="pre">LIMIT</span></code>/<code class="docutils literal notranslate"><span class="pre">OFFSET</span></code>, <code class="docutils literal notranslate"><span class="pre">FILTER</span> <span class="pre">NOT</span> <span class="pre">EXISTS</span></code> and <code class="docutils literal notranslate"><span class="pre">VALUES</span></code>. One known limitation: inside <code class="docutils literal notranslate"><span class="pre">MINUS</span></code>, a data point pattern that is not linked to a time series (with <code class="docutils literal notranslate"><span class="pre">?ts</span> <span class="pre">fastrdf:hasDataPoint</span> <span class="pre">?dp</span></code>) is not virtualized, so it matches nothing.</p>
+<p><strong>SHACL rules and SHACL fixes.</strong> Rules no longer loop when they re-assert existing triples (#76), and they run for focus nodes that become targets later (#77). Shapes with several <code class="docutils literal notranslate"><span class="pre">sh:message</span></code> values no longer lose results (#86). <code class="docutils literal notranslate"><span class="pre">sh:not</span></code> gives correct results. Reports include <code class="docutils literal notranslate"><span class="pre">sh:sourceConstraint</span></code>. RDFS inference follows <code class="docutils literal notranslate"><span class="pre">subClassOf</span></code> chains of any length.</p>
+<p><strong>Query timeouts and cancellation.</strong> <code class="docutils literal notranslate"><span class="pre">m.query(q,</span> <span class="pre">timeout=30)</span></code> and <code class="docutils literal notranslate"><span class="pre">m.update(u,</span> <span class="pre">timeout=30)</span></code> stop the query when its time is up and raise <code class="docutils literal notranslate"><span class="pre">fastrdf.QueryTimeoutError</span></code>. Queries are checked between operators, inside joins, in path searches and while results are formatted.: <code class="docutils literal notranslate"><span class="pre">m.serve(query_timeout=...,</span> <span class="pre">max_query_timeout=...)</span></code> sets a default and a ceiling for its endpoints’ queries, and stops a query when its client disconnects.</p>
+<p><strong>Raw bytes in object storage.</strong> <code class="docutils literal notranslate"><span class="pre">fastrdf.storage</span></code> puts and gets bytes at the same URLs and with the same credentials as <code class="docutils literal notranslate"><span class="pre">read</span></code> and <code class="docutils literal notranslate"><span class="pre">write</span></code>: <code class="docutils literal notranslate"><span class="pre">put(url,</span> <span class="pre">data,</span> <span class="pre">if_match=...,</span> <span class="pre">if_none_match=...)</span></code> writes only if the object is unchanged, and returns its version token. <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">head</span></code>, <code class="docutils literal notranslate"><span class="pre">exists</span></code>, <code class="docutils literal notranslate"><span class="pre">delete</span></code> and <code class="docutils literal notranslate"><span class="pre">list</span></code> complete it. Conditional puts make it safe for several writers.</p>
+<p><strong>Snapshots of served models.</strong> <code class="docutils literal notranslate"><span class="pre">m.serve(snapshot_url=...,</span> <span class="pre">snapshot_interval=900)</span></code> serializes the model to object storage when it changed, and when the server stops; an unchanged model is never written. <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">fastrdf.serve</span></code> serves a serialized model configured with environment variables, as the deploy recipes do. <code class="docutils literal notranslate"><span class="pre">fastrdf.GraphSnapshots</span></code> keeps a model as one HDT file per named graph with a manifest: only changed graphs are written, and writers that conflict merge their changes per graph. <code class="docutils literal notranslate"><span class="pre">m.portal(writable=True)</span></code> uses it to keep the Model portal’s uploads.</p>
+<p><strong>Default templates.</strong> <code class="docutils literal notranslate"><span class="pre">m.map_default(data,</span> <span class="pre">primary_key_column)</span></code> maps a DataFrame with a template generated from its columns, as before. The new <code class="docutils literal notranslate"><span class="pre">m.generate_template(data,</span> <span class="pre">primary_key_column)</span></code> is its dry run: it returns that template as stOTTR text to review or edit. <code class="docutils literal notranslate"><span class="pre">fastrdf.generate_templates(m)</span></code>, which generates templates from an OWL/RDFS ontology, now runs in Rust, in about 60% of the time, with the same output.</p>
+<p><strong>OPC UA typing shapes.</strong> <code class="docutils literal notranslate"><span class="pre">m.opcua.add_typing_shapes()</span></code>, after <code class="docutils literal notranslate"><span class="pre">m.map_opc_ua(...)</span></code>, generates SHACL shapes that check OPC UA instances against their ObjectTypes and VariableTypes, including mandatory children. It runs in Rust, with memory linear in the number of instances.</p>
+<p><strong>Thread-safe concurrent reads.</strong> A <code class="docutils literal notranslate"><span class="pre">Model</span></code> shared between threads runs reads such as <code class="docutils literal notranslate"><span class="pre">query</span></code> and <code class="docutils literal notranslate"><span class="pre">write</span></code> at the same time, and writes wait for exclusive access. Ctrl-C stops a running query.</p>
+</section>
+<section id="memory-cap-and-spill-to-disk">
+<h3>Memory cap and spill to disk<a class="headerlink" href="#memory-cap-and-spill-to-disk" title="Link to this heading">¶</a></h3>
+<p>fastrdf now caps its memory use for the whole process. By default, the cap is <strong>80% of system memory</strong>, and it respects container (cgroup) limits. When a query goes over the cap, its <strong>joins, aggregations, sorts and query results</strong> move intermediate data to disk instead of failing or being killed by the OS.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">fastrdf</span>
+<span class="n">fastrdf</span><span class="o">.</span><span class="n">set_memory_limit</span><span class="p">(</span>
+    <span class="n">max_memory_mb</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>          <span class="c1"># spill above 8 GB</span>
+    <span class="n">spill_dir</span><span class="o">=</span><span class="s2">"/scratch/fastrdf"</span><span class="p">,</span> <span class="c1"># default: system temp folder; set before the first query</span>
+    <span class="n">max_spill_mb</span><span class="o">=</span><span class="mi">100_000</span><span class="p">,</span>        <span class="c1"># most to spill (default 64 GB)</span>
+    <span class="n">abort_above_mb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>         <span class="c1"># optional hard stop of the process (off by default)</span>
+<span class="p">)</span>
+<span class="n">fastrdf</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">(),</span> <span class="n">fastrdf</span><span class="o">.</span><span class="n">memory_limit</span><span class="p">()</span>   <span class="c1"># bytes in use, current limit</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The cap counts everything fastrdf allocates, including stored triples, but only query state spills.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span> <span class="pre">...</span> <span class="pre">LIMIT</span></code> does not spill, because it uses the faster in-memory engine. <code class="docutils literal notranslate"><span class="pre">FASTRDF_POLARS_ENGINE=streaming</span></code> makes it spill.</p></li>
+<li><p><strong>Replaces</strong> the removed <code class="docutils literal notranslate"><span class="pre">max_results</span></code> parameter of <code class="docutils literal notranslate"><span class="pre">infer</span></code> and the removed <code class="docutils literal notranslate"><span class="pre">max_shape_constraint_results</span></code> parameter of <code class="docutils literal notranslate"><span class="pre">validate</span></code>: the memory limit now bounds inference and validation. <code class="docutils literal notranslate"><span class="pre">max_iterations</span></code> and <code class="docutils literal notranslate"><span class="pre">max_rows</span></code> are unchanged.</p></li>
+</ul>
+</section>
+<section id="performance">
+<h3>Performance<a class="headerlink" href="#performance" title="Link to this heading">¶</a></h3>
+<p>These numbers compare v0.21.0 with v0.20.33 on an Apple M-series laptop:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Workload</p></th>
+<th class="head"><p>Change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Reading Turtle (260 MB – 2.9 GB)</p></td>
+<td><p>40–61% faster</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reading RDF/XML (CIM, 2.2 M triples)</p></td>
+<td><p>52% faster</p></td>
+</tr>
+<tr class="row-even"><td><p>Writing RDF/XML (CIM, 2.2 M triples)</p></td>
+<td><p>42 s → 0.76 s (56× faster)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Writing CIM/XML (<code class="docutils literal notranslate"><span class="pre">write_cim_xml</span></code>)</p></td>
+<td><p>50–92% faster</p></td>
+</tr>
+<tr class="row-even"><td><p>SHACL validation, in memory</p></td>
+<td><p>67–93% faster</p></td>
+</tr>
+<tr class="row-odd"><td><p>Datalog inference, CIM enrichment</p></td>
+<td><p>about 2× faster (12.4 s → 6.3 s)</p></td>
+</tr>
+<tr class="row-even"><td><p>Writing Turtle for some CIM models</p></td>
+<td><p>no longer hangs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>v0.22.0 adds more on top of v0.21.0: reading N-Triples is up to 81% faster, RDF/XML reading is up to 68% faster and template mapping is up to 89% faster, with up to 39% lower peak memory. Other improvements in v0.22.0:</p>
+<ul class="simple">
+<li><p>Disk-mode lookups of a subject’s properties are about 10× faster.</p></li>
+<li><p>HDT is read 12× and written 28× faster than in v0.20.32 (CIM, 2.2 M triples: 3.41 s → 0.28 s and 5.69 s → 0.20 s), without building HDT query indexes; the written files are unchanged.</p></li>
+<li><p>Bound property paths are 84–92% faster.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">VALUES</span></code> joins with large tables are about 80% faster.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ORDER</span> <span class="pre">BY</span> <span class="pre">...</span> <span class="pre">LIMIT</span></code> over millions of strings is up to 90% faster.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">COUNT(*)</span></code> over all triples is answered immediately, from the table sizes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fastrdf.add_triples</span></code> copies triple tables in Rust: 1.8× faster for a few predicates, 15× for thousands.</p></li>
+<li><p>Joins on two variables where many rows share one value no longer use memory quadratic in the rows (100 000 OPC UA instances: 0.15 GB instead of over 134 GB).</p></li>
+</ul>
+</section>
+<section id="id8">
+<span id="breaking-changes-2"></span><h3>Breaking changes<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Change</p></th>
+<th class="head"><p>Migration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Transient triples are gone; the <code class="docutils literal notranslate"><span class="pre">transient=</span></code> parameter is removed</p></td>
+<td><p>Pass <code class="docutils literal notranslate"><span class="pre">graph=fastrdf.TRANSIENT_GRAPH</span></code> (<code class="docutils literal notranslate"><span class="pre">target_graph=</span></code> for <code class="docutils literal notranslate"><span class="pre">insert</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">include_transient</span></code> is removed</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">include_graphs=[...]</span></code>. For <code class="docutils literal notranslate"><span class="pre">query</span></code>, <code class="docutils literal notranslate"><span class="pre">update</span></code>, <code class="docutils literal notranslate"><span class="pre">insert</span></code> and <code class="docutils literal notranslate"><span class="pre">infer</span></code>, <code class="docutils literal notranslate"><span class="pre">None</span></code> includes the transient graph and <code class="docutils literal notranslate"><span class="pre">[]</span></code> includes nothing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">infer_rdfs</span></code> and SHACL rules write inferences to the transient graph</p></td>
+<td><p>Write them with <code class="docutils literal notranslate"><span class="pre">graph=TRANSIENT_GRAPH</span></code>; TriG/N-Quads writes of all graphs leave the transient graph out</p></td>
+</tr>
+<tr class="row-odd"><td><p>The <code class="docutils literal notranslate"><span class="pre">streaming</span></code> parameter is removed (<code class="docutils literal notranslate"><span class="pre">query</span></code>, <code class="docutils literal notranslate"><span class="pre">update</span></code>, <code class="docutils literal notranslate"><span class="pre">insert</span></code>, <code class="docutils literal notranslate"><span class="pre">validate</span></code>, report methods)</p></td>
+<td><p>Delete the argument; it had no effect</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_results</span></code> (<code class="docutils literal notranslate"><span class="pre">infer</span></code>) and <code class="docutils literal notranslate"><span class="pre">max_shape_constraint_results</span></code> (<code class="docutils literal notranslate"><span class="pre">validate</span></code>) are removed</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">fastrdf.set_memory_limit</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serialize</span></code>/<code class="docutils literal notranslate"><span class="pre">deserialize</span></code> default to one file at <code class="docutils literal notranslate"><span class="pre">./model.fastrdf</span></code> (was the folder <code class="docutils literal notranslate"><span class="pre">./serialized_triples</span></code>)</p></td>
+<td><p>Pass <code class="docutils literal notranslate"><span class="pre">single_file=False</span></code> and an explicit path to keep a folder</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValidationReport</span></code> <code class="docutils literal notranslate"><span class="pre">message</span></code> column is a list of strings</p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">.explode(&quot;message&quot;)</span></code> for one row per message</p></td>
+</tr>
+<tr class="row-odd"><td><p>RDF/XML and CIM/XML are read in parallel by default</p></td>
+<td><p>Pass <code class="docutils literal notranslate"><span class="pre">parallel=False</span></code> for sequential parsing; error line numbers may be relative to a chunk</p></td>
+</tr>
+<tr class="row-even"><td><p>RDF/XML output is laid out differently (same triples)</p></td>
+<td><p>No code change; diff-based tests may need new baselines</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">write_cim_xml</span></code> uses <code class="docutils literal notranslate"><span class="pre">rdf:ID=&quot;_&lt;mRID&gt;&quot;</span></code> as CGMES requires</p></td>
+<td><p>Read the output with the same <code class="docutils literal notranslate"><span class="pre">base_iri</span></code> as the source data</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">explore()</span></code>: <code class="docutils literal notranslate"><span class="pre">page</span></code>, <code class="docutils literal notranslate"><span class="pre">graph</span></code> and <code class="docutils literal notranslate"><span class="pre">fts_path</span></code> are ignored; <code class="docutils literal notranslate"><span class="pre">flight_port</span></code> and <code class="docutils literal notranslate"><span class="pre">cors_origins</span></code> are removed</p></td>
+<td><p>Drop the arguments</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xsd:dateTime</span></code> values are stored as UTC instants; naive dateTimes come back UTC-aware (<code class="docutils literal notranslate"><span class="pre">datetime[μs,</span> <span class="pre">UTC]</span></code>)</p></td>
+<td><p>Compare with aware datetimes, or drop the time zone in Python. Values serialize as before, and older models load the same</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_triples</span></code> from another model gives the copied blank nodes new labels (same-label blank nodes in two models were merged before)</p></td>
+<td><p>Copy within one model, or give the nodes IRIs, to keep them the same</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPARQL fixes change some results: <code class="docutils literal notranslate"><span class="pre">COUNT</span></code> is <code class="docutils literal notranslate"><span class="pre">xsd:integer</span></code>, <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">/</span> <span class="pre">2</span></code> is <code class="docutils literal notranslate"><span class="pre">2.5</span></code>, <code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">-</span> <span class="pre">3</span> <span class="pre">-</span> <span class="pre">2</span></code> is <code class="docutils literal notranslate"><span class="pre">3</span></code></p></td>
+<td><p>Check queries that relied on the old behaviour</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="usage.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">fastrdf API usage guide</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Home</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">Copyright &#169; Data Treehouse AS</div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">What’s new</a><ul>
+<li><a class="reference internal" href="#what-s-new-in-v0-28-0">What’s new in v0.28.0</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-27-0">What’s new in v0.27.0</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-26-2">What’s new in v0.26.2</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-26-1">What’s new in v0.26.1</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-26-0">What’s new in v0.26.0</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-25-3">What’s new in v0.25.3</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-25-2">What’s new in v0.25.2</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-25-1">What’s new in v0.25.1</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-25-0">What’s new in v0.25.0</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-24-0">What’s new in v0.24.0</a><ul>
+<li><a class="reference internal" href="#changed-results">Changed results</a></li>
+<li><a class="reference internal" href="#highlights">Highlights</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-s-new-in-v0-23-1">What’s new in v0.23.1</a></li>
+<li><a class="reference internal" href="#what-s-new-in-v0-23-0">What’s new in v0.23.0</a><ul>
+<li><a class="reference internal" href="#id1">Highlights</a></li>
+<li><a class="reference internal" href="#major-features">Major features</a></li>
+<li><a class="reference internal" href="#fixes">Fixes</a></li>
+<li><a class="reference internal" href="#breaking-changes">Breaking changes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-s-new-in-v0-22-1">What’s new in v0.22.1</a><ul>
+<li><a class="reference internal" href="#id2">Highlights</a></li>
+<li><a class="reference internal" href="#id3">Major features</a></li>
+<li><a class="reference internal" href="#id4">Fixes</a></li>
+<li><a class="reference internal" href="#id5">Breaking changes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-s-new-in-v0-22-0-since-v0-20-32">What’s new in v0.22.0 (since v0.20.32)</a><ul>
+<li><a class="reference internal" href="#id6">Highlights</a></li>
+<li><a class="reference internal" href="#id7">Major features</a></li>
+<li><a class="reference internal" href="#memory-cap-and-spill-to-disk">Memory cap and spill to disk</a></li>
+<li><a class="reference internal" href="#performance">Performance</a></li>
+<li><a class="reference internal" href="#id8">Breaking changes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=72479337"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

@@ -1,0 +1,103 @@
+fastrdf.graph_explorer.explore_endpoint
+=======================================
+
+.. py:module:: fastrdf.graph_explorer.explore_endpoint
+
+.. autoapi-nested-parse::
+
+   m.portal() and m.explore(): the Model portal on the model.
+
+   ``m.portal()`` serves the portal in the foreground, as a deployment does; ``m.explore()`` is its
+   notebook variant, which returns at once with the server in the background. With ``writable=True``
+   the model is kept in storage at ``MODEL_URL`` (see :class:`fastrdf.GraphSnapshots`).
+
+   The Model portal (validation_portal_core) runs on the model in a background server: its pages,
+   its backend (whose SPARQL is answered by the model through Model.serve) and its query log, the same
+   portal as when it is deployed.
+
+   The portal's built frontend is found at the `frontend` argument, the MODEL_PORTAL_FRONTEND
+   environment variable (e.g. the frontend/dist folder of a portal checkout, so that `npm run build`
+   and a refresh show changes) or in the installed portal package.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   fastrdf.graph_explorer.explore_endpoint.logger
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fastrdf.graph_explorer.explore_endpoint.explore
+   fastrdf.graph_explorer.explore_endpoint.portal
+
+
+Module Contents
+---------------
+
+.. py:function:: explore(m: fastrdf.Model, host: str = 'localhost', port: int = 8000, bind: str = 'localhost', popup: bool = False, fts: bool = True, fts_path: Optional[str] = None, root_path: str = '/', graph: Optional[str] = None, page: Optional[str] = None, frontend: Optional[Union[str, pathlib.Path]] = None, writable: bool = False)
+
+   Explores a model in the Model portal: portal() in the background, for notebooks.
+
+   >>> server = m.explore()
+   >>> server.url  # open it in a browser
+   >>> server.stop()
+
+   :param m: The Model to explore.
+   :param host: The host name in the URL to open (the server listens on bind).
+   :param port: The port of the server (0 for any free port).
+   :param bind: The address to listen on.
+   :param popup: Open a browser window. Deprecated.
+   :param fts: Build the full text search index for the search boxes.
+   :param fts_path: Deprecated, full text search no longer needs a path.
+   :param root_path: The path the server is reached under behind a proxy (JupyterHub is detected).
+   :param graph: Deprecated and ignored: the portal shows the whole model.
+   :param page: Deprecated and ignored: the Model portal replaces the old explorer pages.
+   :param frontend: A folder with the built portal (its index.html); see the module documentation.
+   :param writable: Keep the model in storage at MODEL_URL, see portal().
+   :return: The running server, with url, stop() and wait().
+
+
+.. py:function:: portal(m: fastrdf.Model, host: str = 'localhost', port: int = 8080, bind: str = '0.0.0.0', root_path: str = '/', frontend: Optional[Union[str, pathlib.Path]] = None, fts: bool = True, writable: bool = False, wait: bool = True, url_origin: Optional[str] = None)
+
+   Serves the model in the Model portal, as a deployment does.
+
+   >>> m = Model()
+   >>> m.read("shapes.ttl", graph="urn:example:shapes")
+   >>> m.portal(writable=True)  # serves until SIGTERM or SIGINT
+
+   :param m: The model.
+   :param host: The host name in the portal's URL.
+   :param port: The port to listen on (0 for any free port).
+   :param bind: The address to listen on.
+   :param root_path: The path the server is reached under behind a proxy.
+   :param frontend: A folder with the built portal (its index.html); see the module documentation.
+   :param fts: Build the full text search index for the search boxes.
+   :param writable: Keep the model in storage at the MODEL_URL environment variable: restored at
+       start, and the graphs that change written back as HDT files (every PORTAL_SNAPSHOT_SECONDS,
+       default 300, shortly after each write, and on stopping): the triples a write added and
+       removed as delta files next to the graph's file, or the whole graph when those are not
+       known (PORTAL_SNAPSHOT_DELTAS=0 always writes the whole graph). A request that may write (POST, PUT,
+       PATCH, DELETE) is answered only once its changes are in storage, at most
+       PORTAL_DURABLE_WRITE_TIMEOUT_SECONDS (default 30) later, so that an acknowledged write
+       survives a crash; its X-Fastrdf-Snapshot header says whether they were (see _DurableWrites).
+       PORTAL_DURABLE_WRITES=0 answers at once instead. With a portal that rebuilds its default
+       graph from the named graphs, the default graph is left out of the snapshots (see
+       _snapshot_default_graph). Several replicas may write the same
+       MODEL_URL; they read each other's snapshots every PORTAL_REFRESH_SECONDS (default 10).
+       Uploaded files are kept at PORTAL_UPLOADS_URL (default <MODEL_URL>/uploads). Without
+       MODEL_URL the portal refuses to start. Otherwise the model is in memory only.
+   :param wait: Serve until SIGTERM or SIGINT (exiting with status 1 if the server stops on its
+       own), or return at once with the server running in the background.
+   :param url_origin: The origin of the URL when behind a proxy (default http://host:port).
+   :return: The server, with url, stop() and wait(); with writable=True, server.snapshots.
+
+
+.. py:data:: logger
+

@@ -1,0 +1,794 @@
+
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="fastrdf.config" href="../config/index.html"><link rel="prev" title="fastrdf.bundled_questions" href="../bundled_questions/index.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>fastrdf.cim - fastrdf 0.31.1</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">fastrdf 0.31.1</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">fastrdf 0.31.1</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../whats_new.html">What’s new</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">fastrdf API usage guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config_graph.html">The config graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../vocab.html">Vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config.html">Config vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration.html">Migrating from maplib to fastrdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../skill.html">Claude Code skill</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changes.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">fastrdf</a><input aria-label="Toggle navigation of fastrdf" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../bundled_questions/index.html">fastrdf.bundled_questions</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">fastrdf.cim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/index.html">fastrdf.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../describe/index.html">fastrdf.describe</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../graph_explorer/index.html">fastrdf.graph_explorer</a><input aria-label="Toggle navigation of fastrdf.graph_explorer" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../graph_explorer/explore_endpoint/index.html">fastrdf.graph_explorer.explore_endpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../ip21/index.html">fastrdf.ip21</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../opcua/index.html">fastrdf.opcua</a><input aria-label="Toggle navigation of fastrdf.opcua" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../opcua/history/index.html">fastrdf.opcua.history</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../outbound/index.html">fastrdf.outbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serve/index.html">fastrdf.serve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../storage/index.html">fastrdf.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../virtualization/index.html">fastrdf.virtualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vq/index.html">fastrdf.vq</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-fastrdf.cim">
+<span id="fastrdf-cim"></span><h1>fastrdf.cim<a class="headerlink" href="#module-fastrdf.cim" title="Link to this heading">¶</a></h1>
+<p>The CIM grid tools bound to a model, available as <code class="docutils literal notranslate"><span class="pre">m.cim</span></code>.</p>
+<p>Each method is the function of the <code class="docutils literal notranslate"><span class="pre">cim</span></code> package that fastrdf ships, with the
+model as its first argument: <code class="docutils literal notranslate"><span class="pre">m.cim.cut_to_graph(...)</span></code> is <code class="docutils literal notranslate"><span class="pre">cim.cut_to_graph(m,</span> <span class="pre">...)</span></code>. The
+chrontext templates of CIM time series and events (<code class="docutils literal notranslate"><span class="pre">measurement_template</span></code>,
+<code class="docutils literal notranslate"><span class="pre">meter_readings_template</span></code>, <code class="docutils literal notranslate"><span class="pre">fault_template</span></code>, <code class="docutils literal notranslate"><span class="pre">end_device_event_template</span></code>, …) need no model. The resources they are used for (names, SQL, database) vary between deployments, so they
+are never part of this API: give them to <code class="docutils literal notranslate"><span class="pre">m.add_virtualization</span></code> yourself. The other functions that
+need no model (<code class="docutils literal notranslate"><span class="pre">cim.serves_rulesets</span></code>, <code class="docutils literal notranslate"><span class="pre">cim.meter_readings_sql</span></code>, …) are in <code class="docutils literal notranslate"><span class="pre">cim</span></code>.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.cim.CIM" title="fastrdf.cim.CIM"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CIM</span></code></a></p></td>
+<td><p>The CIM grid tools of a Model, available as <code class="docutils literal notranslate"><span class="pre">m.cim</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.cim.</span></span><span class="sig-name descname"><span class="pre">CIM</span></span><a class="headerlink" href="#fastrdf.cim.CIM" title="Link to this definition">¶</a></dt>
+<dd><p>The CIM grid tools of a Model, available as <code class="docutils literal notranslate"><span class="pre">m.cim</span></code>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_event_timeseries">
+<span class="sig-name descname"><span class="pre">add_event_timeseries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">polars.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_event_timeseries" title="Link to this definition">¶</a></dt>
+<dd><p>Annotate the sources of events (meters, usage points, lines, equipment, …) so that their
+events are the rows of the resource’s SQL where the id column is externalId: each gets
+fastrdf:hasResource and fastrdf:hasExternalId.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> – A DataFrame with the IRI column source and the string column externalId, and
+optionally the string column resource.</p></li>
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), for a DataFrame without a
+resource column.</p></li>
+<li><p><strong>graph</strong> – The graph to add the triples to.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_measurement_timeseries">
+<span class="sig-name descname"><span class="pre">add_measurement_timeseries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">polars.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_measurement_timeseries" title="Link to this definition">¶</a></dt>
+<dd><p>Annotate CIM measurements so that their values are the rows of the resource’s SQL where the id
+column is externalId: each gets fastrdf:hasResource and fastrdf:hasExternalId.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> – A DataFrame with the IRI column measurement and the string column externalId, and
+optionally the string column resource.</p></li>
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), for a DataFrame without a
+resource column.</p></li>
+<li><p><strong>graph</strong> – The graph to add the triples to.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_meter_reading_templates">
+<span class="sig-name descname"><span class="pre">add_meter_reading_templates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_meter_reading_templates" title="Link to this definition">¶</a></dt>
+<dd><p>Add the meter reading templates (tmpl:MeterReadingTimeseries and the templates it uses) to the model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_meter_reading_timeseries">
+<span class="sig-name descname"><span class="pre">add_meter_reading_timeseries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">polars.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_meter_reading_timeseries" title="Link to this definition">¶</a></dt>
+<dd><p>Add virtualized meter reading time series to a CIM graph using tmpl:MeterReadingTimeseries.
+Each row adds a cim:MeterReading of the meter and a cim:IntervalBlock of the reading type, annotated
+so that its interval readings are the rows of the resource’s SQL where the id column is externalId.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> – A DataFrame with the IRI columns meterReading, meter, intervalBlock, readingType and the
+string column externalId, and optionally the string column resource.</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), for a DataFrame without a
+resource column.</p></li>
+<li><p><strong>graph</strong> – The graph to add the triples to.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_meter_readings_shapes">
+<span class="sig-name descname"><span class="pre">add_meter_readings_shapes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_meter_readings_shapes" title="Link to this definition">¶</a></dt>
+<dd><p>Add the SHACL shapes checking the meter readings annotations of a resource to the model, then
+use m.validate(shape_graph=graph).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource).</p></li>
+<li><p><strong>graph</strong> – The shape graph.</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_reading_types">
+<span class="sig-name descname"><span class="pre">add_reading_types</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reading_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">polars.DataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">iri_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'https://www.data-treehouse.com/cim/'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">custom_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_reading_types" title="Link to this definition">¶</a></dt>
+<dd><p>Add CIM reading types (IEC 61968-9) to the model, by default the common ones that the cim
+package ships, else those of the DataFrame (with the single column ReadingTypeInstance, the
+dotted reading type codes), as IRIs under <cite>iri_prefix</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_serves">
+<span class="sig-name descname"><span class="pre">add_serves</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('normal',</span> <span class="pre">'actual')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">primary_source_classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backup_source_classes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep_helpers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graphs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.xsd.float" title="fastrdf.xsd.float"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_serves" title="Link to this definition">¶</a></dt>
+<dd><p>Add the serves relations (fastrdf:normallyServesSameVoltage, fastrdf:normallyServesDecreasedVoltage,
+fastrdf:normallyServesIncreasedVoltage and the corresponding fastrdf:actuallyServes… relations),
+from the primary and backup sources down through the grid. See cim.add_serves.</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"grid_EQ.xml"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"cim/xml"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">cim</span><span class="o">.</span><span class="n">add_serves</span><span class="p">(</span><span class="n">cim_prefix</span><span class="o">=</span><span class="s2">"http://iec.ch/TC57/CIM100#"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cim_prefix</strong> – The CIM namespace, e.g. “<a class="reference external" href="http://iec.ch/TC57">http://iec.ch/TC57</a>/CIM100#” (CGMES 3) or
+“<a class="reference external" href="http://iec.ch/TC57/2013/CIM-schema">http://iec.ch/TC57/2013/CIM-schema</a>-cim16#” (CGMES 2.4).</p></li>
+<li><p><strong>states</strong> – The states to derive the relations of, “normal” and/or “actual”.</p></li>
+<li><p><strong>primary_source_classes</strong> – Local names of the classes of the primary sources.</p></li>
+<li><p><strong>backup_source_classes</strong> – Local names of the classes of the backup sources.</p></li>
+<li><p><strong>graph</strong> – The graph with the CIM data and where the relations are added.</p></li>
+<li><p><strong>keep_helpers</strong> – Keep the helper triples (remove them later with remove_serves_helpers).</p></li>
+<li><p><strong>graphs</strong> – The graphs read as one dataset, instead of <cite>graph</cite>.</p></li>
+<li><p><strong>target_graph</strong> – The graph the relations are added to, with <cite>graphs</cite>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The time taken by each step, per state.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_serves_helper_predicates">
+<span class="sig-name descname"><span class="pre">add_serves_helper_predicates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minimum_input_voltage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../index.html#fastrdf.xsd.float" title="fastrdf.xsd.float"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_potential</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_serves_helper_predicates" title="Link to this definition">¶</a></dt>
+<dd><p>Add the helper predicates of the older serves relations (dt:normallyServes… with
+dt: = https://www.data-treehouse.com/cim/), from the equipment fed at <cite>minimum_input_voltage</cite>
+or above. Superseded by add_serves.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_serves_transformer_shortcut">
+<span class="sig-name descname"><span class="pre">add_serves_transformer_shortcut</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_serves_transformer_shortcut" title="Link to this definition">¶</a></dt>
+<dd><p>Add dt:normallyServesPowerTransformer from each power transformer to the power transformers it normally serves at a lower voltage (needs add_serves_helper_predicates).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.add_transformer_conform_load_shortcut">
+<span class="sig-name descname"><span class="pre">add_transformer_conform_load_shortcut</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.add_transformer_conform_load_shortcut" title="Link to this definition">¶</a></dt>
+<dd><p>Add dt:normallyServesConformLoads from each power transformer to a shortcut node linking the conform loads it normally serves at a lower voltage (needs add_serves_helper_predicates).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.apply_difference">
+<span class="sig-name descname"><span class="pre">apply_difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">difference_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">pathlib.Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">BinaryIO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_iri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'urn:uuid:'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.cim.CIM.apply_difference" title="Link to this definition">¶</a></dt>
+<dd><p>Apply an IEC 61970-552 difference model (CIM/XML) to the model in <cite>graph</cite>: remove the statements of
+dm:reverseDifferences and add those of dm:forwardDifferences. With <code class="docutils literal notranslate"><span class="pre">reverse=True</span></code> the difference is
+undone: the forward differences are removed and the reverse differences added. The statements are read as
+<code class="docutils literal notranslate"><span class="pre">m.read(...,</span> <span class="pre">format=&quot;cim/xml&quot;,</span> <span class="pre">base_iri=base_iri)</span></code> reads CIM/XML.</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"Galia_EQ.xml"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"cim/xml"</span><span class="p">,</span> <span class="n">base_iri</span><span class="o">=</span><span class="s2">"urn:uuid:"</span><span class="p">)</span>
+<span class="gp">... </span><span class="n">m</span><span class="o">.</span><span class="n">cim</span><span class="o">.</span><span class="n">apply_difference</span><span class="p">(</span><span class="s2">"difference.xml"</span><span class="p">)</span>
+<span class="go">{"deleted": 2, "inserted": 3}</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>difference_model</strong> – A file path, the document as a string or bytes, or a binary file-like object.</p></li>
+<li><p><strong>graph</strong> – The graph of the model to change (None for the default graph).</p></li>
+<li><p><strong>base_iri</strong> – The base IRI that “#_&lt;mRID&gt;” references are read with.</p></li>
+<li><p><strong>reverse</strong> – Undo the difference instead of applying it.</p></li>
+<li><p><strong>check</strong> – Raise cim.DifferenceModelError (a ValueError), without changing the model, when a
+precondition (dm:preconditions) or a statement to remove is not in the model.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of triples removed and added: {“deleted”: …, “inserted”: …}.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.cut">
+<span class="sig-name descname"><span class="pre">cut</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">border_equipment_iris</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interior_equipment_iri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backwards_predicate_iris</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normal_topology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fail_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iterations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graphs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context_hops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.Model" title="fastrdf.Model"><span class="pre">fastrdf.Model</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.cut" title="Link to this definition">¶</a></dt>
+<dd><p>Cut the grid around the interior equipment (an IRI or a list), stopping at the border
+equipment, and return the cut as a new Model (in its default graph). See <cite>cut_to_graph</cite>.
+<cite>fail_distance</cite> and <cite>max_iterations</cite> are no longer used.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.cut_to_graph">
+<span class="sig-name descname"><span class="pre">cut_to_graph</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interior_equipment_iris</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border_equipment_iris</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graphs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normal_topology</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_distance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context_hops</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context_predicate_iris</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">backwards_predicate_iris</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">work_graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.cim.CIM.cut_to_graph" title="Link to this definition">¶</a></dt>
+<dd><p>Cut the grid around the interior equipment, stopping at the border equipment (left out),
+into <cite>target_graph</cite>. The cut holds the equipment reached through terminals and connectivity
+nodes (by default the normal topology: normally open switches and equipment normally out of
+service are not passed), their terminals and connectivity nodes, and the resources they refer
+to up to <cite>context_hops</cite> steps away (containers, base voltages, locations, …).</p>
+<p><cite>graphs</cite> are read as one dataset (None or the default graph: <cite>None</cite> in the list), so the
+instance data, <cite>rdf:type</cite> triples, profiles and CIM vocabulary may be in different graphs.
+<cite>target_graph</cite> must be a new graph (not one that is read); without one nothing is written
+except the work graph, which is kept when <cite>work_graph</cite> is given and dropped otherwise.</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"EQ.xml"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"cim/xml"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">counts</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">cim</span><span class="o">.</span><span class="n">cut_to_graph</span><span class="p">([</span><span class="s2">"urn:uuid:busbar-in-the-area"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"urn:uuid:line-leaving-the-area"</span><span class="p">],</span>
+<span class="gp">... </span>                            <span class="n">target_graph</span><span class="o">=</span><span class="s2">"urn:graph:cut"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Counts: members, equipment, terminals, connectivity_nodes, non_members, context,
+boundary_equipment (equipment outside with a terminal on a connectivity node of the cut) and
+triples (in the target graph).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.difference">
+<span class="sig-name descname"><span class="pre">difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">pathlib.Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">BinaryIO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile_graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_iri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scenario_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modeling_authority_set</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supersedes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependent_on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefixes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_iri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.cim.CIM.difference" title="Link to this definition">¶</a></dt>
+<dd><p>Write the difference from the model in <cite>base_graph</cite> to the model in <cite>new_graph</cite> as an IEC 61970-552
+difference model (CIM/XML): a dm:DifferenceModel header with the md:Model.* values, the statements of the
+base that are not in the new model (dm:reverseDifferences) and the statements of the new model that are not
+in the base (dm:forwardDifferences).</p>
+<p>Both models are compared as <code class="docutils literal notranslate"><span class="pre">write_cim_xml</span></code> writes them with the profiles in <cite>profile_graph</cite>; data that
+the profiles do not cover is left out, with a warning. Objects are referred to as in <code class="docutils literal notranslate"><span class="pre">write_cim_xml</span></code>
+(<a class="reference external" href="urn:uuid">urn:uuid</a>:&lt;mRID&gt; as rdf:about=”#_&lt;mRID&gt;”).</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"Galia_EQ.xml"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"cim/xml"</span><span class="p">,</span> <span class="n">base_iri</span><span class="o">=</span><span class="s2">"urn:uuid:"</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="s2">"urn:g:base"</span><span class="p">)</span>
+<span class="gp">... </span><span class="n">m</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"Galia_EQ.xml"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"cim/xml"</span><span class="p">,</span> <span class="n">base_iri</span><span class="o">=</span><span class="s2">"urn:uuid:"</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="s2">"urn:g:new"</span><span class="p">)</span>
+<span class="gp">... </span><span class="n">m</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="s2">"..."</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="s2">"urn:g:new"</span><span class="p">)</span>  <span class="c1"># the changes</span>
+<span class="gp">... </span><span class="n">m</span><span class="o">.</span><span class="n">cim</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="s2">"difference.xml"</span><span class="p">,</span> <span class="s2">"urn:g:base"</span><span class="p">,</span> <span class="s2">"urn:g:new"</span><span class="p">,</span> <span class="n">profile_graph</span><span class="o">=</span><span class="s2">"urn:g:profiles"</span><span class="p">)</span>
+<span class="go">{"forward": 3, "reverse": 2}</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file_path</strong> – The file to write: a path, a URL of object storage, or a binary file-like object.</p></li>
+<li><p><strong>base_graph</strong> – The graph of the model before the changes (None for the default graph).</p></li>
+<li><p><strong>new_graph</strong> – The graph of the model after the changes (None for the default graph).</p></li>
+<li><p><strong>profile_graph</strong> – The graph with the RDFS of the CIM profiles, as for write_cim_xml.</p></li>
+<li><p><strong>model_iri</strong> – The IRI of the dm:DifferenceModel; a new urn:uuid: when not given.</p></li>
+<li><p><strong>created</strong> – md:Model.created, an xsd:dateTime such as 2023-09-14T20:27:41Z; now when not given.</p></li>
+<li><p><strong>scenario_time</strong> – md:Model.scenarioTime, an xsd:dateTime; now when not given.</p></li>
+<li><p><strong>description</strong> – md:Model.description.</p></li>
+<li><p><strong>version</strong> – md:Model.version.</p></li>
+<li><p><strong>modeling_authority_set</strong> – md:Model.modelingAuthoritySet.</p></li>
+<li><p><strong>supersedes</strong> – The models this difference model supersedes (md:Model.Supersedes). When not given, the
+md:FullModel headers in <cite>base_graph</cite>. Give [] to write none.</p></li>
+<li><p><strong>dependent_on</strong> – The models it depends on (md:Model.DependentOn).</p></li>
+<li><p><strong>prefixes</strong> – Prefixes to use for the namespaces, as for write_cim_xml.</p></li>
+<li><p><strong>base_iri</strong> – Write the IRIs &lt;base_iri&gt;&lt;mRID&gt; as “#_&lt;mRID&gt;”, as for write_cim_xml.</p></li>
+<li><p><strong>storage_options</strong> – Options for object storage URLs, see Model.write.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of statements: {“forward”: …, “reverse”: …}.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.end_device_event_template">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">end_device_event_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('event_type',</span> <span class="pre">'reason')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'end_device'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.Template" title="fastrdf.Template"><span class="pre">fastrdf.Template</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.end_device_event_template" title="Link to this definition">¶</a></dt>
+<dd><p>The chrontext template of a resource of meter events (IEC 61968-9 cim:EndDeviceEvent), e.g.
+power off and power restored. The SQL of the resource has the columns id (the meter’s
+fastrdf:hasExternalId), timestamp and the fields, and each row is an event of the meter:
+<code class="docutils literal notranslate"><span class="pre">?meter</span> <span class="pre">cim:EndDevice.EndDeviceEvents</span> <span class="pre">?e</span> <span class="pre">.</span> <span class="pre">?e</span> <span class="pre">cim:ActivityRecord.createdDateTime</span> <span class="pre">?timestamp</span> <span class="pre">;</span>
+<span class="pre">cim:EndDeviceEvent.EndDeviceEventType</span> <span class="pre">?event_type</span> <span class="pre">;</span> <span class="pre">cim:ActivityRecord.reason</span> <span class="pre">?reason</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), as in the resource_sql_map.</p></li>
+<li><p><strong>fields</strong> – The columns besides id and timestamp: event_type (an IRI, given as a string by
+the SQL), reason, severity, type, issuer_id, issuer_tracking_id, user_id. None for all.</p></li>
+<li><p><strong>on</strong> – “end_device” when the ids are meters’ (cim:EndDevice.EndDeviceEvents), “usage_point”
+when they are usage points’ (cim:UsagePoint.EndDeviceEvents).</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.event_template">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">event_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">link</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.Template" title="fastrdf.Template"><span class="pre">fastrdf.Template</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.event_template" title="Link to this definition">¶</a></dt>
+<dd><p>The chrontext template of a resource of CIM events of any kind: each row of its SQL (columns
+id, timestamp and the fields) is an event of the source with fastrdf:hasExternalId equal to id:
+<code class="docutils literal notranslate"><span class="pre">?id</span> <span class="pre">cim:&lt;link&gt;</span> <span class="pre">?event</span> <span class="pre">.</span> <span class="pre">?event</span> <span class="pre">cim:&lt;timestamp&gt;</span> <span class="pre">?timestamp</span> <span class="pre">;</span> <span class="pre">cim:&lt;field</span> <span class="pre">predicate&gt;</span> <span class="pre">?&lt;field&gt;</span> <span class="pre">...</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), as in the resource_sql_map.</p></li>
+<li><p><strong>link</strong> – The local name of the CIM predicate from the source to its events, e.g. “Asset.ActivityRecords”.</p></li>
+<li><p><strong>timestamp</strong> – The local name of the CIM predicate of the time of an event, e.g. “FailureEvent.failureDateTime”.</p></li>
+<li><p><strong>fields</strong> – Each column besides id and timestamp, to the local name of its CIM predicate and its
+datatype (an XSD datatype IRI, or “<a class="reference external" href="http://ns.ottr.xyz/0.4/IRI">http://ns.ottr.xyz/0.4/IRI</a>” for IRIs).</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.fault_template">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fault_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('kind',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">on</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'equipment'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.Template" title="fastrdf.Template"><span class="pre">fastrdf.Template</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.fault_template" title="Link to this definition">¶</a></dt>
+<dd><p>The chrontext template of a resource of faults (IEC 61970-301 cim:Fault), such as earth faults.
+The SQL of the resource has the columns id (the equipment’s fastrdf:hasExternalId), timestamp and
+the fields, and each row is a fault, e.g. on lines:
+<code class="docutils literal notranslate"><span class="pre">?line</span> <span class="pre">cim:ACLineSegment.LineFaults</span> <span class="pre">?f</span> <span class="pre">.</span> <span class="pre">?f</span> <span class="pre">cim:Fault.occurredDateTime</span> <span class="pre">?timestamp</span> <span class="pre">;</span>
+<span class="pre">cim:Fault.kind</span> <span class="pre">?kind</span> <span class="pre">;</span> <span class="pre">cim:LineFault.lengthFromTerminal1</span> <span class="pre">?distance</span></code>.
+Query the earth faults with <code class="docutils literal notranslate"><span class="pre">?f</span> <span class="pre">cim:Fault.kind</span> <span class="pre">cim:PhaseConnectedFaultKind.lineToGround</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), as in the resource_sql_map.</p></li>
+<li><p><strong>fields</strong> – The columns besides id and timestamp: kind (an IRI, e.g.
+‘<a class="reference external" href="http://iec.ch/TC57/CIM100#PhaseConnectedFaultKind">http://iec.ch/TC57/CIM100#PhaseConnectedFaultKind</a>.’ || kind in the SQL), phases (an IRI,
+cim:PhaseCode.&lt;code&gt;) and, on lines, distance (km from terminal 1). None for all.</p></li>
+<li><p><strong>on</strong> – “equipment” (cim:Equipment.Faults), “line” (cim:ACLineSegment.LineFaults) or
+“terminal” (cim:Terminal.EquipmentFaults): what the ids are of.</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.measurement_template">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">measurement_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_datatype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../index.html#fastrdf.IRI" title="fastrdf.IRI"><span class="pre">fastrdf.IRI</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.Template" title="fastrdf.Template"><span class="pre">fastrdf.Template</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.measurement_template" title="Link to this definition">¶</a></dt>
+<dd><p>The chrontext template of a resource of CIM measurement values (IEC 61970-301 Meas), the
+CIM measurement values pattern of the Model portal’s Connect page. The SQL of the resource
+has the columns id (the measurement’s fastrdf:hasExternalId), timestamp and value, and each row
+gives the measurement a value, e.g. for analogs:
+<code class="docutils literal notranslate"><span class="pre">?id</span> <span class="pre">cim:Analog.AnalogValues</span> <span class="pre">?p</span> <span class="pre">.</span> <span class="pre">?p</span> <span class="pre">cim:MeasurementValue.timeStamp</span> <span class="pre">?timestamp</span> <span class="pre">;</span> <span class="pre">cim:AnalogValue.value</span> <span class="pre">?value</span></code>.</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">cim</span><span class="o">.</span><span class="n">add_measurement_timeseries</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">resource</span><span class="o">=</span><span class="s2">"scada_analogs"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">vdb</span> <span class="o">=</span> <span class="n">VirtualizedDatabase</span><span class="p">(</span><span class="n">DuckDBDatabase</span><span class="p">(</span><span class="n">database</span><span class="o">=</span><span class="s2">"scada.duckdb"</span><span class="p">),</span> <span class="n">resource_sql_map</span><span class="o">=</span><span class="p">{</span>
+<span class="gp">... </span>    <span class="s2">"scada_analogs"</span><span class="p">:</span> <span class="s1">'SELECT tag AS id, ts AS "timestamp", val AS value FROM analogs'</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span><span class="o">.</span><span class="n">add_virtualization</span><span class="p">(</span><span class="n">vdb</span><span class="p">,</span> <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"scada_analogs"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">cim</span><span class="o">.</span><span class="n">measurement_template</span><span class="p">(</span><span class="s2">"analog"</span><span class="p">,</span> <span class="s2">"scada_analogs"</span><span class="p">)})</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>kind</strong> – “analog” (cim:Analog.AnalogValues, cim:AnalogValue.value, xsd:double), “discrete”
+(cim:Discrete…, xsd:integer), “accumulator” (cim:Accumulator…, xsd:integer) or “string”
+(cim:StringMeasurement…, xsd:string).</p></li>
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), as in the resource_sql_map.</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+<li><p><strong>value_datatype</strong> – The datatype of the value column, defaults to that of the kind.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.meter_readings_template">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">meter_readings_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_datatype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../index.html#fastrdf.IRI" title="fastrdf.IRI"><span class="pre">fastrdf.IRI</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.Template" title="fastrdf.Template"><span class="pre">fastrdf.Template</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.meter_readings_template" title="Link to this definition">¶</a></dt>
+<dd><p>The chrontext template of a resource of meter readings (IEC 61968-9 Metering), the CIM meter
+readings pattern of the Model portal’s Connect page. The SQL of the resource has the columns
+id (the interval block’s fastrdf:hasExternalId), timestamp and value, and each row gives the
+interval block an interval reading:
+<code class="docutils literal notranslate"><span class="pre">?id</span> <span class="pre">cim:IntervalBlock.IntervalReadings</span> <span class="pre">?r</span> <span class="pre">.</span> <span class="pre">?r</span> <span class="pre">cim:MeasurementValue.timeStamp</span> <span class="pre">?timestamp</span> <span class="pre">;</span> <span class="pre">cim:BaseReading.value</span> <span class="pre">?value</span></code>.
+Use it with <code class="docutils literal notranslate"><span class="pre">m.add_virtualization(vdb,</span> <span class="pre">resources={resource:</span> <span class="pre">template})</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), as in the resource_sql_map.</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+<li><p><strong>value_datatype</strong> – The datatype of the value column, defaults to xsd:double.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.psr_event_template">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">psr_event_template</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resource</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('kind',)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cim_prefix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'http://iec.ch/TC57/CIM100#'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.Template" title="fastrdf.Template"><span class="pre">fastrdf.Template</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.psr_event_template" title="Link to this definition">¶</a></dt>
+<dd><p>The chrontext template of a resource of events of power system resources (cim:PSREvent), e.g.
+in and out of service: <code class="docutils literal notranslate"><span class="pre">?psr</span> <span class="pre">cim:PowerSystemResource.PSREvents</span> <span class="pre">?e</span> <span class="pre">.</span> <span class="pre">?e</span>
+<span class="pre">cim:ActivityRecord.createdDateTime</span> <span class="pre">?timestamp</span> <span class="pre">;</span> <span class="pre">cim:PSREvent.kind</span> <span class="pre">?kind</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>resource</strong> – The resource name (the value of fastrdf:hasResource), as in the resource_sql_map.</p></li>
+<li><p><strong>fields</strong> – The columns besides id and timestamp: kind (an IRI, cim:PSREventKind.&lt;kind&gt;),
+reason, severity, type. None for all.</p></li>
+<li><p><strong>cim_prefix</strong> – The CIM namespace of the graph.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The template.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.cim.CIM.remove_serves_helpers">
+<span class="sig-name descname"><span class="pre">remove_serves_helpers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('normal',</span> <span class="pre">'actual')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">graph</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.cim.CIM.remove_serves_helpers" title="Link to this definition">¶</a></dt>
+<dd><p>Delete the helper triples of add_serves (it does so itself unless keep_helpers=True).</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../config/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">fastrdf.config</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../bundled_questions/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">fastrdf.bundled_questions</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">Copyright &#169; Data Treehouse AS</div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">fastrdf.cim</a><ul>
+<li><a class="reference internal" href="#classes">Classes</a></li>
+<li><a class="reference internal" href="#module-contents">Module Contents</a><ul>
+<li><a class="reference internal" href="#fastrdf.cim.CIM"><code class="docutils literal notranslate"><span class="pre">CIM</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_event_timeseries"><code class="docutils literal notranslate"><span class="pre">CIM.add_event_timeseries()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_measurement_timeseries"><code class="docutils literal notranslate"><span class="pre">CIM.add_measurement_timeseries()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_meter_reading_templates"><code class="docutils literal notranslate"><span class="pre">CIM.add_meter_reading_templates()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_meter_reading_timeseries"><code class="docutils literal notranslate"><span class="pre">CIM.add_meter_reading_timeseries()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_meter_readings_shapes"><code class="docutils literal notranslate"><span class="pre">CIM.add_meter_readings_shapes()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_reading_types"><code class="docutils literal notranslate"><span class="pre">CIM.add_reading_types()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_serves"><code class="docutils literal notranslate"><span class="pre">CIM.add_serves()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_serves_helper_predicates"><code class="docutils literal notranslate"><span class="pre">CIM.add_serves_helper_predicates()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_serves_transformer_shortcut"><code class="docutils literal notranslate"><span class="pre">CIM.add_serves_transformer_shortcut()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.add_transformer_conform_load_shortcut"><code class="docutils literal notranslate"><span class="pre">CIM.add_transformer_conform_load_shortcut()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.apply_difference"><code class="docutils literal notranslate"><span class="pre">CIM.apply_difference()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.cut"><code class="docutils literal notranslate"><span class="pre">CIM.cut()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.cut_to_graph"><code class="docutils literal notranslate"><span class="pre">CIM.cut_to_graph()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.difference"><code class="docutils literal notranslate"><span class="pre">CIM.difference()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.end_device_event_template"><code class="docutils literal notranslate"><span class="pre">CIM.end_device_event_template()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.event_template"><code class="docutils literal notranslate"><span class="pre">CIM.event_template()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.fault_template"><code class="docutils literal notranslate"><span class="pre">CIM.fault_template()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.measurement_template"><code class="docutils literal notranslate"><span class="pre">CIM.measurement_template()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.meter_readings_template"><code class="docutils literal notranslate"><span class="pre">CIM.meter_readings_template()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.psr_event_template"><code class="docutils literal notranslate"><span class="pre">CIM.psr_event_template()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.cim.CIM.remove_serves_helpers"><code class="docutils literal notranslate"><span class="pre">CIM.remove_serves_helpers()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=72479337"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

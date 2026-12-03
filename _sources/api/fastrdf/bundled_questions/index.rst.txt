@@ -1,0 +1,80 @@
+fastrdf.bundled_questions
+=========================
+
+.. py:module:: fastrdf.bundled_questions
+
+.. autoapi-nested-parse::
+
+   The common questions fastrdf ships for CIM, ERA and OPC UA models, written to the
+   config graph as fastrdf.config.CommonQuestion with bundled=True (see CONFIG_GRAPH.md in fastrdf).
+
+   Each query reads the default graph and every named graph alike (``{ P } UNION { GRAPH ?g { P } }``,
+   written here with _anywhere): Python users often read data into the default graph, while the Model
+   portal reads each upload and sample into a graph of its own. A model may hold the same triples in
+   both (the portal's Nordic44 sample does), so the questions count and list DISTINCT things.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   fastrdf.bundled_questions.BUNDLED
+   fastrdf.bundled_questions.CIM16
+   fastrdf.bundled_questions.DETECT
+   fastrdf.bundled_questions.ERA
+   fastrdf.bundled_questions.OPCUA
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fastrdf.bundled_questions.add_bundled_questions
+   fastrdf.bundled_questions.bundled_questions
+   fastrdf.bundled_questions.detect_domains
+
+
+Module Contents
+---------------
+
+.. py:function:: add_bundled_questions(m: fastrdf.Model, domains: Optional[List[str]] = None, replace: bool = False) -> List[str]
+
+   Writes the bundled common questions of some domains (by default those detect_domains finds) to
+   the configuration. Questions already there (by IRI) are kept as they are, unless replace.
+
+   :return: The IRIs of the questions written.
+
+
+.. py:function:: bundled_questions(domain: Optional[str] = None) -> List[fastrdf.config.CommonQuestion]
+
+   The common questions fastrdf ships, for one of QUESTION_DOMAINS ("cim", "era", "opcua") or for
+   all. Their queries read the default graph and every named graph.
+
+
+.. py:function:: detect_domains(m: fastrdf.Model) -> List[str]
+
+   The QUESTION_DOMAINS whose data the model holds, in the default graph or a named graph:
+   CIM16 or ERA classes, or OPC UA nodes. As DETECT's queries, but the classes' namespaces are
+   looked at once for each distinct class instead of on every typed resource, which in hybrid and
+   disk storage reads the IRI of each from the on-disk dictionary.
+
+
+.. py:data:: BUNDLED
+
+.. py:data:: CIM16
+   :value: 'http://iec.ch/TC57/2013/CIM-schema-cim16#'
+
+
+.. py:data:: DETECT
+
+.. py:data:: ERA
+   :value: 'http://data.europa.eu/949/'
+
+
+.. py:data:: OPCUA
+   :value: 'http://opcfoundation.org/UA/'
+
+

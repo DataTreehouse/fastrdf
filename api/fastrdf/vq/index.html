@@ -1,0 +1,1634 @@
+
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="prev" title="fastrdf.virtualization" href="../virtualization/index.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>fastrdf.vq - fastrdf 0.31.1</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">fastrdf 0.31.1</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">fastrdf 0.31.1</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../whats_new.html">What’s new</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">fastrdf API usage guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config_graph.html">The config graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../vocab.html">Vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config.html">Config vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration.html">Migrating from maplib to fastrdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../skill.html">Claude Code skill</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changes.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">fastrdf</a><input aria-label="Toggle navigation of fastrdf" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../bundled_questions/index.html">fastrdf.bundled_questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cim/index.html">fastrdf.cim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/index.html">fastrdf.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../describe/index.html">fastrdf.describe</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../graph_explorer/index.html">fastrdf.graph_explorer</a><input aria-label="Toggle navigation of fastrdf.graph_explorer" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../graph_explorer/explore_endpoint/index.html">fastrdf.graph_explorer.explore_endpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../ip21/index.html">fastrdf.ip21</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../opcua/index.html">fastrdf.opcua</a><input aria-label="Toggle navigation of fastrdf.opcua" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../opcua/history/index.html">fastrdf.opcua.history</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../outbound/index.html">fastrdf.outbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serve/index.html">fastrdf.serve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../storage/index.html">fastrdf.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../virtualization/index.html">fastrdf.virtualization</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">fastrdf.vq</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-fastrdf.vq">
+<span id="fastrdf-vq"></span><h1>fastrdf.vq<a class="headerlink" href="#module-fastrdf.vq" title="Link to this heading">¶</a></h1>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.AggregateExpression" title="fastrdf.vq.AggregateExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AggregateExpression</span></code></a></p></td>
+<td><p>An aggregate (e.g. sum, count, group_concat) in a Grouped virtualized query.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.IRI" title="fastrdf.vq.IRI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">IRI</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.Literal" title="fastrdf.vq.Literal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a></p></td>
+<td><p>An RDF literal.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.OrderExpression" title="fastrdf.vq.OrderExpression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OrderExpression</span></code></a></p></td>
+<td><p>An expression with a sort direction, used in Ordered virtualized queries.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Add" title="fastrdf.vq.PyExpression__Add"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Add</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__And" title="fastrdf.vq.PyExpression__And"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__And</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Bound" title="fastrdf.vq.PyExpression__Bound"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Bound</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Coalesce" title="fastrdf.vq.PyExpression__Coalesce"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Coalesce</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Divide" title="fastrdf.vq.PyExpression__Divide"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Divide</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Equal" title="fastrdf.vq.PyExpression__Equal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Equal</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__FunctionCall" title="fastrdf.vq.PyExpression__FunctionCall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__FunctionCall</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Greater" title="fastrdf.vq.PyExpression__Greater"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Greater</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__GreaterOrEqual" title="fastrdf.vq.PyExpression__GreaterOrEqual"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__GreaterOrEqual</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__IRI" title="fastrdf.vq.PyExpression__IRI"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__IRI</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__If" title="fastrdf.vq.PyExpression__If"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__If</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__In" title="fastrdf.vq.PyExpression__In"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__In</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Less" title="fastrdf.vq.PyExpression__Less"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Less</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__LessOrEqual" title="fastrdf.vq.PyExpression__LessOrEqual"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__LessOrEqual</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Literal" title="fastrdf.vq.PyExpression__Literal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Literal</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Multiply" title="fastrdf.vq.PyExpression__Multiply"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Multiply</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Not" title="fastrdf.vq.PyExpression__Not"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Not</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Or" title="fastrdf.vq.PyExpression__Or"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Or</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Subtract" title="fastrdf.vq.PyExpression__Subtract"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Subtract</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryMinus" title="fastrdf.vq.PyExpression__UnaryMinus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__UnaryMinus</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryPlus" title="fastrdf.vq.PyExpression__UnaryPlus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__UnaryPlus</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyExpression__Variable" title="fastrdf.vq.PyExpression__Variable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyExpression__Variable</span></code></a></p></td>
+<td><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic" title="fastrdf.vq.PyVirtualizedQuery__Basic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic</span></code></a></p></td>
+<td><p>Basic Virtualized Query</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs" title="fastrdf.vq.PyVirtualizedQuery__ExpressionAs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyVirtualizedQuery__ExpressionAs</span></code></a></p></td>
+<td><p>ExpressionAs Virtualized Query</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Filtered" title="fastrdf.vq.PyVirtualizedQuery__Filtered"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Filtered</span></code></a></p></td>
+<td><p>Filtered Virtualized Query</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Grouped" title="fastrdf.vq.PyVirtualizedQuery__Grouped"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Grouped</span></code></a></p></td>
+<td><p>Grouped Virtualized Query</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__InnerJoin" title="fastrdf.vq.PyVirtualizedQuery__InnerJoin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyVirtualizedQuery__InnerJoin</span></code></a></p></td>
+<td><p>Inner join of Virtualized Queries</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Ordered" title="fastrdf.vq.PyVirtualizedQuery__Ordered"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Ordered</span></code></a></p></td>
+<td><p>Ordered Virtualized Query</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Sliced" title="fastrdf.vq.PyVirtualizedQuery__Sliced"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Sliced</span></code></a></p></td>
+<td><p>Sliced (offset/limit) Virtualized Query</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.Variable" title="fastrdf.vq.Variable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Variable</span></code></a></p></td>
+<td><p>A variable in a template.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p></td>
+<td><p>A query to be executed by a virtualized database. Each variant is a subclass, e.g. VirtualizedQuery.Basic.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.vq.XSDDuration" title="fastrdf.vq.XSDDuration"><code class="xref py py-obj docutils literal notranslate"><span class="pre">XSDDuration</span></code></a></p></td>
+<td><p>An xsd:duration value.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="package-contents">
+<h2>Package Contents<a class="headerlink" href="#package-contents" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.AggregateExpression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">AggregateExpression</span></span><a class="headerlink" href="#fastrdf.vq.AggregateExpression" title="Link to this definition">¶</a></dt>
+<dd><p>An aggregate (e.g. sum, count, group_concat) in a Grouped virtualized query.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.AggregateExpression.distinct">
+<span class="sig-name descname"><span class="pre">distinct</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#fastrdf.vq.AggregateExpression.distinct" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.AggregateExpression.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.AggregateExpression.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.AggregateExpression.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.vq.AggregateExpression.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.AggregateExpression.separator">
+<span class="sig-name descname"><span class="pre">separator</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.AggregateExpression.separator" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">Expression</span></span><a class="headerlink" href="#fastrdf.vq.Expression" title="Link to this definition">¶</a></dt>
+<dd><p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.expression_type">
+<span class="sig-name descname"><span class="pre">expression_type</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fastrdf.vq.Literal" title="fastrdf.vq.Literal"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'Greater'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Less'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'GreaterOrEqual'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'LessOrEqual'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Equal'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'And'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Or'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Not'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'UnaryMinus'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'UnaryPlus'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Bound'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'If'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Variable'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'IRI'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Literal'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'FunctionCall'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Divide'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Add'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Subtract'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Multiply'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'In'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Coalesce'</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.expression_type" title="Link to this definition">¶</a></dt>
+<dd><p>The name of the expression variant (workaround for pyo3 issue with matching on enums).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Add">
+<span class="sig-name descname"><span class="pre">Add</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Add" title="fastrdf.vq.PyExpression__Add"><span class="pre">PyExpression__Add</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Add" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.And">
+<span class="sig-name descname"><span class="pre">And</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__And" title="fastrdf.vq.PyExpression__And"><span class="pre">PyExpression__And</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.And" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Bound">
+<span class="sig-name descname"><span class="pre">Bound</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Bound" title="fastrdf.vq.PyExpression__Bound"><span class="pre">PyExpression__Bound</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Bound" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Coalesce">
+<span class="sig-name descname"><span class="pre">Coalesce</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Coalesce" title="fastrdf.vq.PyExpression__Coalesce"><span class="pre">PyExpression__Coalesce</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Coalesce" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Divide">
+<span class="sig-name descname"><span class="pre">Divide</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Divide" title="fastrdf.vq.PyExpression__Divide"><span class="pre">PyExpression__Divide</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Divide" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Equal">
+<span class="sig-name descname"><span class="pre">Equal</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Equal" title="fastrdf.vq.PyExpression__Equal"><span class="pre">PyExpression__Equal</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Equal" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.FunctionCall">
+<span class="sig-name descname"><span class="pre">FunctionCall</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__FunctionCall" title="fastrdf.vq.PyExpression__FunctionCall"><span class="pre">PyExpression__FunctionCall</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.FunctionCall" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Greater">
+<span class="sig-name descname"><span class="pre">Greater</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Greater" title="fastrdf.vq.PyExpression__Greater"><span class="pre">PyExpression__Greater</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Greater" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.GreaterOrEqual">
+<span class="sig-name descname"><span class="pre">GreaterOrEqual</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__GreaterOrEqual" title="fastrdf.vq.PyExpression__GreaterOrEqual"><span class="pre">PyExpression__GreaterOrEqual</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.GreaterOrEqual" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.IRI">
+<span class="sig-name descname"><span class="pre">IRI</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__IRI" title="fastrdf.vq.PyExpression__IRI"><span class="pre">PyExpression__IRI</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.IRI" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.If">
+<span class="sig-name descname"><span class="pre">If</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__If" title="fastrdf.vq.PyExpression__If"><span class="pre">PyExpression__If</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.If" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.In">
+<span class="sig-name descname"><span class="pre">In</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__In" title="fastrdf.vq.PyExpression__In"><span class="pre">PyExpression__In</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.In" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Less">
+<span class="sig-name descname"><span class="pre">Less</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Less" title="fastrdf.vq.PyExpression__Less"><span class="pre">PyExpression__Less</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Less" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.LessOrEqual">
+<span class="sig-name descname"><span class="pre">LessOrEqual</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__LessOrEqual" title="fastrdf.vq.PyExpression__LessOrEqual"><span class="pre">PyExpression__LessOrEqual</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.LessOrEqual" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Literal">
+<span class="sig-name descname"><span class="pre">Literal</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Literal" title="fastrdf.vq.PyExpression__Literal"><span class="pre">PyExpression__Literal</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Literal" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Multiply">
+<span class="sig-name descname"><span class="pre">Multiply</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Multiply" title="fastrdf.vq.PyExpression__Multiply"><span class="pre">PyExpression__Multiply</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Multiply" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Not">
+<span class="sig-name descname"><span class="pre">Not</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Not" title="fastrdf.vq.PyExpression__Not"><span class="pre">PyExpression__Not</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Not" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Or">
+<span class="sig-name descname"><span class="pre">Or</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Or" title="fastrdf.vq.PyExpression__Or"><span class="pre">PyExpression__Or</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Or" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Subtract">
+<span class="sig-name descname"><span class="pre">Subtract</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Subtract" title="fastrdf.vq.PyExpression__Subtract"><span class="pre">PyExpression__Subtract</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Subtract" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.UnaryMinus">
+<span class="sig-name descname"><span class="pre">UnaryMinus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryMinus" title="fastrdf.vq.PyExpression__UnaryMinus"><span class="pre">PyExpression__UnaryMinus</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.UnaryMinus" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.UnaryPlus">
+<span class="sig-name descname"><span class="pre">UnaryPlus</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryPlus" title="fastrdf.vq.PyExpression__UnaryPlus"><span class="pre">PyExpression__UnaryPlus</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.UnaryPlus" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.Variable">
+<span class="sig-name descname"><span class="pre">Variable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyExpression__Variable" title="fastrdf.vq.PyExpression__Variable"><span class="pre">PyExpression__Variable</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.Expression.Variable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.arguments">
+<span class="sig-name descname"><span class="pre">arguments</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.arguments" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.expressions">
+<span class="sig-name descname"><span class="pre">expressions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.expressions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.function">
+<span class="sig-name descname"><span class="pre">function</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.function" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.iri">
+<span class="sig-name descname"><span class="pre">iri</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression.IRI" title="fastrdf.vq.Expression.IRI"><span class="pre">Expression.IRI</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.iri" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.literal">
+<span class="sig-name descname"><span class="pre">literal</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression.Literal" title="fastrdf.vq.Expression.Literal"><span class="pre">Expression.Literal</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.literal" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.middle">
+<span class="sig-name descname"><span class="pre">middle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.middle" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Expression.variable">
+<span class="sig-name descname"><span class="pre">variable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression.Variable" title="fastrdf.vq.Expression.Variable"><span class="pre">Expression.Variable</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Expression.variable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.IRI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">IRI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iri</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fastrdf.vq.IRI" title="Link to this definition">¶</a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.IRI.iri">
+<span class="sig-name descname"><span class="pre">iri</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.vq.IRI.iri" title="Link to this definition">¶</a></dt>
+<dd><p>An IRI.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.Literal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">Literal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#fastrdf.vq.IRI" title="fastrdf.vq.IRI"><span class="pre">IRI</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fastrdf.vq.Literal" title="Link to this definition">¶</a></dt>
+<dd><p>An RDF literal.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.vq.Literal.to_native">
+<span class="sig-name descname"><span class="pre">to_native</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.xsd.float" title="fastrdf.xsd.float"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><span class="pre">datetime.datetime</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date" title="(in Python v3.15)"><span class="pre">datetime.date</span></a></span></span><a class="headerlink" href="#fastrdf.vq.Literal.to_native" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Literal.datatype">
+<span class="sig-name descname"><span class="pre">datatype</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.IRI" title="fastrdf.vq.IRI"><span class="pre">IRI</span></a></span><a class="headerlink" href="#fastrdf.vq.Literal.datatype" title="Link to this definition">¶</a></dt>
+<dd><p>The datatype IRI (xsd:string for plain literals, rdf:langString for language-tagged literals).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Literal.language">
+<span class="sig-name descname"><span class="pre">language</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.Literal.language" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Literal.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.vq.Literal.value" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.OrderExpression">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">OrderExpression</span></span><a class="headerlink" href="#fastrdf.vq.OrderExpression" title="Link to this definition">¶</a></dt>
+<dd><p>An expression with a sort direction, used in Ordered virtualized queries.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.OrderExpression.ascending">
+<span class="sig-name descname"><span class="pre">ascending</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#fastrdf.vq.OrderExpression.ascending" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.OrderExpression.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.OrderExpression.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Add">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Add</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Add" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Add.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Add.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Add.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Add.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__And">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__And</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__And" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__And.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__And.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__And.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__And.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Bound">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Bound</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Bound" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Bound.variable">
+<span class="sig-name descname"><span class="pre">variable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Bound.variable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Coalesce">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Coalesce</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Coalesce" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Coalesce.expressions">
+<span class="sig-name descname"><span class="pre">expressions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Coalesce.expressions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Divide">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Divide</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Divide" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Divide.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Divide.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Divide.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Divide.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Equal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Equal</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Equal" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Equal.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Equal.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Equal.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Equal.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__FunctionCall">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__FunctionCall</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__FunctionCall" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__FunctionCall.arguments">
+<span class="sig-name descname"><span class="pre">arguments</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__FunctionCall.arguments" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__FunctionCall.function">
+<span class="sig-name descname"><span class="pre">function</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__FunctionCall.function" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Greater">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Greater</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Greater" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Greater.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Greater.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Greater.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Greater.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__GreaterOrEqual">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__GreaterOrEqual</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__GreaterOrEqual" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__GreaterOrEqual.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__GreaterOrEqual.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__GreaterOrEqual.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__GreaterOrEqual.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__IRI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__IRI</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__IRI" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__IRI.iri">
+<span class="sig-name descname"><span class="pre">iri</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.IRI" title="fastrdf.IRI"><span class="pre">fastrdf.IRI</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__IRI.iri" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__If">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__If</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__If" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__If.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__If.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__If.middle">
+<span class="sig-name descname"><span class="pre">middle</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__If.middle" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__If.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__If.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__In">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__In</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__In" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__In.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__In.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__In.expressions">
+<span class="sig-name descname"><span class="pre">expressions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__In.expressions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Less">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Less</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Less" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Less.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Less.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Less.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Less.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__LessOrEqual">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__LessOrEqual</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__LessOrEqual" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__LessOrEqual.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__LessOrEqual.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__LessOrEqual.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__LessOrEqual.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Literal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Literal</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Literal" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Literal.literal">
+<span class="sig-name descname"><span class="pre">literal</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.Literal" title="fastrdf.Literal"><span class="pre">fastrdf.Literal</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Literal.literal" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Multiply">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Multiply</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Multiply" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Multiply.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Multiply.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Multiply.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Multiply.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Not">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Not</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Not" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Not.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Not.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Or">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Or</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Or" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Or.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Or.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Or.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Or.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Subtract">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Subtract</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Subtract" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Subtract.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Subtract.left" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Subtract.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Subtract.right" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__UnaryMinus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__UnaryMinus</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__UnaryMinus" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__UnaryMinus.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__UnaryMinus.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__UnaryPlus">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__UnaryPlus</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__UnaryPlus" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__UnaryPlus.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__UnaryPlus.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Variable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyExpression__Variable</span></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Variable" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Expression</span></code></a></p>
+<p>A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+Fields that do not apply to the variant are None.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyExpression__Variable.variable">
+<span class="sig-name descname"><span class="pre">variable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a></span><a class="headerlink" href="#fastrdf.vq.PyExpression__Variable.variable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Basic">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyVirtualizedQuery__Basic</span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Basic" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p>
+<p>Basic Virtualized Query</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Basic.column_mapping">
+<span class="sig-name descname"><span class="pre">column_mapping</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Basic.column_mapping" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Basic.grouping_column_name">
+<span class="sig-name descname"><span class="pre">grouping_column_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Basic.grouping_column_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Basic.id_grouping_tuples">
+<span class="sig-name descname"><span class="pre">id_grouping_tuples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Basic.id_grouping_tuples" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Basic.identifier_name">
+<span class="sig-name descname"><span class="pre">identifier_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Basic.identifier_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Basic.ids">
+<span class="sig-name descname"><span class="pre">ids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Basic.ids" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Basic.resource">
+<span class="sig-name descname"><span class="pre">resource</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Basic.resource" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__ExpressionAs">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyVirtualizedQuery__ExpressionAs</span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p>
+<p>ExpressionAs Virtualized Query</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__ExpressionAs.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__ExpressionAs.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs.query" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__ExpressionAs.variable">
+<span class="sig-name descname"><span class="pre">variable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs.variable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Filtered">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyVirtualizedQuery__Filtered</span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Filtered" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p>
+<p>Filtered Virtualized Query</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Filtered.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Filtered.filter" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Filtered.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Filtered.query" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Grouped">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyVirtualizedQuery__Grouped</span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Grouped" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p>
+<p>Grouped Virtualized Query</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Grouped.aggregations">
+<span class="sig-name descname"><span class="pre">aggregations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.AggregateExpression" title="fastrdf.vq.AggregateExpression"><span class="pre">AggregateExpression</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Grouped.aggregations" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Grouped.by">
+<span class="sig-name descname"><span class="pre">by</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Grouped.by" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Grouped.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Grouped.query" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__InnerJoin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyVirtualizedQuery__InnerJoin</span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__InnerJoin" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p>
+<p>Inner join of Virtualized Queries</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__InnerJoin.queries">
+<span class="sig-name descname"><span class="pre">queries</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__InnerJoin.queries" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Ordered">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyVirtualizedQuery__Ordered</span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Ordered" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p>
+<p>Ordered Virtualized Query</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Ordered.ordering">
+<span class="sig-name descname"><span class="pre">ordering</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.OrderExpression" title="fastrdf.vq.OrderExpression"><span class="pre">OrderExpression</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Ordered.ordering" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Ordered.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Ordered.query" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Sliced">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">PyVirtualizedQuery__Sliced</span></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Sliced" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a></p>
+<p>Sliced (offset/limit) Virtualized Query</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Sliced.limit">
+<span class="sig-name descname"><span class="pre">limit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Sliced.limit" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Sliced.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Sliced.offset" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.PyVirtualizedQuery__Sliced.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a></span><a class="headerlink" href="#fastrdf.vq.PyVirtualizedQuery__Sliced.query" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.Variable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">Variable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fastrdf.vq.Variable" title="Link to this definition">¶</a></dt>
+<dd><p>A variable in a template.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.Variable.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.vq.Variable.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">VirtualizedQuery</span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery" title="Link to this definition">¶</a></dt>
+<dd><p>A query to be executed by a virtualized database. Each variant is a subclass, e.g. VirtualizedQuery.Basic.
+Fields that do not apply to the variant are None.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.type_name">
+<span class="sig-name descname"><span class="pre">type_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fastrdf.vq.Literal" title="fastrdf.vq.Literal"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'Basic'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Filtered'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Grouped'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'ExpressionAs'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'InnerJoin'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Ordered'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'Sliced'</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.type_name" title="Link to this definition">¶</a></dt>
+<dd><p>The name of the query variant.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.Basic">
+<span class="sig-name descname"><span class="pre">Basic</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic" title="fastrdf.vq.PyVirtualizedQuery__Basic"><span class="pre">PyVirtualizedQuery__Basic</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.Basic" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.ExpressionAs">
+<span class="sig-name descname"><span class="pre">ExpressionAs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs" title="fastrdf.vq.PyVirtualizedQuery__ExpressionAs"><span class="pre">PyVirtualizedQuery__ExpressionAs</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.ExpressionAs" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.Filtered">
+<span class="sig-name descname"><span class="pre">Filtered</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Filtered" title="fastrdf.vq.PyVirtualizedQuery__Filtered"><span class="pre">PyVirtualizedQuery__Filtered</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.Filtered" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.Grouped">
+<span class="sig-name descname"><span class="pre">Grouped</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Grouped" title="fastrdf.vq.PyVirtualizedQuery__Grouped"><span class="pre">PyVirtualizedQuery__Grouped</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.Grouped" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.InnerJoin">
+<span class="sig-name descname"><span class="pre">InnerJoin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__InnerJoin" title="fastrdf.vq.PyVirtualizedQuery__InnerJoin"><span class="pre">PyVirtualizedQuery__InnerJoin</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.InnerJoin" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.Ordered">
+<span class="sig-name descname"><span class="pre">Ordered</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Ordered" title="fastrdf.vq.PyVirtualizedQuery__Ordered"><span class="pre">PyVirtualizedQuery__Ordered</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.Ordered" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.Sliced">
+<span class="sig-name descname"><span class="pre">Sliced</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Sliced" title="fastrdf.vq.PyVirtualizedQuery__Sliced"><span class="pre">PyVirtualizedQuery__Sliced</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.Sliced" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.aggregations">
+<span class="sig-name descname"><span class="pre">aggregations</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.AggregateExpression" title="fastrdf.vq.AggregateExpression"><span class="pre">AggregateExpression</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.aggregations" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.by">
+<span class="sig-name descname"><span class="pre">by</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.by" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.column_mapping">
+<span class="sig-name descname"><span class="pre">column_mapping</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.column_mapping" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.expression">
+<span class="sig-name descname"><span class="pre">expression</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.expression" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.Expression" title="fastrdf.vq.Expression"><span class="pre">Expression</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.filter" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.grouping_column_name">
+<span class="sig-name descname"><span class="pre">grouping_column_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.grouping_column_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.id_grouping_tuples">
+<span class="sig-name descname"><span class="pre">id_grouping_tuples</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.id_grouping_tuples" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.identifier_name">
+<span class="sig-name descname"><span class="pre">identifier_name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.identifier_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.ids">
+<span class="sig-name descname"><span class="pre">ids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.ids" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.limit">
+<span class="sig-name descname"><span class="pre">limit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.limit" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.offset" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.ordering">
+<span class="sig-name descname"><span class="pre">ordering</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.OrderExpression" title="fastrdf.vq.OrderExpression"><span class="pre">OrderExpression</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.ordering" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.queries">
+<span class="sig-name descname"><span class="pre">queries</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.queries" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.query">
+<span class="sig-name descname"><span class="pre">query</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery" title="fastrdf.vq.VirtualizedQuery"><span class="pre">VirtualizedQuery</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.query" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.resource">
+<span class="sig-name descname"><span class="pre">resource</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.resource" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.VirtualizedQuery.variable">
+<span class="sig-name descname"><span class="pre">variable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../index.html#fastrdf.Variable" title="fastrdf.Variable"><span class="pre">fastrdf.Variable</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.vq.VirtualizedQuery.variable" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.vq.XSDDuration">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.vq.</span></span><span class="sig-name descname"><span class="pre">XSDDuration</span></span><a class="headerlink" href="#fastrdf.vq.XSDDuration" title="Link to this definition">¶</a></dt>
+<dd><p>An xsd:duration value.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.XSDDuration.days">
+<span class="sig-name descname"><span class="pre">days</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fastrdf.vq.XSDDuration.days" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.XSDDuration.hours">
+<span class="sig-name descname"><span class="pre">hours</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fastrdf.vq.XSDDuration.hours" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.XSDDuration.minutes">
+<span class="sig-name descname"><span class="pre">minutes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fastrdf.vq.XSDDuration.minutes" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.XSDDuration.months">
+<span class="sig-name descname"><span class="pre">months</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fastrdf.vq.XSDDuration.months" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.XSDDuration.seconds">
+<span class="sig-name descname"><span class="pre">seconds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#fastrdf.vq.XSDDuration.seconds" title="Link to this definition">¶</a></dt>
+<dd><p>Whole seconds and the fraction in nanoseconds, both with the sign of the duration.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.vq.XSDDuration.years">
+<span class="sig-name descname"><span class="pre">years</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fastrdf.vq.XSDDuration.years" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="../virtualization/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">fastrdf.virtualization</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">Copyright &#169; Data Treehouse AS</div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">fastrdf.vq</a><ul>
+<li><a class="reference internal" href="#classes">Classes</a></li>
+<li><a class="reference internal" href="#package-contents">Package Contents</a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.AggregateExpression"><code class="docutils literal notranslate"><span class="pre">AggregateExpression</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.AggregateExpression.distinct"><code class="docutils literal notranslate"><span class="pre">AggregateExpression.distinct</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.AggregateExpression.expression"><code class="docutils literal notranslate"><span class="pre">AggregateExpression.expression</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.AggregateExpression.name"><code class="docutils literal notranslate"><span class="pre">AggregateExpression.name</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.AggregateExpression.separator"><code class="docutils literal notranslate"><span class="pre">AggregateExpression.separator</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression"><code class="docutils literal notranslate"><span class="pre">Expression</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.expression_type"><code class="docutils literal notranslate"><span class="pre">Expression.expression_type()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Add"><code class="docutils literal notranslate"><span class="pre">Expression.Add</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.And"><code class="docutils literal notranslate"><span class="pre">Expression.And</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Bound"><code class="docutils literal notranslate"><span class="pre">Expression.Bound</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Coalesce"><code class="docutils literal notranslate"><span class="pre">Expression.Coalesce</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Divide"><code class="docutils literal notranslate"><span class="pre">Expression.Divide</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Equal"><code class="docutils literal notranslate"><span class="pre">Expression.Equal</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.FunctionCall"><code class="docutils literal notranslate"><span class="pre">Expression.FunctionCall</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Greater"><code class="docutils literal notranslate"><span class="pre">Expression.Greater</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.GreaterOrEqual"><code class="docutils literal notranslate"><span class="pre">Expression.GreaterOrEqual</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.IRI"><code class="docutils literal notranslate"><span class="pre">Expression.IRI</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.If"><code class="docutils literal notranslate"><span class="pre">Expression.If</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.In"><code class="docutils literal notranslate"><span class="pre">Expression.In</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Less"><code class="docutils literal notranslate"><span class="pre">Expression.Less</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.LessOrEqual"><code class="docutils literal notranslate"><span class="pre">Expression.LessOrEqual</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Literal"><code class="docutils literal notranslate"><span class="pre">Expression.Literal</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Multiply"><code class="docutils literal notranslate"><span class="pre">Expression.Multiply</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Not"><code class="docutils literal notranslate"><span class="pre">Expression.Not</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Or"><code class="docutils literal notranslate"><span class="pre">Expression.Or</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Subtract"><code class="docutils literal notranslate"><span class="pre">Expression.Subtract</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.UnaryMinus"><code class="docutils literal notranslate"><span class="pre">Expression.UnaryMinus</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.UnaryPlus"><code class="docutils literal notranslate"><span class="pre">Expression.UnaryPlus</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.Variable"><code class="docutils literal notranslate"><span class="pre">Expression.Variable</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.arguments"><code class="docutils literal notranslate"><span class="pre">Expression.arguments</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.expression"><code class="docutils literal notranslate"><span class="pre">Expression.expression</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.expressions"><code class="docutils literal notranslate"><span class="pre">Expression.expressions</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.function"><code class="docutils literal notranslate"><span class="pre">Expression.function</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.iri"><code class="docutils literal notranslate"><span class="pre">Expression.iri</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.left"><code class="docutils literal notranslate"><span class="pre">Expression.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.literal"><code class="docutils literal notranslate"><span class="pre">Expression.literal</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.middle"><code class="docutils literal notranslate"><span class="pre">Expression.middle</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.right"><code class="docutils literal notranslate"><span class="pre">Expression.right</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Expression.variable"><code class="docutils literal notranslate"><span class="pre">Expression.variable</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.IRI"><code class="docutils literal notranslate"><span class="pre">IRI</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.IRI.iri"><code class="docutils literal notranslate"><span class="pre">IRI.iri</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.Literal"><code class="docutils literal notranslate"><span class="pre">Literal</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.Literal.to_native"><code class="docutils literal notranslate"><span class="pre">Literal.to_native()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Literal.datatype"><code class="docutils literal notranslate"><span class="pre">Literal.datatype</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Literal.language"><code class="docutils literal notranslate"><span class="pre">Literal.language</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.Literal.value"><code class="docutils literal notranslate"><span class="pre">Literal.value</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.OrderExpression"><code class="docutils literal notranslate"><span class="pre">OrderExpression</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.OrderExpression.ascending"><code class="docutils literal notranslate"><span class="pre">OrderExpression.ascending</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.OrderExpression.expression"><code class="docutils literal notranslate"><span class="pre">OrderExpression.expression</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Add"><code class="docutils literal notranslate"><span class="pre">PyExpression__Add</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Add.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Add.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Add.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Add.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__And"><code class="docutils literal notranslate"><span class="pre">PyExpression__And</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__And.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__And.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__And.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__And.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Bound"><code class="docutils literal notranslate"><span class="pre">PyExpression__Bound</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Bound.variable"><code class="docutils literal notranslate"><span class="pre">PyExpression__Bound.variable</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Coalesce"><code class="docutils literal notranslate"><span class="pre">PyExpression__Coalesce</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Coalesce.expressions"><code class="docutils literal notranslate"><span class="pre">PyExpression__Coalesce.expressions</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Divide"><code class="docutils literal notranslate"><span class="pre">PyExpression__Divide</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Divide.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Divide.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Divide.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Divide.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Equal"><code class="docutils literal notranslate"><span class="pre">PyExpression__Equal</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Equal.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Equal.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Equal.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Equal.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__FunctionCall"><code class="docutils literal notranslate"><span class="pre">PyExpression__FunctionCall</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__FunctionCall.arguments"><code class="docutils literal notranslate"><span class="pre">PyExpression__FunctionCall.arguments</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__FunctionCall.function"><code class="docutils literal notranslate"><span class="pre">PyExpression__FunctionCall.function</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Greater"><code class="docutils literal notranslate"><span class="pre">PyExpression__Greater</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Greater.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Greater.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Greater.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Greater.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__GreaterOrEqual"><code class="docutils literal notranslate"><span class="pre">PyExpression__GreaterOrEqual</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__GreaterOrEqual.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__GreaterOrEqual.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__GreaterOrEqual.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__GreaterOrEqual.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__IRI"><code class="docutils literal notranslate"><span class="pre">PyExpression__IRI</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__IRI.iri"><code class="docutils literal notranslate"><span class="pre">PyExpression__IRI.iri</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__If"><code class="docutils literal notranslate"><span class="pre">PyExpression__If</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__If.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__If.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__If.middle"><code class="docutils literal notranslate"><span class="pre">PyExpression__If.middle</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__If.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__If.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__In"><code class="docutils literal notranslate"><span class="pre">PyExpression__In</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__In.expression"><code class="docutils literal notranslate"><span class="pre">PyExpression__In.expression</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__In.expressions"><code class="docutils literal notranslate"><span class="pre">PyExpression__In.expressions</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Less"><code class="docutils literal notranslate"><span class="pre">PyExpression__Less</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Less.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Less.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Less.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Less.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__LessOrEqual"><code class="docutils literal notranslate"><span class="pre">PyExpression__LessOrEqual</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__LessOrEqual.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__LessOrEqual.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__LessOrEqual.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__LessOrEqual.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Literal"><code class="docutils literal notranslate"><span class="pre">PyExpression__Literal</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Literal.literal"><code class="docutils literal notranslate"><span class="pre">PyExpression__Literal.literal</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Multiply"><code class="docutils literal notranslate"><span class="pre">PyExpression__Multiply</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Multiply.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Multiply.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Multiply.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Multiply.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Not"><code class="docutils literal notranslate"><span class="pre">PyExpression__Not</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Not.expression"><code class="docutils literal notranslate"><span class="pre">PyExpression__Not.expression</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Or"><code class="docutils literal notranslate"><span class="pre">PyExpression__Or</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Or.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Or.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Or.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Or.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Subtract"><code class="docutils literal notranslate"><span class="pre">PyExpression__Subtract</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Subtract.left"><code class="docutils literal notranslate"><span class="pre">PyExpression__Subtract.left</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Subtract.right"><code class="docutils literal notranslate"><span class="pre">PyExpression__Subtract.right</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryMinus"><code class="docutils literal notranslate"><span class="pre">PyExpression__UnaryMinus</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryMinus.expression"><code class="docutils literal notranslate"><span class="pre">PyExpression__UnaryMinus.expression</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryPlus"><code class="docutils literal notranslate"><span class="pre">PyExpression__UnaryPlus</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__UnaryPlus.expression"><code class="docutils literal notranslate"><span class="pre">PyExpression__UnaryPlus.expression</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Variable"><code class="docutils literal notranslate"><span class="pre">PyExpression__Variable</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyExpression__Variable.variable"><code class="docutils literal notranslate"><span class="pre">PyExpression__Variable.variable</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic.column_mapping"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic.column_mapping</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic.grouping_column_name"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic.grouping_column_name</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic.id_grouping_tuples"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic.id_grouping_tuples</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic.identifier_name"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic.identifier_name</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic.ids"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic.ids</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Basic.resource"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Basic.resource</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__ExpressionAs</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs.expression"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__ExpressionAs.expression</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs.query"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__ExpressionAs.query</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__ExpressionAs.variable"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__ExpressionAs.variable</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Filtered"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Filtered</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Filtered.filter"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Filtered.filter</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Filtered.query"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Filtered.query</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Grouped"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Grouped</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Grouped.aggregations"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Grouped.aggregations</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Grouped.by"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Grouped.by</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Grouped.query"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Grouped.query</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__InnerJoin"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__InnerJoin</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__InnerJoin.queries"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__InnerJoin.queries</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Ordered"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Ordered</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Ordered.ordering"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Ordered.ordering</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Ordered.query"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Ordered.query</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Sliced"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Sliced</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Sliced.limit"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Sliced.limit</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Sliced.offset"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Sliced.offset</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.PyVirtualizedQuery__Sliced.query"><code class="docutils literal notranslate"><span class="pre">PyVirtualizedQuery__Sliced.query</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.Variable"><code class="docutils literal notranslate"><span class="pre">Variable</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.Variable.name"><code class="docutils literal notranslate"><span class="pre">Variable.name</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.type_name"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.type_name()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.Basic"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.Basic</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.ExpressionAs"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.ExpressionAs</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.Filtered"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.Filtered</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.Grouped"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.Grouped</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.InnerJoin"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.InnerJoin</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.Ordered"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.Ordered</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.Sliced"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.Sliced</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.aggregations"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.aggregations</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.by"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.by</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.column_mapping"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.column_mapping</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.expression"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.expression</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.filter"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.filter</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.grouping_column_name"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.grouping_column_name</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.id_grouping_tuples"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.id_grouping_tuples</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.identifier_name"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.identifier_name</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.ids"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.ids</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.limit"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.limit</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.offset"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.offset</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.ordering"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.ordering</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.queries"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.queries</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.query"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.query</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.resource"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.resource</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.VirtualizedQuery.variable"><code class="docutils literal notranslate"><span class="pre">VirtualizedQuery.variable</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.vq.XSDDuration"><code class="docutils literal notranslate"><span class="pre">XSDDuration</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.vq.XSDDuration.days"><code class="docutils literal notranslate"><span class="pre">XSDDuration.days</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.XSDDuration.hours"><code class="docutils literal notranslate"><span class="pre">XSDDuration.hours</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.XSDDuration.minutes"><code class="docutils literal notranslate"><span class="pre">XSDDuration.minutes</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.XSDDuration.months"><code class="docutils literal notranslate"><span class="pre">XSDDuration.months</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.XSDDuration.seconds"><code class="docutils literal notranslate"><span class="pre">XSDDuration.seconds</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.vq.XSDDuration.years"><code class="docutils literal notranslate"><span class="pre">XSDDuration.years</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=72479337"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

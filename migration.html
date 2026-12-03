@@ -1,0 +1,663 @@
+
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Claude Code skill" href="skill.html"><link rel="prev" title="Config vocabulary" href="config.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>Migrating from maplib to fastrdf - fastrdf 0.31.1</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">fastrdf 0.31.1</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">fastrdf 0.31.1</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">What’s new</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">fastrdf API usage guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config_graph.html">The config graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vocab.html">Vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config vocabulary</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Migrating from maplib to fastrdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skill.html">Claude Code skill</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/fastrdf/index.html">fastrdf</a><input aria-label="Toggle navigation of fastrdf" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/bundled_questions/index.html">fastrdf.bundled_questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/cim/index.html">fastrdf.cim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/config/index.html">fastrdf.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/describe/index.html">fastrdf.describe</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/fastrdf/graph_explorer/index.html">fastrdf.graph_explorer</a><input aria-label="Toggle navigation of fastrdf.graph_explorer" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/fastrdf/graph_explorer/explore_endpoint/index.html">fastrdf.graph_explorer.explore_endpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/ip21/index.html">fastrdf.ip21</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/fastrdf/opcua/index.html">fastrdf.opcua</a><input aria-label="Toggle navigation of fastrdf.opcua" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/fastrdf/opcua/history/index.html">fastrdf.opcua.history</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/outbound/index.html">fastrdf.outbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/serve/index.html">fastrdf.serve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/storage/index.html">fastrdf.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/virtualization/index.html">fastrdf.virtualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/vq/index.html">fastrdf.vq</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="migrating-from-maplib-to-fastrdf">
+<h1>Migrating from maplib to fastrdf<a class="headerlink" href="#migrating-from-maplib-to-fastrdf" title="Link to this heading">¶</a></h1>
+<p>fastrdf is the continuation of maplib. It is the same library with the same API: <code class="docutils literal notranslate"><span class="pre">Model</span></code>, the
+templates, SPARQL, SHACL, Datalog and the virtualization work as before. What changed is the name,
+everywhere the name shows, and the license.</p>
+<p>A migration has four parts:</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="#the-package-and-the-imports">Install fastrdf and change the imports</a>.</p></li>
+<li><p><a class="reference internal" href="#namespaces-in-queries-templates-and-shapes">Change the namespaces in queries, templates and shapes</a>.</p></li>
+<li><p><a class="reference internal" href="#maplib-iris-in-stored-data">Rewrite the maplib IRIs in stored data</a>.</p></li>
+<li><p><a class="reference internal" href="#environment-variables">Rename the environment variables</a>.</p></li>
+</ol>
+<p>Read <a class="reference internal" href="#the-license">the license</a> first: it decides whether you may use fastrdf where you used maplib.</p>
+<section id="what-changed-at-a-glance">
+<h2>What changed at a glance<a class="headerlink" href="#what-changed-at-a-glance" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>maplib</p></th>
+<th class="head"><p>fastrdf</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Package</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">maplib</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">fastrdf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Import</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">maplib</span> <span class="pre">import</span> <span class="pre">Model</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">fastrdf</span> <span class="pre">import</span> <span class="pre">Model</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p>3.10 or newer</p></td>
+<td><p>3.12 or newer</p></td>
+</tr>
+<tr class="row-odd"><td><p>License</p></td>
+<td><p>Apache 2.0, with a separate Enterprise Edition</p></td>
+<td><p>Business Source License 1.1, one package with every feature</p></td>
+</tr>
+<tr class="row-even"><td><p>Vocabulary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/maplib/vocab#</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/vocab#</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Default prefix</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">maplib:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf:</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Environment variables</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_*</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Documentation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/maplib/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-license">
+<h2>The license<a class="headerlink" href="#the-license" title="Link to this heading">¶</a></h2>
+<p>maplib is open source under the Apache License 2.0, and its Enterprise Edition was a separate
+package. fastrdf is one package under the Business Source License 1.1, which is not an open source
+license:</p>
+<ul class="simple">
+<li><p>Anyone may use fastrdf for free outside production: evaluation, development, testing and research.</p></li>
+<li><p>Accredited educational institutions may also use it for free in production.</p></li>
+<li><p>All other production use requires a commercial license from Data Treehouse AS, info&#64;data-treehouse.com.</p></li>
+<li><p>Each version becomes available under the Apache License 2.0 four years after it is published.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">fastrdf</span></code> installs the whole library, including what was maplib Enterprise Edition.
+There is no Enterprise Edition of fastrdf. The released versions of maplib stay available under their own license.</p>
+</section>
+<section id="the-package-and-the-imports">
+<span id="1-the-package-and-the-imports"></span><h2>1. The package and the imports<a class="headerlink" href="#the-package-and-the-imports" title="Link to this heading">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>uninstall<span class="w"> </span>maplib
+pip<span class="w"> </span>install<span class="w"> </span>fastrdf
+</pre></div>
+</div>
+<p>The module is <code class="docutils literal notranslate"><span class="pre">fastrdf</span></code>, and every submodule kept its name:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>maplib</p></th>
+<th class="head"><p>fastrdf</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">maplib</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">fastrdf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">maplib</span> <span class="pre">import</span> <span class="pre">Model,</span> <span class="pre">Template,</span> <span class="pre">IRI,</span> <span class="pre">...</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">fastrdf</span> <span class="pre">import</span> <span class="pre">Model,</span> <span class="pre">Template,</span> <span class="pre">IRI,</span> <span class="pre">...</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maplib.virtualization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maplib.config</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.config</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maplib.storage</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.storage</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maplib.opcua</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.opcua</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maplib.cim</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.cim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">maplib.serve</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">fastrdf.serve</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In most code, replacing <code class="docutils literal notranslate"><span class="pre">maplib</span></code> with <code class="docutils literal notranslate"><span class="pre">fastrdf</span></code> in the import lines is the whole change. The names of
+classes, methods and arguments are the same.</p>
+<p>fastrdf needs Python 3.12 or newer, where maplib ran on 3.10. It also installs the packages of the
+Graph portal that <code class="docutils literal notranslate"><span class="pre">Model.explore()</span></code> runs, such as FastAPI and pandas.</p>
+<p>The file extension of serialized models is <code class="docutils literal notranslate"><span class="pre">.fastrdf</span></code> by convention, where it was <code class="docutils literal notranslate"><span class="pre">.maplib</span></code>. It is
+only a convention: <code class="docutils literal notranslate"><span class="pre">Model.deserialize</span></code> reads a file by its content. A file that fastrdf writes
+starts with the bytes <code class="docutils literal notranslate"><span class="pre">FASTRDF</span></code>, where a file from maplib starts with <code class="docutils literal notranslate"><span class="pre">MAPLIB</span></code>. fastrdf reads both,
+so the serialized models that maplib wrote still open; maplib does not read the files that fastrdf
+writes. See <a class="reference internal" href="#maplib-iris-in-stored-data">maplib IRIs in stored data</a> for the IRIs inside them.</p>
+</section>
+<section id="namespaces-in-queries-templates-and-shapes">
+<span id="2-namespaces-in-queries-templates-and-shapes"></span><h2>2. Namespaces in queries, templates and shapes<a class="headerlink" href="#namespaces-in-queries-templates-and-shapes" title="Link to this heading">¶</a></h2>
+<p>fastrdf does not read IRIs in the maplib namespaces as its own. An IRI such as
+<code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/maplib/vocab#shortestPath</span></code> is an ordinary IRI to fastrdf: a query
+that uses it as a magic predicate matches triples with that predicate, finds none, and gives no
+solutions and no error.</p>
+<p>Replace the namespaces in every SPARQL query, stOTTR template, SHACL shape, Datalog rule and
+mapping that you keep:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>maplib</p></th>
+<th class="head"><p>fastrdf</p></th>
+<th class="head"><p>What it holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/maplib/vocab#</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/vocab#</span></code></p></td>
+<td><p>The vocabulary: functions, magic predicates, time series terms, the default and transient graphs. See the <a class="reference internal" href="vocab.html"><span class="std std-doc">vocabulary</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/maplib/config#</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/config#</span></code></p></td>
+<td><p>The <a class="reference internal" href="config_graph.html"><span class="std std-doc">config graph</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">urn:maplib_default:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">urn:fastrdf_default:</span></code></p></td>
+<td><p>Predicates and templates that <code class="docutils literal notranslate"><span class="pre">map_default</span></code> generates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">urn:maplib_osipi:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">urn:fastrdf_osipi:</span></code></p></td>
+<td><p>The model that <code class="docutils literal notranslate"><span class="pre">map_osipi</span></code> and <code class="docutils literal notranslate"><span class="pre">map_pi_points</span></code> write</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">urn:maplib_insights_hub:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">urn:fastrdf_insights_hub:</span></code></p></td>
+<td><p>The model that <code class="docutils literal notranslate"><span class="pre">map_insights_hub</span></code> writes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">urn:maplib:</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">urn:fastrdf:</span></code></p></td>
+<td><p>Generated IRIs, e.g. of the nodes of <code class="docutils literal notranslate"><span class="pre">map_json</span></code> and <code class="docutils literal notranslate"><span class="pre">map_xml</span></code>, of validation reports and of config items</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The prefix that is known without a declaration is now <code class="docutils literal notranslate"><span class="pre">fastrdf:</span></code>, not <code class="docutils literal notranslate"><span class="pre">maplib:</span></code>. A query that
+used <code class="docutils literal notranslate"><span class="pre">maplib:</span></code> without declaring it now fails to parse; a query that declares
+<code class="docutils literal notranslate"><span class="pre">PREFIX</span> <span class="pre">maplib:</span> <span class="pre">&lt;https://datatreehouse.github.io/maplib/vocab#&gt;</span></code> parses and finds nothing. Either
+change the prefix, or keep the name and point it at the new namespace:</p>
+<div class="highlight-sparql notranslate"><div class="highlight"><pre><span></span><span class="c"># before</span>
+<span class="k">PREFIX</span> <span class="nn">maplib</span><span class="p">:</span> <span class="nl">&lt;https://datatreehouse.github.io/maplib/vocab#&gt;</span>
+<span class="k">SELECT</span> <span class="nv">?t</span> <span class="nv">?len</span> <span class="k">WHERE</span> <span class="p">{</span> <span class="nn">ex</span><span class="p">:</span><span class="nt">a</span> <span class="nn">maplib</span><span class="p">:</span><span class="nt">shortestPath</span> <span class="p">[</span> <span class="nn">maplib</span><span class="p">:</span><span class="nt">object</span> <span class="nv">?t</span> <span class="p">;</span> <span class="nn">maplib</span><span class="p">:</span><span class="nt">predicate</span> <span class="nn">ex</span><span class="p">:</span><span class="nt">p</span> <span class="p">;</span> <span class="nn">maplib</span><span class="p">:</span><span class="nt">length</span> <span class="nv">?len</span> <span class="p">]</span> <span class="p">}</span>
+
+<span class="c"># after</span>
+<span class="k">PREFIX</span> <span class="nn">fastrdf</span><span class="p">:</span> <span class="nl">&lt;https://datatreehouse.github.io/fastrdf/vocab#&gt;</span>
+<span class="k">SELECT</span> <span class="nv">?t</span> <span class="nv">?len</span> <span class="k">WHERE</span> <span class="p">{</span> <span class="nn">ex</span><span class="p">:</span><span class="nt">a</span> <span class="nn">fastrdf</span><span class="p">:</span><span class="nt">shortestPath</span> <span class="p">[</span> <span class="nn">fastrdf</span><span class="p">:</span><span class="nt">object</span> <span class="nv">?t</span> <span class="p">;</span> <span class="nn">fastrdf</span><span class="p">:</span><span class="nt">predicate</span> <span class="nn">ex</span><span class="p">:</span><span class="nt">p</span> <span class="p">;</span> <span class="nn">fastrdf</span><span class="p">:</span><span class="nt">length</span> <span class="nv">?len</span> <span class="p">]</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>The same holds in Python for the constants: <code class="docutils literal notranslate"><span class="pre">maplib.DEFAULT_GRAPH</span></code> and <code class="docutils literal notranslate"><span class="pre">maplib.TRANSIENT_GRAPH</span></code>
+are <code class="docutils literal notranslate"><span class="pre">fastrdf.DEFAULT_GRAPH</span></code> and <code class="docutils literal notranslate"><span class="pre">fastrdf.TRANSIENT_GRAPH</span></code>, with IRIs in the new namespace. Code
+that uses the constants needs no other change; code that has the IRIs as strings does.</p>
+<p>One older namespace is still read: IRIs in the former chrontext namespace,
+<code class="docutils literal notranslate"><span class="pre">https://github.com/DataTreehouse/chrontext#</span></code>, are read as the term with the same name in the
+fastrdf vocabulary, in queries, in templates and as predicates of data. Queries and data that use
+<code class="docutils literal notranslate"><span class="pre">chrontext:hasTimeseries</span></code> and the other time series terms keep working.</p>
+</section>
+<section id="maplib-iris-in-stored-data">
+<span id="3-maplib-iris-in-stored-data"></span><h2>3. maplib IRIs in stored data<a class="headerlink" href="#maplib-iris-in-stored-data" title="Link to this heading">¶</a></h2>
+<p>Data that maplib wrote may hold IRIs in the maplib namespaces: the time series terms
+(<code class="docutils literal notranslate"><span class="pre">hasResource</span></code>, <code class="docutils literal notranslate"><span class="pre">hasExternalId</span></code>, <code class="docutils literal notranslate"><span class="pre">hasTimeseries</span></code>), a config graph, the models of <code class="docutils literal notranslate"><span class="pre">map_osipi</span></code> and
+<code class="docutils literal notranslate"><span class="pre">map_insights_hub</span></code>, validation reports, and the predicates of <code class="docutils literal notranslate"><span class="pre">map_default</span></code>. fastrdf does not
+recognise them. This applies to RDF files and to serialized models alike.</p>
+<p>For data that you can build again, run the mappings again with fastrdf. For other data, read it
+with fastrdf and rewrite the IRIs with a SPARQL update, one graph at a time:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastrdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">Model</span>
+
+<span class="n">NAMESPACES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"https://datatreehouse.github.io/maplib/vocab#"</span><span class="p">:</span> <span class="s2">"https://datatreehouse.github.io/fastrdf/vocab#"</span><span class="p">,</span>
+    <span class="s2">"https://datatreehouse.github.io/maplib/config#"</span><span class="p">:</span> <span class="s2">"https://datatreehouse.github.io/fastrdf/config#"</span><span class="p">,</span>
+    <span class="s2">"urn:maplib_default:"</span><span class="p">:</span> <span class="s2">"urn:fastrdf_default:"</span><span class="p">,</span>
+    <span class="s2">"urn:maplib_osipi:"</span><span class="p">:</span> <span class="s2">"urn:fastrdf_osipi:"</span><span class="p">,</span>
+    <span class="s2">"urn:maplib_insights_hub:"</span><span class="p">:</span> <span class="s2">"urn:fastrdf_insights_hub:"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rename_namespace</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Moves the predicates and the IRI objects of a graph from one namespace to another."""</span>
+    <span class="n">m</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">        DELETE </span><span class="se">{{</span><span class="s2"> ?s ?p ?o </span><span class="se">}}</span><span class="s2"> INSERT </span><span class="se">{{</span><span class="s2"> ?s ?p2 ?o </span><span class="se">}}</span><span class="s2"> WHERE </span><span class="se">{{</span>
+<span class="s2">            ?s ?p ?o . FILTER(STRSTARTS(STR(?p), "</span><span class="si">{</span><span class="n">old</span><span class="si">}</span><span class="s2">"))</span>
+<span class="s2">            BIND(IRI(CONCAT("</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s2">", STRAFTER(STR(?p), "</span><span class="si">{</span><span class="n">old</span><span class="si">}</span><span class="s2">"))) AS ?p2) </span><span class="se">}}</span><span class="s2">"""</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">)</span>
+    <span class="n">m</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">        DELETE </span><span class="se">{{</span><span class="s2"> ?s ?p ?o </span><span class="se">}}</span><span class="s2"> INSERT </span><span class="se">{{</span><span class="s2"> ?s ?p ?o2 </span><span class="se">}}</span><span class="s2"> WHERE </span><span class="se">{{</span>
+<span class="s2">            ?s ?p ?o . FILTER(isIRI(?o) &amp;&amp; STRSTARTS(STR(?o), "</span><span class="si">{</span><span class="n">old</span><span class="si">}</span><span class="s2">"))</span>
+<span class="s2">            BIND(IRI(CONCAT("</span><span class="si">{</span><span class="n">new</span><span class="si">}</span><span class="s2">", STRAFTER(STR(?o), "</span><span class="si">{</span><span class="n">old</span><span class="si">}</span><span class="s2">"))) AS ?o2) </span><span class="se">}}</span><span class="s2">"""</span><span class="p">,</span> <span class="n">graph</span><span class="o">=</span><span class="n">graph</span><span class="p">)</span>
+
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">Model</span><span class="o">.</span><span class="n">deserialize</span><span class="p">(</span><span class="s2">"model.maplib"</span><span class="p">)</span>   <span class="c1"># or m = Model(); m.read("data.ttl")</span>
+<span class="k">for</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span> <span class="ow">in</span> <span class="n">NAMESPACES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">rename_namespace</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">old</span><span class="p">,</span> <span class="n">new</span><span class="p">)</span>       <span class="c1"># the default graph; pass graph="..." for each named graph</span>
+<span class="n">m</span><span class="o">.</span><span class="n">serialize</span><span class="p">(</span><span class="s2">"model.fastrdf"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Notes:</p>
+<ul class="simple">
+<li><p>The update covers predicates and objects. Subjects in a maplib namespace are rare; the config
+items <code class="docutils literal notranslate"><span class="pre">urn:maplib:config:...</span></code> are the ones to look for. Rewrite them the same way with a third
+update on <code class="docutils literal notranslate"><span class="pre">?s</span></code>, or build the config graph again with <code class="docutils literal notranslate"><span class="pre">fastrdf.config</span></code>.</p></li>
+<li><p>IRIs in <code class="docutils literal notranslate"><span class="pre">urn:maplib:</span></code> that maplib generated for nodes, e.g. with <code class="docutils literal notranslate"><span class="pre">map_json</span></code>, are only names. They
+can stay as they are, as long as the data is not mixed with nodes that fastrdf generates anew
+from the same source.</p></li>
+<li><p>Templates that were stored in a serialized model keep the IRIs they were written with. Add the
+templates again from their source after changing the namespaces there.</p></li>
+<li><p>With hybrid and disk storage, fastrdf keeps its working files in a folder named
+<code class="docutils literal notranslate"><span class="pre">fastrdf_storage</span></code> inside the <code class="docutils literal notranslate"><span class="pre">storage_folder</span></code> you give, where maplib used <code class="docutils literal notranslate"><span class="pre">maplib_storage</span></code>. The
+folder is emptied each time a model is created, so there is nothing in it to migrate: delete the
+<code class="docutils literal notranslate"><span class="pre">maplib_storage</span></code> folder that maplib left behind to get its disk space back. fastrdf does not
+remove it.</p></li>
+</ul>
+<p>To see whether a model has IRIs left in a maplib namespace:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">    SELECT ?p (COUNT(*) AS ?n) WHERE {</span>
+<span class="s2">        ?s ?p ?o . FILTER(CONTAINS(STR(?p), "maplib"))</span>
+<span class="s2">    } GROUP BY ?p"""</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="environment-variables">
+<span id="4-environment-variables"></span><h2>4. Environment variables<a class="headerlink" href="#environment-variables" title="Link to this heading">¶</a></h2>
+<p>Every environment variable changed its prefix from <code class="docutils literal notranslate"><span class="pre">MAPLIB_</span></code> to <code class="docutils literal notranslate"><span class="pre">FASTRDF_</span></code>, and the old names are
+not read. A setting under its old name has no effect and gives no warning.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>maplib</p></th>
+<th class="head"><p>fastrdf</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_POLARS_ENGINE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_POLARS_ENGINE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_DUCKDB_SANDBOX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_DUCKDB_SANDBOX</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_DUCKDB_ALLOWED_DIRECTORIES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_DUCKDB_ALLOWED_DIRECTORIES</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_SPATIAL_EXTENSION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_SPATIAL_EXTENSION</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_REMOTE_CACHE_BYTES</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_REMOTE_CACHE_BYTES</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_REMOTE_CACHE_GRACE_SECONDS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_REMOTE_CACHE_GRACE_SECONDS</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_TABLE_STATISTICS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_TABLE_STATISTICS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_SEGMENT_FILTER_BITS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_SEGMENT_FILTER_BITS</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_INL</span></code>, <code class="docutils literal notranslate"><span class="pre">MAPLIB_INL_*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_INL</span></code>, <code class="docutils literal notranslate"><span class="pre">FASTRDF_INL_*</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_LATERAL_PER_ROW</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_LATERAL_PER_ROW</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_CSVW_NS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_CSVW_NS</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MAPLIB_AUTH_TOKEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FASTRDF_AUTH_TOKEN</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Check container definitions, deployment scripts, <code class="docutils literal notranslate"><span class="pre">.env</span></code> files and CI configuration for <code class="docutils literal notranslate"><span class="pre">MAPLIB_</span></code>.
+A server started with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">fastrdf.serve</span></code> that still has its token in <code class="docutils literal notranslate"><span class="pre">MAPLIB_AUTH_TOKEN</span></code>
+runs <strong>without authentication</strong>.</p>
+</section>
+<section id="changes-that-are-not-part-of-the-rename">
+<h2>Changes that are not part of the rename<a class="headerlink" href="#changes-that-are-not-part-of-the-rename" title="Link to this heading">¶</a></h2>
+<p>fastrdf also moves on from the last maplib it was built from. The <a class="reference internal" href="changes.html"><span class="std std-doc">change log</span></a> has
+every change; the breaking ones so far:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Model.get_predicate_iris</span></code> and <code class="docutils literal notranslate"><span class="pre">Model.get_predicate</span></code> are removed. Query the predicates with
+SPARQL instead, e.g. <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">DISTINCT</span> <span class="pre">?p</span> <span class="pre">WHERE</span> <span class="pre">{</span> <span class="pre">?s</span> <span class="pre">?p</span> <span class="pre">?o</span> <span class="pre">}</span></code>, or summarise a model with
+<code class="docutils literal notranslate"><span class="pre">Model.describe</span></code>.</p></li>
+</ul>
+</section>
+<section id="a-checklist">
+<h2>A checklist<a class="headerlink" href="#a-checklist" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>[ ] The license allows your use, or you have a commercial license.</p></li>
+<li><p>[ ] Python is 3.12 or newer.</p></li>
+<li><p>[ ] <code class="docutils literal notranslate"><span class="pre">maplib</span></code> is uninstalled and <code class="docutils literal notranslate"><span class="pre">fastrdf</span></code> installed; the imports are changed.</p></li>
+<li><p>[ ] No query, template, shape, rule or mapping has <code class="docutils literal notranslate"><span class="pre">maplib</span></code> in a namespace, and none uses the prefix <code class="docutils literal notranslate"><span class="pre">maplib:</span></code> for the old namespace.</p></li>
+<li><p>[ ] Stored data has no IRIs in a maplib namespace, or they are known to be only names.</p></li>
+<li><p>[ ] No <code class="docutils literal notranslate"><span class="pre">MAPLIB_</span></code> environment variable is set anywhere, the authentication token in particular.</p></li>
+<li><p>[ ] Links to the documentation and to vocabulary IRIs point at <code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="skill.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Claude Code skill</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="config.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Config vocabulary</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">Copyright &#169; Data Treehouse AS</div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Migrating from maplib to fastrdf</a><ul>
+<li><a class="reference internal" href="#what-changed-at-a-glance">What changed at a glance</a></li>
+<li><a class="reference internal" href="#the-license">The license</a></li>
+<li><a class="reference internal" href="#the-package-and-the-imports">1. The package and the imports</a></li>
+<li><a class="reference internal" href="#namespaces-in-queries-templates-and-shapes">2. Namespaces in queries, templates and shapes</a></li>
+<li><a class="reference internal" href="#maplib-iris-in-stored-data">3. maplib IRIs in stored data</a></li>
+<li><a class="reference internal" href="#environment-variables">4. Environment variables</a></li>
+<li><a class="reference internal" href="#changes-that-are-not-part-of-the-rename">Changes that are not part of the rename</a></li>
+<li><a class="reference internal" href="#a-checklist">A checklist</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=72479337"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

@@ -1,0 +1,657 @@
+
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="fastrdf.virtualization" href="../virtualization/index.html"><link rel="prev" title="fastrdf.serve" href="../serve/index.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>fastrdf.storage - fastrdf 0.31.1</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">fastrdf 0.31.1</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  <span class="sidebar-brand-text">fastrdf 0.31.1</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../whats_new.html">What’s new</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">fastrdf API usage guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config_graph.html">The config graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../vocab.html">Vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../config.html">Config vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../migration.html">Migrating from maplib to fastrdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../skill.html">Claude Code skill</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../changes.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">fastrdf</a><input aria-label="Toggle navigation of fastrdf" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../bundled_questions/index.html">fastrdf.bundled_questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cim/index.html">fastrdf.cim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../config/index.html">fastrdf.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../describe/index.html">fastrdf.describe</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../graph_explorer/index.html">fastrdf.graph_explorer</a><input aria-label="Toggle navigation of fastrdf.graph_explorer" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../graph_explorer/explore_endpoint/index.html">fastrdf.graph_explorer.explore_endpoint</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../ip21/index.html">fastrdf.ip21</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../opcua/index.html">fastrdf.opcua</a><input aria-label="Toggle navigation of fastrdf.opcua" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../opcua/history/index.html">fastrdf.opcua.history</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../outbound/index.html">fastrdf.outbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../serve/index.html">fastrdf.serve</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">fastrdf.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../virtualization/index.html">fastrdf.virtualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vq/index.html">fastrdf.vq</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-fastrdf.storage">
+<span id="fastrdf-storage"></span><h1>fastrdf.storage<a class="headerlink" href="#module-fastrdf.storage" title="Link to this heading">¶</a></h1>
+<p>Raw bytes in object storage and local files.</p>
+<p>The functions take the same URLs as <code class="docutils literal notranslate"><span class="pre">Model.read</span></code>, <code class="docutils literal notranslate"><span class="pre">Model.write</span></code> and <code class="docutils literal notranslate"><span class="pre">Model.serialize</span></code>:
+Google Cloud Storage (<code class="docutils literal notranslate"><span class="pre">gs://bucket/key</span></code>), Azure Blob Storage (<code class="docutils literal notranslate"><span class="pre">az://container/key</span></code>,
+<code class="docutils literal notranslate"><span class="pre">abfss://...</span></code>, <code class="docutils literal notranslate"><span class="pre">https://&lt;account&gt;.blob.core.windows.net/...</span></code>), Amazon S3 and compatible
+stores (<code class="docutils literal notranslate"><span class="pre">s3://bucket/key</span></code>), plain HTTP(S) and <code class="docutils literal notranslate"><span class="pre">file://</span></code> URLs, as well as local paths.
+Credentials are found the same way, from the environment as the cloud SDKs do (e.g.
+<code class="docutils literal notranslate"><span class="pre">GOOGLE_APPLICATION_CREDENTIALS</span></code> or the metadata server, <code class="docutils literal notranslate"><span class="pre">AZURE_STORAGE_*</span></code> or managed
+identities, <code class="docutils literal notranslate"><span class="pre">AWS_*</span></code>), and can be given or overridden with <code class="docutils literal notranslate"><span class="pre">storage_options</span></code>, using the
+option names of the object_store crate (and of Polars’ <code class="docutils literal notranslate"><span class="pre">storage_options</span></code>), e.g.
+<code class="docutils literal notranslate"><span class="pre">{&quot;azure_storage_account_name&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;azure_storage_account_key&quot;:</span> <span class="pre">...}</span></code>.</p>
+<p>Every object has a version token, returned by <code class="docutils literal notranslate"><span class="pre">put</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">head</span></code> and <code class="docutils literal notranslate"><span class="pre">list</span></code>. It is
+an opaque string, the same from all four on every backend: the object’s ETag without quotes
+(the store’s object version only where there is no ETag). Pass it back as <code class="docutils literal notranslate"><span class="pre">if_match</span></code> to
+replace an object only if nobody changed it since:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastrdf</span><span class="w"> </span><span class="kn">import</span> <span class="n">storage</span>
+
+<span class="n">data</span><span class="p">,</span> <span class="n">token</span> <span class="o">=</span> <span class="n">storage</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gs://bucket/model/manifest.json"</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">storage</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s2">"gs://bucket/model/manifest.json"</span><span class="p">,</span> <span class="n">new_data</span><span class="p">,</span> <span class="n">if_match</span><span class="o">=</span><span class="n">token</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">storage</span><span class="o">.</span><span class="n">PreconditionFailed</span><span class="p">:</span>
+    <span class="o">...</span>  <span class="c1"># someone else published first: read again, merge and retry</span>
+</pre></div>
+</div>
+<p>Conditional puts on each backend:</p>
+<ul class="simple">
+<li><p>S3, Google Cloud Storage, Azure Blob Storage: made by the store. On Google Cloud Storage
+they are generation preconditions (<code class="docutils literal notranslate"><span class="pre">x-goog-if-generation-match</span></code>, 0 for <code class="docutils literal notranslate"><span class="pre">if_none_match</span></code>):
+an <code class="docutils literal notranslate"><span class="pre">if_match</span></code> put reads the generation of the object at the token’s ETag and makes the put
+conditional on it. Where the ETag is a hash of the contents (S3, GCS), an object rewritten
+with the same bytes keeps its token. For S3-compatible stores
+this needs support for <code class="docutils literal notranslate"><span class="pre">If-Match</span></code> / <code class="docutils literal notranslate"><span class="pre">If-None-Match</span></code> on puts (AWS S3, R2 and MinIO have
+it); <code class="docutils literal notranslate"><span class="pre">{&quot;aws_conditional_put&quot;:</span> <span class="pre">&quot;disabled&quot;}</span></code> turns conditional puts off, and they then raise
+<code class="docutils literal notranslate"><span class="pre">NotSupported</span></code>.</p></li>
+<li><p>Local files and <code class="docutils literal notranslate"><span class="pre">file://</span></code>: <code class="docutils literal notranslate"><span class="pre">if_none_match</span></code> is atomic (the file is published with a hard
+link). <code class="docutils literal notranslate"><span class="pre">if_match</span></code> is emulated: the version is compared and the file replaced (atomically,
+with a rename) while an exclusive lock is held on a lock file in the system temporary
+folder. That serializes the writers on one machine, but not writers on several machines
+sharing a network file system. The version token of a local file is made from its inode,
+modification time and size.</p></li>
+<li><p>Plain HTTP(S) (WebDAV) servers: no conditional puts, <code class="docutils literal notranslate"><span class="pre">NotSupported</span></code> is raised.</p></li>
+</ul>
+<p>Objects are written with a single put, which most stores limit to a few GB (5 GB on S3 and
+Google Cloud Storage). Use <code class="docutils literal notranslate"><span class="pre">Model.write</span></code> for large triple files. The calls block, and
+release the GIL while they wait for the store.</p>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.storage.AlreadyExists" title="fastrdf.storage.AlreadyExists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AlreadyExists</span></code></a></p></td>
+<td><p>A put with <code class="docutils literal notranslate"><span class="pre">if_none_match=True</span></code> failed because there is already an object.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.storage.NotFound" title="fastrdf.storage.NotFound"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NotFound</span></code></a></p></td>
+<td><p>There is no object at the URL.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.storage.NotSupported" title="fastrdf.storage.NotSupported"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NotSupported</span></code></a></p></td>
+<td><p>The store does not support the operation, e.g. conditional puts to plain HTTP.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.storage.ObjectInfo" title="fastrdf.storage.ObjectInfo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ObjectInfo</span></code></a></p></td>
+<td><p>The metadata of an object, from <code class="docutils literal notranslate"><span class="pre">head</span></code> or <code class="docutils literal notranslate"><span class="pre">list</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.storage.PreconditionFailed" title="fastrdf.storage.PreconditionFailed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PreconditionFailed</span></code></a></p></td>
+<td><p>A conditional put failed: the object is no longer at the version given as</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.storage.StorageError" title="fastrdf.storage.StorageError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StorageError</span></code></a></p></td>
+<td><p>An error reaching or using object storage, the base of the other storage errors.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.storage.delete" title="fastrdf.storage.delete"><code class="xref py py-obj docutils literal notranslate"><span class="pre">delete</span></code></a>(url[, storage_options]) → None</p></td>
+<td><p>Deletes the object at <code class="docutils literal notranslate"><span class="pre">url</span></code>. Deleting an object that does not exist is not an error.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.storage.exists" title="fastrdf.storage.exists"><code class="xref py py-obj docutils literal notranslate"><span class="pre">exists</span></code></a>(url[, storage_options]) → bool</p></td>
+<td><p>Whether there is an object at <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.storage.get" title="fastrdf.storage.get"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get</span></code></a>(url[, storage_options]) → Tuple[bytes, Optional[str]]</p></td>
+<td><p>The object at <code class="docutils literal notranslate"><span class="pre">url</span></code> and its version token, for a later <code class="docutils literal notranslate"><span class="pre">put(...,</span> <span class="pre">if_match=token)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.storage.head" title="fastrdf.storage.head"><code class="xref py py-obj docutils literal notranslate"><span class="pre">head</span></code></a>(url[, storage_options]) → Optional[ObjectInfo]</p></td>
+<td><p>The metadata of the object at <code class="docutils literal notranslate"><span class="pre">url</span></code> (size, time and version token), None if there is</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fastrdf.storage.list" title="fastrdf.storage.list"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list</span></code></a>(prefix_url[, storage_options]) → List[ObjectInfo]</p></td>
+<td><p>The objects under <code class="docutils literal notranslate"><span class="pre">prefix_url</span></code>, recursively, sorted by name. The prefix is a &quot;folder&quot;:</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fastrdf.storage.put" title="fastrdf.storage.put"><code class="xref py py-obj docutils literal notranslate"><span class="pre">put</span></code></a>(url, data[, if_match, if_none_match, storage_options]) → Optional[str]</p></td>
+<td><p>Stores <code class="docutils literal notranslate"><span class="pre">data</span></code> as the object at <code class="docutils literal notranslate"><span class="pre">url</span></code>, replacing it if it exists. The object appears</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+<dl class="py exception">
+<dt class="sig sig-object py" id="fastrdf.storage.AlreadyExists">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">AlreadyExists</span></span><a class="headerlink" href="#fastrdf.storage.AlreadyExists" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.storage.PreconditionFailed" title="fastrdf.storage.PreconditionFailed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PreconditionFailed</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileExistsError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FileExistsError</span></code></a></p>
+<p>A put with <code class="docutils literal notranslate"><span class="pre">if_none_match=True</span></code> failed because there is already an object.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="fastrdf.storage.NotFound">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">NotFound</span></span><a class="headerlink" href="#fastrdf.storage.NotFound" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.storage.StorageError" title="fastrdf.storage.StorageError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StorageError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FileNotFoundError</span></code></a></p>
+<p>There is no object at the URL.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.storage.NotSupported">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">NotSupported</span></span><a class="headerlink" href="#fastrdf.storage.NotSupported" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.storage.StorageError" title="fastrdf.storage.StorageError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StorageError</span></code></a></p>
+<p>The store does not support the operation, e.g. conditional puts to plain HTTP.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.storage.ObjectInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">ObjectInfo</span></span><a class="headerlink" href="#fastrdf.storage.ObjectInfo" title="Link to this definition">¶</a></dt>
+<dd><p>The metadata of an object, from <code class="docutils literal notranslate"><span class="pre">head</span></code> or <code class="docutils literal notranslate"><span class="pre">list</span></code>.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.storage.ObjectInfo.last_modified">
+<span class="sig-name descname"><span class="pre">last_modified</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><span class="pre">datetime.datetime</span></a></span><a class="headerlink" href="#fastrdf.storage.ObjectInfo.last_modified" title="Link to this definition">¶</a></dt>
+<dd><p>When the object was last written, in UTC.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.storage.ObjectInfo.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.storage.ObjectInfo.name" title="Link to this definition">¶</a></dt>
+<dd><p>For <code class="docutils literal notranslate"><span class="pre">list</span></code>: the path of the object relative to the listed prefix, with <code class="docutils literal notranslate"><span class="pre">/</span></code>
+separators. For <code class="docutils literal notranslate"><span class="pre">head</span></code>: the last segment of the path.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.storage.ObjectInfo.size">
+<span class="sig-name descname"><span class="pre">size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fastrdf.storage.ObjectInfo.size" title="Link to this definition">¶</a></dt>
+<dd><p>The size in bytes.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.storage.ObjectInfo.url">
+<span class="sig-name descname"><span class="pre">url</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fastrdf.storage.ObjectInfo.url" title="Link to this definition">¶</a></dt>
+<dd><p>The URL (or local path) of the object.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fastrdf.storage.ObjectInfo.version">
+<span class="sig-name descname"><span class="pre">version</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#fastrdf.storage.ObjectInfo.version" title="Link to this definition">¶</a></dt>
+<dd><p>The version token, for <code class="docutils literal notranslate"><span class="pre">put(...,</span> <span class="pre">if_match=...)</span></code>. None only for stores with neither
+ETags nor object versions (some plain HTTP servers). The same token as <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">head</span></code>
+and <code class="docutils literal notranslate"><span class="pre">put</span></code> give.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.storage.PreconditionFailed">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">PreconditionFailed</span></span><a class="headerlink" href="#fastrdf.storage.PreconditionFailed" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#fastrdf.storage.StorageError" title="fastrdf.storage.StorageError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StorageError</span></code></a></p>
+<p>A conditional put failed: the object is no longer at the version given as
+<code class="docutils literal notranslate"><span class="pre">if_match</span></code> (it was changed or deleted).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fastrdf.storage.StorageError">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">StorageError</span></span><a class="headerlink" href="#fastrdf.storage.StorageError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fastrdf.fastrdf.FastrdfException</span></code></p>
+<p>An error reaching or using object storage, the base of the other storage errors.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fastrdf.storage.delete">
+<span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.storage.delete" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes the object at <code class="docutils literal notranslate"><span class="pre">url</span></code>. Deleting an object that does not exist is not an error.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> – The URL of the object, or a local path.</p></li>
+<li><p><strong>storage_options</strong> – Options for reaching the store, see the module documentation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fastrdf.storage.exists">
+<span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">exists</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#fastrdf.storage.exists" title="Link to this definition">¶</a></dt>
+<dd><p>Whether there is an object at <code class="docutils literal notranslate"><span class="pre">url</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> – The URL of the object, or a local path.</p></li>
+<li><p><strong>storage_options</strong> – Options for reaching the store, see the module documentation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fastrdf.storage.get">
+<span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.storage.get" title="Link to this definition">¶</a></dt>
+<dd><p>The object at <code class="docutils literal notranslate"><span class="pre">url</span></code> and its version token, for a later <code class="docutils literal notranslate"><span class="pre">put(...,</span> <span class="pre">if_match=token)</span></code>.
+Raises <code class="docutils literal notranslate"><span class="pre">NotFound</span></code> if there is no object.</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="p">,</span> <span class="n">token</span> <span class="o">=</span> <span class="n">storage</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gs://bucket/model/manifest.json"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> – The URL of the object, or a local path.</p></li>
+<li><p><strong>storage_options</strong> – Options for reaching the store, see the module documentation.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The bytes of the object and its version token.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fastrdf.storage.head">
+<span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">head</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fastrdf.storage.ObjectInfo" title="fastrdf.storage.ObjectInfo"><span class="pre">ObjectInfo</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.storage.head" title="Link to this definition">¶</a></dt>
+<dd><p>The metadata of the object at <code class="docutils literal notranslate"><span class="pre">url</span></code> (size, time and version token), None if there is
+no object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> – The URL of the object, or a local path.</p></li>
+<li><p><strong>storage_options</strong> – Options for reaching the store, see the module documentation.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fastrdf.storage.list">
+<span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix_url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="../index.html#fastrdf.rdf.List" title="fastrdf.rdf.List"><span class="pre">List</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#fastrdf.storage.ObjectInfo" title="fastrdf.storage.ObjectInfo"><span class="pre">ObjectInfo</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fastrdf.storage.list" title="Link to this definition">¶</a></dt>
+<dd><p>The objects under <code class="docutils literal notranslate"><span class="pre">prefix_url</span></code>, recursively, sorted by name. The prefix is a “folder”:
+<code class="docutils literal notranslate"><span class="pre">gs://bucket/model</span></code> lists <code class="docutils literal notranslate"><span class="pre">gs://bucket/model/manifest.json</span></code> but not
+<code class="docutils literal notranslate"><span class="pre">gs://bucket/model2/x</span></code>. An empty list if there are none.</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">storage</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"gs://bucket/model"</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">last_modified</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>prefix_url</strong> – The URL of the folder, or a local folder.</p></li>
+<li><p><strong>storage_options</strong> – Options for reaching the store, see the module documentation.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The objects, with names relative to the prefix.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fastrdf.storage.put">
+<span class="sig-prename descclassname"><span class="pre">fastrdf.storage.</span></span><span class="sig-name descname"><span class="pre">put</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytearray" title="(in Python v3.15)"><span class="pre">bytearray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#memoryview" title="(in Python v3.15)"><span class="pre">memoryview</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">if_match</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">if_none_match</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#fastrdf.storage.put" title="Link to this definition">¶</a></dt>
+<dd><p>Stores <code class="docutils literal notranslate"><span class="pre">data</span></code> as the object at <code class="docutils literal notranslate"><span class="pre">url</span></code>, replacing it if it exists. The object appears
+whole, never partly written.</p>
+<p>Usage:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">token</span> <span class="o">=</span> <span class="n">storage</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s2">"az://container/model/manifest.json"</span><span class="p">,</span> <span class="sa">b</span><span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="p">,</span> <span class="n">if_none_match</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>url</strong> – The URL of the object, or a local path. Missing local folders are created.</p></li>
+<li><p><strong>data</strong> – The bytes to store.</p></li>
+<li><p><strong>if_match</strong> – A version token from <code class="docutils literal notranslate"><span class="pre">put</span></code>, <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">head</span></code> or <code class="docutils literal notranslate"><span class="pre">list</span></code>: the object is
+only replaced if it is still at that version, otherwise <code class="docutils literal notranslate"><span class="pre">PreconditionFailed</span></code> is raised
+(also if the object was deleted).</p></li>
+<li><p><strong>if_none_match</strong> – Only store the object if there is none yet, otherwise
+<code class="docutils literal notranslate"><span class="pre">AlreadyExists</span></code> (a <code class="docutils literal notranslate"><span class="pre">PreconditionFailed</span></code>) is raised.</p></li>
+<li><p><strong>storage_options</strong> – Options for reaching the store, e.g. credentials, see the module
+documentation.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The version token of the new object. None only for stores with neither ETags nor
+object versions (some plain HTTP servers).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../virtualization/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">fastrdf.virtualization</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../serve/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">fastrdf.serve</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">Copyright &#169; Data Treehouse AS</div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">fastrdf.storage</a><ul>
+<li><a class="reference internal" href="#exceptions">Exceptions</a></li>
+<li><a class="reference internal" href="#classes">Classes</a></li>
+<li><a class="reference internal" href="#functions">Functions</a></li>
+<li><a class="reference internal" href="#module-contents">Module Contents</a><ul>
+<li><a class="reference internal" href="#fastrdf.storage.AlreadyExists"><code class="docutils literal notranslate"><span class="pre">AlreadyExists</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.NotFound"><code class="docutils literal notranslate"><span class="pre">NotFound</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.NotSupported"><code class="docutils literal notranslate"><span class="pre">NotSupported</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.ObjectInfo"><code class="docutils literal notranslate"><span class="pre">ObjectInfo</span></code></a><ul>
+<li><a class="reference internal" href="#fastrdf.storage.ObjectInfo.last_modified"><code class="docutils literal notranslate"><span class="pre">ObjectInfo.last_modified</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.ObjectInfo.name"><code class="docutils literal notranslate"><span class="pre">ObjectInfo.name</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.ObjectInfo.size"><code class="docutils literal notranslate"><span class="pre">ObjectInfo.size</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.ObjectInfo.url"><code class="docutils literal notranslate"><span class="pre">ObjectInfo.url</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.ObjectInfo.version"><code class="docutils literal notranslate"><span class="pre">ObjectInfo.version</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fastrdf.storage.PreconditionFailed"><code class="docutils literal notranslate"><span class="pre">PreconditionFailed</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.StorageError"><code class="docutils literal notranslate"><span class="pre">StorageError</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.delete"><code class="docutils literal notranslate"><span class="pre">delete()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.exists"><code class="docutils literal notranslate"><span class="pre">exists()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.get"><code class="docutils literal notranslate"><span class="pre">get()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.head"><code class="docutils literal notranslate"><span class="pre">head()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.list"><code class="docutils literal notranslate"><span class="pre">list()</span></code></a></li>
+<li><a class="reference internal" href="#fastrdf.storage.put"><code class="docutils literal notranslate"><span class="pre">put()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=72479337"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
