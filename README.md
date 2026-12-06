@@ -26,6 +26,12 @@ fastrdf is the continuation of maplib. If you come from maplib, see [Migrating f
 
 Prebuilt wheels are available for Linux, macOS and Windows (Python 3.12+).
 
+On x86_64 Linux, the `fastrdf` package needs a CPU with AVX2 (Intel since 2013, AMD since 2015). For older CPUs, and virtual machines that do not pass AVX2 on, install `fastrdf-lts` instead: the same fastrdf, imported as `fastrdf`, built for CPUs with SSE4.2. `import fastrdf` says so when it is needed.
+
+```shell
+pip install fastrdf-lts
+```
+
 ## Quickstart
 
 Load a plant model, reason over it, validate it, and query it together with sensor data that stays in a database:
@@ -94,6 +100,7 @@ For worked examples of every method, see **[API_USAGE.md](https://datatreehouse.
 | [`m.map_r2rml(mapping, database=db)`](https://datatreehouse.github.io/fastrdf/usage.html#relational-databases-map_r2rml) | Maps relational data to RDF with a W3C R2RML mapping, given as Turtle or stored in a graph of the model (`mapping_graph`). The tables are queried through a Python database object, a DuckDB connection or given as DataFrames. |
 | [`m.map_rml(mapping, sources=...)`](https://datatreehouse.github.io/fastrdf/usage.html#csv-json-and-xml-with-rml-map_rml) | Maps CSV, JSON and XML sources to RDF with an RML mapping. JSONPath and XPath iterators and references are evaluated as SPARQL over a temporary Façade-X graph of the source. |
 | [`m.map_opc_ua(folder)`](https://datatreehouse.github.io/fastrdf/usage.html#opc-ua-nodesets) | Maps a folder of OPC UA NodeSet2 XML files to RDF. `m.opcua.add_typing_shapes()` then generates SHACL shapes from their type definitions. |
+| [`m.map_xmi(path, namespace)`](https://datatreehouse.github.io/fastrdf/usage.html#uml-models-in-xmi-map_xmi) | Maps a UML model in XMI (e.g. from Enterprise Architect or Eclipse UML2) to an OWL ontology with SKOS code lists. |
 | [`m.add_template(t)`](https://datatreehouse.github.io/fastrdf/usage.html#stottr-syntax), [`m.read_template(path)`](https://datatreehouse.github.io/fastrdf/usage.html#stottr-syntax) | Add templates from stOTTR text, a `Template` object or a file. |
 | [Function calls in templates](https://datatreehouse.github.io/fastrdf/usage.html#function-calls-in-templates) | Template arguments computed with SPARQL functions, e.g. `ottr:Triple((IRI (CONCAT "http://ex.org/" ?id)), ex:powerW, (* ?kw 1000))`, and functions defined with `def` ([API_USAGE.md](https://datatreehouse.github.io/fastrdf/usage.html#function-calls-in-templates)). |
 | [`m.get_templates()`](https://datatreehouse.github.io/fastrdf/usage.html#inspecting-templates), [`m.templates_to_graph(graph)`](https://datatreehouse.github.io/fastrdf/usage.html#inspecting-templates) | List the model's templates, or write them as RDF so you can query their structure with SPARQL. |
