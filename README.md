@@ -34,48 +34,60 @@ pip install fastrdf-lts
 
 ## Quickstart
 
-Load a plant model, reason over it, validate it, and query it together with sensor data that stays in a database:
+Load a small graph, ask it a question and save it:
 
 ```python
-import duckdb
-from fastrdf import Model, VirtualizedDatabase
-from fastrdf.virtualization import DuckDBDatabase
+from fastrdf import Model
 
 m = Model()
 
-# Load: any RDF format, from a path, a URL or s3:// / gs:// / az://
-m.read("ontology.ttl")                     # ex:CentrifugalPump rdfs:subClassOf ex:Pump
-m.read("plant.ttl")                        # ex:pump1 a ex:CentrifugalPump ; fastrdf:hasTimeseries ex:ts1 ...
-m.read("shapes.ttl", graph="urn:shapes")   # SHACL: every ex:Pump needs an ex:ratedPower
-
-# Infer: RDFS reasoning makes every centrifugal pump an ex:Pump
-m.infer_rdfs()
-
-# Validate with SHACL
-report = m.validate(shape_graph="urn:shapes")
-print(report.conforms, report.results())   # the violations, as a DataFrame
-
-# Virtualize: readings stay in DuckDB and are fetched only when a query needs them
-m.add_template("""@prefix fastrdf: <https://datatreehouse.github.io/fastrdf/vocab#> .
+# Load a graph. m.read("plant.ttl") reads a file or a URL instead
+m.reads("""
 @prefix ex: <http://example.org/> .
-ex:Speed [ xsd:string ?id, xsd:dateTime ?timestamp, xsd:double ?value ] :: {
-  ottr:Triple(?id, fastrdf:hasDataPoint, ?dp) , ottr:Triple(?dp, fastrdf:hasTimestamp, ?timestamp) ,
-  ottr:Triple(?dp, fastrdf:hasValue, ?value) } .""")
-db = DuckDBDatabase(duckdb.connect("plant.duckdb"))
-m.add_virtualization(VirtualizedDatabase(db, resource_sql_map={"speed": "SELECT id, timestamp, value FROM speed"}),
-                     resources={"speed": m.get_templates()[0]})
 
-# Query the graph, the inferred types and the time series in one SPARQL query; returns a Polars DataFrame
-print(m.query("""
+ex:pump1  a ex:Pump ;  ex:ratedPower 75 .
+ex:pump2  a ex:Pump ;  ex:ratedPower 110 .
+ex:valve1 a ex:Valve .
+""", format="turtle")
+
+# Ask a question in SPARQL. The answer is a Polars DataFrame
+df = m.query("""
 PREFIX ex: <http://example.org/>
-PREFIX fastrdf: <https://datatreehouse.github.io/fastrdf/vocab#>
-SELECT ?pump (AVG(?speed) AS ?avg_speed) WHERE {
-    ?pump a ex:Pump ; fastrdf:hasTimeseries ?ts .                # ex:Pump comes from inference
-    ?ts fastrdf:hasDataPoint ?dp . ?dp fastrdf:hasValue ?speed .      # the data points come from DuckDB
-} GROUP BY ?pump"""))
+
+SELECT ?pump ?power WHERE {
+    ?pump a ex:Pump ;
+          ex:ratedPower ?power .
+}
+ORDER BY ?pump
+""")
+print(df)
+
+# Save the graph
+m.write("plant.ttl", format="turtle")
 ```
 
-To build a graph from DataFrames instead, use templates with `m.map(...)` (see [Build the graph](#build-the-graph) and [API_USAGE.md](https://datatreehouse.github.io/fastrdf/usage.html)).
+```text
+shape: (2, 2)
+┌────────────────────────────┬───────┐
+│ pump                       ┆ power │
+│ ---                        ┆ ---   │
+│ str                        ┆ i64   │
+╞════════════════════════════╪═══════╡
+│ <http://example.org/pump1> ┆ 75    │
+│ <http://example.org/pump2> ┆ 110   │
+└────────────────────────────┴───────┘
+```
+
+That is the whole loop: a `Model` holds the graph, `read` and `reads` load RDF into it, `query` answers SPARQL with a DataFrame, and `write` saves it.
+
+From here:
+
+- **Build the graph from your own tables.** Map DataFrames, CSV, JSON or XML to RDF with templates: see [Build the graph](#build-the-graph).
+- **Add what follows from the data.** Reasoning and Datalog rules: see [Reason and validate](#reason-and-validate).
+- **Check the data.** Validate the graph with SHACL: see [Reason and validate](#reason-and-validate).
+- **Keep time series where they are.** Query a database together with the graph, without copying its data in: see [Virtualize time series](#virtualize-time-series).
+
+[API_USAGE.md](https://datatreehouse.github.io/fastrdf/usage.html) has a worked example of every method.
 
 ## Core concepts
 
