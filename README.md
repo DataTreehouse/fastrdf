@@ -34,14 +34,14 @@ pip install fastrdf-lts
 
 ## Quickstart
 
-Load a small graph, ask it a question and save it:
+Read a small graph, ask it a question and write it:
 
 ```python
 from fastrdf import Model
 
 m = Model()
 
-# Load a graph. m.read("plant.ttl") reads a file or a URL instead
+# Read a graph. m.read("plant.ttl") reads a file or a URL instead
 m.reads("""
 @prefix ex: <http://example.org/> .
 
@@ -78,7 +78,7 @@ shape: (2, 2)
 └────────────────────────────┴───────┘
 ```
 
-That is the whole loop: a `Model` holds the graph, `read` and `reads` load RDF into it, `query` answers SPARQL with a DataFrame, and `write` saves it.
+That is the whole loop: a `Model` holds the graph, `read` and `reads` read RDF into it, `query` answers SPARQL with a DataFrame, and `write` saves it.
 
 From here:
 
@@ -132,9 +132,9 @@ For worked examples of every method, see **[API_USAGE.md](https://datatreehouse.
 | [`m.canonicalize()`](https://datatreehouse.github.io/fastrdf/usage.html#canonical-form-canonicalize) | Canonical N-Quads, blank node labels and hash with RDFC-1.0. |
 | [`m.write_cim_xml(path, profile_graph)`](https://datatreehouse.github.io/fastrdf/usage.html#cimxml) | Writes IEC 61970-552 / CGMES-compliant CIM/XML, driven by the profile ontologies. |
 | [`m.cim`](https://datatreehouse.github.io/fastrdf/usage.html#cutting-a-part-of-a-cim-grid) | The CIM grid tools bound to the model: cutting out part of a grid (`m.cim.cut_to_graph`), serves relations, and [time series of measurements and meter readings, and events such as earth faults and meter events](https://datatreehouse.github.io/fastrdf/usage.html#cim-time-series-mcim), virtualized from a database. |
-| [`m.serialize(path)`](https://datatreehouse.github.io/fastrdf/usage.html#serialize-and-deserialize), [`Model.deserialize(path)`](https://datatreehouse.github.io/fastrdf/usage.html#serialize-and-deserialize) | Save and restore a whole model in fastrdf's own Parquet-based format, by default as one `.fastrdf` file, which is much faster to reload than RDF text. `raw_db=True` keeps DuckDB dictionaries for fast disk-mode loads. |
+| [`m.save(path)`](https://datatreehouse.github.io/fastrdf/usage.html#save-and-load), [`Model.load(path)`](https://datatreehouse.github.io/fastrdf/usage.html#save-and-load) | Save and load a whole model in fastrdf's own Parquet-based format, by default as one `.fastrdf` file, which is much faster to reload than RDF text. A folder (`single_file=False`) is used where it is by `Model.load(path, storage="disk")`, without copying or loading it. |
 
-**[Object storage](https://datatreehouse.github.io/fastrdf/usage.html#object-storage).** `read`, `read_template`, `write`, `write_cim_xml`, `serialize` and `deserialize` also take `s3://`, `gs://`, `az://`/`abfss://`, `https://` and `file://` URLs, with credentials from the environment or `storage_options`.
+**[Object storage](https://datatreehouse.github.io/fastrdf/usage.html#object-storage).** `read`, `read_template`, `write`, `write_cim_xml`, `save` and `load` also take `s3://`, `gs://`, `az://`/`abfss://`, `https://` and `file://` URLs, with credentials from the environment or `storage_options`.
 
 ### Query and update with SPARQL
 
