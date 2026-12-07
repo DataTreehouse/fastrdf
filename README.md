@@ -186,7 +186,8 @@ Leave large time series in the databases that hold them, and query them in SPARQ
 | Method | What it does |
 |---|---|
 | [`m.serve(port=...)`](https://datatreehouse.github.io/fastrdf/usage.html#serve) | Serves the live model over the SPARQL 1.1 Protocol and Arrow Flight in the background. Includes optional updates, auth, CORS, a query log and static web apps, and returns a `Server`. |
-| [`m.explore()`](https://datatreehouse.github.io/fastrdf/usage.html#explore) | Opens the Model portal, a browser UI for browsing, searching and querying the model, and returns an `ExploreServer` with `.url`. |
+| [`m.explore()`](https://datatreehouse.github.io/fastrdf/usage.html#explore) | Opens fastrdf Studio on the model: its SPARQL library queries the model's data, and what you make there is written to the model. Returns a `StudioServer` with `.url`. |
+| [`fastrdf.studio()`](https://datatreehouse.github.io/fastrdf/usage.html#studio) | Opens fastrdf Studio, a workbench in the browser for ontologies, concept and data catalogues, mappings, rules, SPARQL and SHACL validation, and returns a `StudioServer` with `.url`. |
 
 ### Manage the model
 
