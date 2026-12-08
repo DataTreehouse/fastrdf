@@ -89,6 +89,16 @@ From here:
 
 [API_USAGE.md](https://datatreehouse.github.io/fastrdf/usage.html) has a worked example of every method.
 
+## fastrdf Studio
+
+fastrdf Studio is a workbench in the browser for ontologies, concept and data catalogues, mappings, rules, SPARQL and SHACL validation. It comes with fastrdf, and one command runs it on your own machine:
+
+```shell
+python -m fastrdf.studio_app
+```
+
+Open `http://127.0.0.1:8000` in a browser. There is no login, and your projects are kept in the folder `fastrdf_studio_data` where you ran the command, so they are there the next time. See [studio](https://datatreehouse.github.io/fastrdf/usage.html#studio) for the options, and [explore](https://datatreehouse.github.io/fastrdf/usage.html#explore) to open Studio on a model you have in Python.
+
 ## Core concepts
 
 - **`Model`** is the knowledge graph. It holds the triples (in a default graph and any number of named graphs), the templates and the prefixes, and every operation is a method on it.
