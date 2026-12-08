@@ -278,7 +278,8 @@ batches = (big.slice(i, 1_000) for i in range(0, 10_000, 1_000))
 ```
 
 Steps are `.update(...)`, `.insert(...)`, `.infer(...)` and `.write(path, format=...)`
-(`"ntriples"`, `"turtle"` or `"nquads"`). Each step sees only the current batch, so rows that must be
+(`"ntriples"`, `"turtle"` or `"nquads"`; since fastrdf 0.35.0 the format can come from a `.nt`,
+`.ttl` or `.nq` extension instead). Each step sees only the current batch, so rows that must be
 joined have to be in the same batch. `map_triples`, `map_default`, `map_json` and `map_xml` take
 `stream=True` too.
 

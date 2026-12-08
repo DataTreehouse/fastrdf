@@ -1,6 +1,6 @@
 ---
 name: using-fastrdf
-description: Builds, loads, queries, updates, reasons over, validates and serializes RDF knowledge graphs in Python with fastrdf, in place of rdflib, pyshacl, owlrl and SPARQLWrapper. Use for any Python task that involves RDF, triples, knowledge graphs, ontologies, SPARQL, SHACL, OWL or RDFS reasoning, OTTR templates, R2RML or RML mappings, turning DataFrames, CSV, JSON or XML into RDF, or Turtle, N-Triples, N-Quads, TriG, RDF/XML, JSON-LD and HDT files (.ttl, .nt, .nq, .trig, .rdf, .jsonld, .hdt), and when existing code imports rdflib or the user asks to migrate from rdflib or to speed it up.
+description: Builds, loads, queries, updates, reasons over, validates, writes and saves RDF knowledge graphs in Python with fastrdf, in place of rdflib, pyshacl, owlrl and SPARQLWrapper. Use for any Python task that involves RDF, triples, knowledge graphs, ontologies, SPARQL, SHACL, OWL or RDFS reasoning, OTTR templates, R2RML or RML mappings, turning DataFrames, CSV, JSON or XML into RDF, or Turtle, N-Triples, N-Quads, TriG, RDF/XML, JSON-LD, HDT and Jelly files (.ttl, .nt, .nq, .trig, .rdf, .jsonld, .hdt, .jelly), and when existing code imports rdflib or the user asks to migrate from rdflib or to speed it up.
 ---
 
 # Using fastrdf
@@ -50,7 +50,7 @@ EX = "http://example.net/ns#"
 m = Model()
 m.add_prefixes({"ex": EX})          # known in all later SPARQL and templates
 
-# Load RDF: m.read(path_or_url) takes the format from the file extension
+# Read RDF: m.read(path_or_url) takes the format from the file extension
 m.reads(f"""
 @prefix ex: <{EX}> .
 ex:alice a ex:Person ; ex:name "Alice" ; ex:age 30 ; ex:knows ex:bob .
@@ -80,8 +80,8 @@ print(df)                # p: "<http://example.net/ns#bob>", name: "Bob", age: 2
 m.insert("CONSTRUCT { ?p a ex:Adult } WHERE { ?p ex:age ?a FILTER(?a >= 18) }")
 m.update("DELETE { ?p ex:age ?a } INSERT { ?p ex:age ?b } WHERE { ?p ex:age ?a BIND(?a + 1 AS ?b) }")
 
-# Write: the format comes from the extension, or from format=
-m.write("people.ttl", prefixes={"ex": EX})
+# Write: format= can be left out for a known extension (fastrdf 0.35.0 and later)
+m.write("people.ttl", format="turtle", prefixes={"ex": EX})
 print(m.size())          # the number of triples in the default graph
 ```
 
@@ -100,8 +100,12 @@ print(m.size())          # the number of triples in the default graph
    and `DESCRIBE` a list of DataFrames with the columns `subject`, `predicate` and `object`. Pass
    `return_format="turtle"` for text, or `"json"` for SPARQL JSON results.
 4. **Format names are fastrdf's own:** `"turtle"`, `"ntriples"`, `"nquads"`, `"trig"`, `"rdf/xml"`,
-   `"json-ld"`, `"hdt"`. The rdflib names `"nt"`, `"ttl"`, `"xml"` and `"n3"` are different; N3 and
-   RDFa are not supported.
+   `"json-ld"`, `"hdt"`, `"jelly"`. The rdflib names `"nt"`, `"ttl"`, `"xml"` and `"n3"` are
+   different; N3 and RDFa are not supported. `read` and `write` take the format from a lower-case
+   file extension (`.ttl`, `.nt`, `.nq`, `.trig`, `.rdf`, `.xml`, `.jsonld`, `.json`, `.hdt`, `.jelly`), and
+   raise for any other path, such as `out.txt` or `out.TTL`: give `format=` there. Before fastrdf
+   0.35.0, `write` without `format=` always wrote N-Triples, so give `format=` when the code must run
+   on older versions too.
 5. **`Literal` takes the lexical form as a string:** `Literal("30", data_type=xsd.integer)`,
    `Literal("hei", language="no")`. `Literal(30)` raises.
 6. **Parameterise with `bindings=`, never with string formatting:**
@@ -118,7 +122,11 @@ print(m.size())          # the number of triples in the default graph
    `include_graphs=[]` to query only asserted triples.
 10. **Templates are stOTTR.** A parameter is filled from the DataFrame column with the same name.
     `?` before the type makes it optional (null gives no triple).
-11. **Prefixes.** `rdf`, `rdfs`, `xsd` and `owl`, and the prefixes given to `m.add_prefixes`, are
+11. **`read` is for RDF, `load` is for saved models.** `m.read` and `m.write` parse and write RDF
+    files. `m.save(path)` and `Model.load(path)` save and load a whole model in fastrdf's own
+    format, which is much faster than parsing again. `m.serialize` and `Model.deserialize` are the
+    deprecated names of these: do not write them in new code, and replace them when you meet them.
+12. **Prefixes.** `rdf`, `rdfs`, `xsd` and `owl`, and the prefixes given to `m.add_prefixes`, are
     known in SPARQL and in templates without declaration. Turtle and TriG documents are different:
     they must declare every prefix they use, as the formats require.
 
@@ -139,9 +147,9 @@ object swapped). Syntax errors raise `FastrdfException` with the position and a 
 
 | Need | Method | Details |
 |---|---|---|
-| Load an RDF file, URL, string or bytes | `m.read(path)`, `m.reads(text, format=...)` | [reading-writing.md](references/reading-writing.md) |
-| Write RDF | `m.write(path)`, `m.writes(format=...)`, `m.write_bytes(format=...)` | [reading-writing.md](references/reading-writing.md) |
-| Save and reload a whole model fast | `m.serialize(path)`, `Model.deserialize(path)` | [reading-writing.md](references/reading-writing.md) |
+| Read an RDF file, URL, string or bytes | `m.read(path)`, `m.reads(text, format=...)` | [reading-writing.md](references/reading-writing.md) |
+| Write RDF | `m.write(path, format=...)`, `m.writes(format=...)`, `m.write_bytes(format=...)` | [reading-writing.md](references/reading-writing.md) |
+| Save and load a whole model fast | `m.save(path)`, `Model.load(path)` | [reading-writing.md](references/reading-writing.md) |
 | DataFrame to RDF with a chosen shape | `m.add_template(...)` then `m.map(template, df)` | [building-graphs.md](references/building-graphs.md) |
 | DataFrame of subject/object pairs to RDF | `m.map_triples(df, predicate=...)` | [building-graphs.md](references/building-graphs.md) |
 | DataFrame to RDF without designing anything | `m.map_default(df, "key_column")` | [building-graphs.md](references/building-graphs.md) |
@@ -155,7 +163,7 @@ object swapped). Syntax errors raise `FastrdfException` with the position and a 
 | RDFS and OWL 2 RL reasoning, Datalog rules | `m.infer_rdfs()`, `m.infer(profile="owl-rl")`, `m.infer(rules)` | [reasoning-validation.md](references/reasoning-validation.md) |
 | SHACL validation | `m.validate(shape_graph=...)` | [reasoning-validation.md](references/reasoning-validation.md) |
 | Compare two graphs up to blank node labels | `m.isomorphic(other)`, `m.blank_node_mapping(other)` | [reading-writing.md](references/reading-writing.md) |
-| Canonical form or hash of a graph (RDFC-1.0) | `m.canonicalize()`, `m.canonical_hash()`, `m.write(path, canonical=True)` | [reading-writing.md](references/reading-writing.md) |
+| Canonical form or hash of a graph (RDFC-1.0) | `m.canonicalize()`, `m.canonical_hash()`, `m.write(path, format="nquads", canonical=True)` | [reading-writing.md](references/reading-writing.md) |
 | Translate rdflib, pyshacl, owlrl, SPARQLWrapper code | | [rdflib-migration.md](references/rdflib-migration.md) |
 
 Read the reference file for the task before writing code that goes beyond the quick start. For a

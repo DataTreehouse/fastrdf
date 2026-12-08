@@ -9,7 +9,7 @@ Contents:
 - [Named graphs](#named-graphs)
 - [The transient graph](#the-transient-graph)
 - [Comparing and canonicalizing graphs](#comparing-and-canonicalizing-graphs)
-- [Saving and reloading a model](#saving-and-reloading-a-model)
+- [Saving and loading a model](#saving-and-loading-a-model)
 - [Looking at a model](#looking-at-a-model)
 
 The examples use:
@@ -25,16 +25,31 @@ EX = "http://example.net/ns#"
 
 | Format | `format=` | Extension | Notes |
 |---|---|---|---|
-| Turtle | `"turtle"` | `.ttl` | parsed in parallel, written pretty-printed |
+| Turtle | `"turtle"` | `.ttl` | written pretty-printed |
 | N-Triples | `"ntriples"` | `.nt` | parsed in parallel: the fastest text format |
 | N-Quads | `"nquads"` | `.nq` | named graphs |
 | TriG | `"trig"` | `.trig` | named graphs |
 | RDF/XML | `"rdf/xml"` | `.rdf`, `.xml` | |
 | JSON-LD | `"json-ld"` | `.jsonld` | written compacted; named graphs |
 | HDT | `"hdt"` | `.hdt` | binary |
+| Jelly | `"jelly"` | `.jelly` | binary (Jelly-RDF); named graphs |
+| CIM/XML | `"cim/xml"` | | read only: IEC 61970-552 files, `rdf:ID="_<mRID>"` read as `urn:uuid:<mRID>` |
 
-Without `format`, the extension decides. `reads` and reading from bytes or file objects need
-`format` (HDT bytes are detected). N3 and RDFa are not supported.
+`read` takes the format from the extension when `format` is not given. `reads` and reading from
+bytes or file objects need `format` (HDT and Jelly bytes are detected).
+
+`write` takes the format from the extension too, since fastrdf 0.35.0: `m.write("data.ttl")` writes
+Turtle, and `.trig` and `.nq` files get all graphs except the transient graph. A path with another
+extension or none, including an upper-case one such as `out.TTL`, raises: give `format=` for it. A
+file object without `format` is written as N-Triples. Before 0.35.0, `write` without `format` wrote
+N-Triples whatever the file was called (a `.trig` file then had the default graph only), so give
+`format=` when the code must also run on older versions.
+
+`reads` and `writes` take the text formats only: use `read` and `write_bytes` for HDT and Jelly.
+N3 and RDFa are not supported.
+
+These are RDF files. A model saved with `m.save` is not one of them: it is loaded with
+`Model.load`, see [Saving and loading a model](#saving-and-loading-a-model).
 
 ## read and reads
 
@@ -44,8 +59,8 @@ m.reads(f"""
 @prefix ex: <{EX}> .
 ex:alice ex:name "Alice" ; ex:knows ex:bob .
 """, format="turtle")
-m.write("people.ttl")
-m.write("people.nt")
+m.write("people.ttl", format="turtle")
+m.write("people.nt", format="ntriples")
 
 m2 = Model()
 m2.read("people.ttl")                                   # format from the extension
@@ -54,6 +69,9 @@ m2.read("people.nt", graph="urn:graph:copy", replace_graph=True)   # replace wha
 
 with open("people.nt", "rb") as f:                      # a file object, bytes or bytearray
     m2.read(f, format="ntriples", graph="urn:graph:from_file")
+
+m3 = Model()
+m3.read(["people.ttl", "people.nt"])                    # a list of paths
 ```
 
 Options of `read` and `reads`:
@@ -63,20 +81,24 @@ Options of `read` and `reads`:
 - `replace_graph=True` replaces the triples of the graph.
 - `base_iri=` resolves relative IRIs.
 - `strict=True` raises on literals that are not valid for their datatype (`"abc"^^xsd:integer`). By
-  default such triples are dropped with a warning.
+  default such triples are dropped with a warning. `keep_non_native=True` keeps them, with the
+  datatype `fastrdf:nonNative-integer` and the like, so that SHACL `sh:datatype` reports them.
 - `checked=False` skips IRI checks, for trusted files.
-- `parallel=` controls parallel parsing. Parallel Turtle assumes that all `@prefix` lines come at
-  the start of the document: pass `parallel=False` for Turtle that declares prefixes later.
+- `parallel=` controls parallel parsing. N-Triples, N-Quads and RDF/XML are parsed in parallel by
+  default, Turtle is not: pass `parallel=True` for a large Turtle file whose `@prefix` lines all
+  come at the start of the document.
 - `known_contexts={url: json_text}` resolves JSON-LD contexts without fetching them.
 
-Reading several files into one model is how graphs are merged: call `m.read` for each.
+Reading several files into one model is how graphs are merged: call `m.read` for each, or give
+`read` a list of paths.
 
 ## write, writes and write_bytes
 
 ```python
-m.write("out.ttl", prefixes={"ex": EX})     # more prefixes for Turtle output
+m.write("out.ttl", format="turtle", prefixes={"ex": EX})     # more prefixes for Turtle output
 text = m.writes(format="turtle", prefixes={"ex": EX})
 data = m.write_bytes(format="hdt")
+m.write("out.jelly", format="jelly")
 
 buffer = io.BytesIO()
 m.write(buffer, format="ntriples")          # a binary file object
@@ -92,15 +114,17 @@ m.write(buffer, format="ntriples")          # a binary file object
 
 ## Object storage and URLs
 
-`read`, `read_template`, `write`, `serialize` and `deserialize` take `https://`, `s3://`, `gs://`,
+`read`, `read_template`, `write`, `save` and `load` take `https://`, `s3://`, `gs://`,
 `az://`, `abfss://` and `file://` URLs. Credentials come from the environment as the cloud SDKs
 find them, or from `storage_options=` with the option names of Polars:
 
 ```text
 m.read("https://example.net/ontology.ttl")
 m.read("s3://my-bucket/data/triples.nt")
-m.write("gs://my-bucket/out/triples.ttl")
+m.write("gs://my-bucket/out/triples.ttl", format="turtle")
 m.read("az://container/data.nt", storage_options={"azure_storage_account_name": "acc", "azure_storage_account_key": "..."})
+m.save("gs://my-bucket/models/model.fastrdf")
+m = Model.load("gs://my-bucket/models/model.fastrdf")
 ```
 
 ## Named graphs
@@ -131,7 +155,7 @@ another.
 | Empty a graph | `m.truncate_graph("urn:g1")`, `m.truncate_graph()` for the default graph |
 | Remove graphs | `m.drop_graphs(["urn:g1"])` |
 | Copy or move inside a model | `m.update("COPY <urn:g1> TO <urn:g3>")`, `MOVE`, `ADD` |
-| Write several graphs | `m.write("data.trig")`, `m.write("d.nq", format="nquads", graph=[DEFAULT_GRAPH, "urn:g1"])` (a list needs `format=`) |
+| Write several graphs | `m.write("data.trig", format="trig")` (all graphs), `m.write("d.nq", format="nquads", graph=[DEFAULT_GRAPH, "urn:g1"])` |
 
 ## The transient graph
 
@@ -169,7 +193,7 @@ c = a.canonicalize()                                     # RDFC-1.0
 text = c.writes()                                        # canonical N-Quads, blank nodes as _:c14n0, ...
 labels = c.blank_node_map                                # dict: label in the model -> canonical label
 equal = a.canonical_hash() == b.canonical_hash()         # True: the SHA-256 of the canonical N-Quads
-a.write("canonical.nt", canonical=True)                  # a file that is the same for isomorphic graphs
+a.write("canonical.nt", format="ntriples", canonical=True)                  # a file that is the same for isomorphic graphs
 ```
 
 `isomorphic(other, graph=None, other_graph=None, timeout=None)`:
@@ -205,18 +229,62 @@ These methods are newer than the rest of this file. When `hasattr(Model, "isomor
 user to upgrade, and until then compare through rdflib
 (`rdflib.compare.isomorphic` on graphs parsed from `m.writes(format="ntriples")`).
 
-## Saving and reloading a model
+## Saving and loading a model
 
-Parsing RDF text is the slow way to load the same data again. `serialize` saves the whole model
-(all graphs, templates and prefixes) in a Parquet-based format that reloads much faster:
+Parsing RDF text is the slow way to get the same data again. `m.save` writes the whole model, with
+all its named graphs and the transient graph, in fastrdf's own format, and `Model.load` gives it
+back much faster than `read` does:
 
 ```python
-m.serialize("model.fastrdf")
-m2 = Model.deserialize("model.fastrdf")
+m.save("model.fastrdf")                    # a single file; any name works, .fastrdf is the convention
+m2 = Model.load("model.fastrdf")           # a static method: it returns a new Model
 ```
 
-Use this for caches between runs, where rdflib code would pickle a graph or parse again. For graphs
-larger than memory, `Model(storage="disk", storage_folder="fastrdf_disk")` keeps triples on disk.
+Use this for caches between runs, where rdflib code would pickle a graph or parse again.
+
+- `save` and `load` are not `write` and `read`. `Model.load("data.ttl")` raises, and says to read
+  the file with `Model().read(...)`. `m.read("model.fastrdf")` does not work either.
+- Only triples are saved. Templates and the prefixes of `add_prefixes` are not: add them again
+  after `load`.
+- `save` overwrites a file that is there. `load` never changes what it loads: save the model again
+  to keep changes.
+- Blank nodes that are added after `load` are new ones, also when a document that the model
+  already has is read again.
+
+`m.serialize` and `Model.deserialize` are the earlier names. They still work, with a
+`DeprecationWarning`, and will be removed in fastrdf 0.35.0: write `save` and `load`, and replace
+the old names in code you touch (`m.serialize(p)` becomes `m.save(p)`, `Model.deserialize(p)`
+becomes `Model.load(p)`). `save` and `load` came with fastrdf 0.33.0. When
+`hasattr(Model, "save")` is false, the installed fastrdf is older: tell the user to upgrade, and
+use the old names until then.
+
+### Large models: a folder, and disk storage
+
+By default `load` puts the model in memory. For a model that is large compared with the memory of
+the machine, save it as a folder and load it with disk storage:
+
+```python
+m.save("model_folder", single_file=False)              # a folder of Parquet files and databases
+big = Model.load("model_folder", storage="disk")       # uses the folder where it is: nothing is copied
+```
+
+- `Model.load(path, storage=...)` takes `"memory"` (the default), `"hybrid"` (strings on disk,
+  triples in memory) or `"disk"`, as `Model(storage=...)` does. Hybrid and disk storage need
+  `storage_folder=`, a folder for the working files of the model. The one exception is the case
+  above, a local folder loaded with `storage="disk"`, which gets a temporary one.
+- A folder that is loaded with `storage="disk"` is opened in about the time it takes to read its
+  metadata, whatever its size. It must stay where it is while the model is in use.
+- Changes to such a model go to its storage folder, not to the folder it was loaded from, and it
+  cannot be saved into that folder: save it to another one, or load with `copy=True`.
+- `load` warns (a `UserWarning`) when the model is estimated to need more memory than is
+  available, and loads it all the same. Take the warning as the sign to use `storage="disk"`.
+- Both take object storage URLs. A folder saved to a URL is published as a whole, so readers see
+  the previous or the new model, never a mix. With `storage="disk"`, the tables of a folder in
+  object storage are downloaded when they are first read, and `cache_size=` (bytes) bounds how
+  much of them is kept locally.
+
+To build a large model in the first place, create it with
+`Model(storage="disk", storage_folder="fastrdf_disk")` and `read` the files into it.
 
 ## Looking at a model
 

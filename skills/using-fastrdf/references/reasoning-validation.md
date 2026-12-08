@@ -171,6 +171,6 @@ print(results.select("focus_node", "source_constraint_component", "message"))
 `infer_rdfs` and `infer(profile=...)` put inferred triples in the transient graph: later queries and
 validation see them, and `m.write` does not write them. To materialise them with the data, pass
 `target_graph=DEFAULT_GRAPH` (or the name of the graph) to `infer(profile=...)`. To write only the
-inferred triples, `m.write("inferred.ttl", graph=TRANSIENT_GRAPH)`. To query without them, pass
+inferred triples, `m.write("inferred.ttl", format="turtle", graph=TRANSIENT_GRAPH)`. To query without them, pass
 `include_graphs=[]`. When several named graphs are reasoned over separately, give each its own
 `target_graph`, since there is one transient graph for the whole model.

@@ -52,7 +52,7 @@ m.add_prefixes({"ex": EX})
 | `len(g)` | `m.size()` |
 | `g.bind("ex", EX)` | `m.add_prefixes({"ex": EX})` (used in SPARQL, templates and Turtle output) |
 | `g += other` or `g1 + g2` | `m.add_graph(other)`, or `m.read` each file into the same model |
-| `pickle` or re-parsing for a cache | `m.serialize("model.fastrdf")`, `Model.deserialize("model.fastrdf")` |
+| `pickle` or re-parsing for a cache | `m.save("model.fastrdf")`, `m = Model.load("model.fastrdf")` |
 
 Format names:
 
@@ -65,10 +65,12 @@ Format names:
 | `"trig"` | `"trig"` |
 | `"nquads"` | `"nquads"` |
 | `"hdt"` (plugin) | `"hdt"` |
+| `"jelly"` (plugin) | `"jelly"` |
 | `"n3"`, `"rdfa"`, `"trix"`, `"longturtle"` | not supported: see [What has no counterpart](#what-has-no-counterpart) |
 
-Without `format`, `read` and `write` take it from the extension: `.ttl`, `.nt`, `.nq`, `.trig`,
-`.rdf`, `.xml`, `.jsonld`, `.hdt`.
+Without `format`, `read` takes it from the extension: `.ttl`, `.nt`, `.nq`, `.trig`, `.rdf`,
+`.xml`, `.jsonld`, `.hdt`, `.jelly`, and so does `write` since fastrdf 0.35.0; another extension
+raises. Before 0.35.0, `write` without `format=` gave N-Triples whatever the file was called.
 
 ## Terms and namespaces
 
@@ -220,7 +222,7 @@ One `Model` is a dataset. There is no separate class for it:
 | two graphs of one dataset | `m.isomorphic(m, graph="urn:g1", other_graph="urn:g2")` |
 | `to_canonical_graph(g)` | `c = m.canonicalize()`, then `c.writes()` for the canonical N-Quads |
 | `to_isomorphic(g).graph_digest()` | `m.canonical_hash()` (RDFC-1.0, SHA-256, in hex) |
-| `g.serialize(format="nt")` sorted, to get a stable file | `m.write("out.nt", canonical=True)` |
+| `g.serialize(format="nt")` sorted, to get a stable file | `m.write("out.nt", format="ntriples", canonical=True)` |
 | `graph_diff(g1, g2)` | read both into one model as named graphs and subtract with SPARQL, see below |
 
 `rdflib.compare` uses its own canonical labels, while fastrdf implements the W3C recommendation
@@ -301,7 +303,7 @@ m.map("ex:Person", people)                     # a null age gives no ex:age trip
 adults = m.query("""
 SELECT ?name WHERE { ?p a ex:Person ; ex:name ?name ; ex:age ?age FILTER(?age >= 18) }
 """)["name"].to_list()
-m.write("people.ttl", prefixes={"ex": EX})
+m.write("people.ttl", format="turtle", prefixes={"ex": EX})
 ```
 
 ## What has no counterpart
@@ -309,7 +311,7 @@ m.write("people.ttl", prefixes={"ex": EX})
 | rdflib feature | What to do |
 |---|---|
 | N3, RDFa, TriX, HexTuples parsers | parse with rdflib and pass N-Triples on: `m.reads(g.serialize(format="nt"), format="ntriples")` |
-| `Graph` subclasses, plugin stores (SQLAlchemy, Berkeley DB, Oxigraph) | `Model()` in memory, `m.serialize` to save it; `Model(storage="disk", storage_folder=...)` for graphs larger than memory |
+| `Graph` subclasses, plugin stores (SQLAlchemy, Berkeley DB, Oxigraph) | `Model()` in memory, `m.save` to save it and `Model.load` to load it; `Model(storage="disk", storage_folder=...)` for graphs larger than memory |
 | A Python object per triple or per resource (`Resource`, `g.resource(...)`) | work on DataFrames from `SELECT`, or `DESCRIBE` for one resource |
 | `Graph.namespace_manager`, `g.qname(uri)`, `g.compute_qname` | write a small helper over the prefix dict that was given to `add_prefixes` |
 
