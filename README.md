@@ -97,6 +97,12 @@ fastrdf Studio is a workbench in the browser for ontologies, concept and data ca
 python -m fastrdf.studio_app
 ```
 
+Or with [uv](https://docs.astral.sh/uv/), without installing fastrdf first:
+
+```shell
+uvx --from fastrdf python -m fastrdf.studio_app
+```
+
 Open `http://127.0.0.1:8000` in a browser. There is no login, and your projects are kept in the folder `fastrdf_studio_data` where you ran the command, so they are there the next time. See [studio](https://datatreehouse.github.io/fastrdf/usage.html#studio) for the options, and [explore](https://datatreehouse.github.io/fastrdf/usage.html#explore) to open Studio on a model you have in Python.
 
 ## Core concepts
