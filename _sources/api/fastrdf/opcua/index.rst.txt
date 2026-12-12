@@ -1,0 +1,131 @@
+fastrdf.opcua
+=============
+
+.. py:module:: fastrdf.opcua
+
+.. autoapi-nested-parse::
+
+   OPC UA support in fastrdf, next to :meth:`fastrdf.Model.map_opc_ua`.
+
+   - ``m.opcua.add_typing_shapes(...)`` generates SHACL shapes from the type definitions of the
+     mapped NodeSet2 files, see :meth:`OPCUA.add_typing_shapes`.
+   - :class:`OPCUAHistoryDatabase` reads time series from an OPC UA server with Historical Access,
+     as a virtualized database.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /api/fastrdf/opcua/history/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   fastrdf.opcua.TYPING_CONCEPT
+   fastrdf.opcua.UAMAPPER
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.opcua.OPCUA
+   fastrdf.opcua.OPCUAHistoryDatabase
+
+
+Package Contents
+----------------
+
+.. py:class:: OPCUA(model: fastrdf.Model)
+
+   OPC UA functionality of a Model, available as ``m.opcua``.
+
+
+   .. py:method:: add_typing_shapes(shapes_graph: Optional[str] = None, type_namespaces: Optional[List[str]] = None, instance_namespaces: Optional[List[str]] = None)
+
+      Generate SHACL shapes from the type definitions of the OPC UA nodesets in the model,
+      mapped with :meth:`fastrdf.Model.map_opc_ua`.
+
+      The shapes check that instances are well-formed according to their types: one shape
+      per ObjectType and VariableType (targeting the instances with that HasTypeDefinition),
+      one per browse path of the fully inherited instance declarations, and cardinality shapes
+      requiring each Mandatory instance declaration to be present exactly once. The shapes get
+      ``fastrdf:shapeCategory uamapper:OPCUATypingValidation``, a ``skos:Concept`` in the
+      ``uamapper:OPCUAValidation`` scheme, which are added with their labels too.
+      Shapes of types without instances in the instance namespaces are deactivated.
+
+      The generation also adds helper triples to the model that your own shapes can use:
+      ``?ns uamapper:typeNamespace true/false`` for each namespace, ``uamapper:fiid``,
+      ``uamapper:baseFiid`` and ``uamapper:path`` for the instance declarations of each type,
+      ``?node a ?instance_declaration`` for instance nodes found on a browse path, and
+      ``?type uamapper:hasProperInstance true/false``.
+
+      Usage:
+
+      >>> m = Model()
+      >>> m.map_opc_ua("nodesets")
+      >>> m.opcua.add_typing_shapes(shapes_graph="urn:shapes", instance_namespaces=["urn:my:instances"])
+      >>> m.read("my_shapes.ttl", graph="urn:shapes")
+      >>> report = m.validate(shape_graph="urn:shapes")
+
+      :param shapes_graph: The graph to add the shapes to, the default graph if None.
+      :param type_namespaces: The namespace URIs holding types. Cannot be combined with instance_namespaces.
+      :param instance_namespaces: The namespace URIs holding instances, all others hold types.
+          If neither is given, a namespace holds types when it has type nodes.
+
+
+
+.. py:class:: OPCUAHistoryDatabase(endpoint: str, username: Optional[str] = None, password: Optional[str] = None, timeout: float = 30.0, timestamp_parameter: str = 'timestamp', value_parameter: str = 'value')
+
+   .. py:method:: query(vq: fastrdf.vq.VirtualizedQuery) -> polars.DataFrame
+
+
+   .. py:attribute:: endpoint
+
+
+   .. py:attribute:: password
+      :value: None
+
+
+
+   .. py:attribute:: pushdowns
+      :value: ['value_conditions']
+
+
+
+   .. py:attribute:: timeout
+      :value: 30.0
+
+
+
+   .. py:attribute:: timestamp_parameter
+      :value: 'timestamp'
+
+
+
+   .. py:attribute:: username
+      :value: None
+
+
+
+   .. py:attribute:: value_parameter
+      :value: 'value'
+
+
+
+.. py:data:: TYPING_CONCEPT
+   :value: 'https://github.com/DataTreehouse/uamapper#OPCUATypingValidation'
+
+
+.. py:data:: UAMAPPER
+   :value: 'https://github.com/DataTreehouse/uamapper#'
+
+

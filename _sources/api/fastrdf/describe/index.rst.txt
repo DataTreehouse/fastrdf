@@ -1,0 +1,252 @@
+fastrdf.describe
+================
+
+.. py:module:: fastrdf.describe
+
+.. autoapi-nested-parse::
+
+   Model.describe: a summary of what is in each graph of a model.
+
+   A prototype in Python on top of Model.analyze and SPARQL, to settle the shape of the summary
+   before the counts move into the engine.
+
+   The tables of a ModelDescription hold everything that was computed. Their size is bounded by the
+   schema (graphs, predicates and classes), never by the number of triples. The text and dict forms
+   are bounded further: see ModelDescription.to_text.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   fastrdf.describe.DEFAULT_SECTIONS
+   fastrdf.describe.EXTRA_SECTIONS
+   fastrdf.describe.OWL
+   fastrdf.describe.RDF
+   fastrdf.describe.RDFS
+   fastrdf.describe.RDF_TYPE
+   fastrdf.describe.SECTIONS
+   fastrdf.describe.XSD
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.describe.DescriptionDiff
+   fastrdf.describe.ModelDescription
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fastrdf.describe.describe
+   fastrdf.describe.namespace_of
+
+
+Module Contents
+---------------
+
+.. py:class:: DescriptionDiff(predicates: polars.DataFrame, classes: polars.DataFrame, short=None)
+
+   What changed between two descriptions, from ModelDescription.diff: the predicates and classes
+   whose number of triples or instances differ, as DataFrames with before, after and change.
+   Printing it gives tables; to_text(format="markdown") gives them as Markdown.
+
+
+   .. py:method:: to_text(format: str = 'text', max_rows: Optional[int] = 30, width: Optional[int] = 100) -> str
+
+
+   .. py:attribute:: classes
+
+
+   .. py:attribute:: predicates
+
+
+.. py:class:: ModelDescription(tables: Dict[str, polars.DataFrame], sections: Sequence[str], prefixes: Dict[str, str])
+
+   The result of Model.describe. Printing it gives a report of bounded length as aligned
+   tables (see to_text); to_markdown gives the same report as Markdown, which notebooks show.
+   The tables are polars DataFrames with everything that was computed. The table of a section
+   that was not asked for is empty.
+
+   - sections: the sections that were computed.
+   - graphs: one row per graph: graph, triples, predicates, classes, namespaces, and with the
+     subjects section subjects, untyped_subjects and blank_subjects.
+   - predicates: one row per graph and predicate: graph, predicate, triples, distinct_subjects,
+     distinct_objects, exact (whether the distinct counts are exact), subject_kinds (IRI, Blank),
+     object_types (IRI, Blank or the datatype IRI), object_type_triples, max_triples_per_subject,
+     max_triples_per_object, functional (at most one object per subject) and inverse_functional
+     (at most one subject per object), both None when the statistics cannot tell,
+     common_objects and common_object_counts (the most common objects, as N-Triples terms),
+     example (examples section), declared and label (vocabulary section).
+   - classes: graph, class, instances, and with the vocabulary section declared and label.
+   - namespaces: graph, namespace, prefix (the prefix the report uses: a well-known prefix, or one
+     made from the namespace for the namespaces of predicates and classes), role (predicate,
+     class, and with the iri_namespaces section subject and object) and terms (the distinct
+     IRIs of that role in the namespace).
+   - class_predicates: for each class, the predicates its instances have: graph, class, predicate,
+     instances, subjects (instances with the predicate), coverage (subjects / instances),
+     triples, min_per_subject and max_per_subject (among the instances that have it).
+   - links: which classes are linked: graph, subject_class, predicate, object_class, triples.
+   - literals: graph, predicate, datatype, min and max (as strings, not for strings), min_length
+     and max_length (strings only).
+   - languages: graph, predicate, language, triples.
+   - dangling: IRI objects that are not a subject in their graph: graph, predicate, objects,
+     triples, in_other_graphs (how many of the objects are a subject in another graph).
+   - overlap: for pairs of the largest graphs: graph_a, graph_b, shared_predicates, shared_classes,
+     shared_subjects, a_refers_to_b (IRI objects of a that are subjects in b), b_refers_to_a.
+
+
+   .. py:method:: diff(other: ModelDescription) -> DescriptionDiff
+
+      What changed from other (before) to this description (after), e.g. around a mapping or
+      an inference run: the predicates and classes whose triples or instances differ.
+
+
+
+   .. py:method:: show_class(cls: str, graph: Union[str, None, List[Optional[str]]] = '*', format: str = 'text') -> str
+
+      The whole profile of one class: its instances, its predicates with the share of
+      instances that have them and the objects per instance, and its links to and from other
+      classes. Needs the class_predicates section for the predicates and the links section for
+      the links.
+
+      :param cls: The class as an IRI, <IRI> or prefix:local with a prefix of the report.
+      :param graph: A graph (None for the default graph); every graph with the class by default.
+      :param format: "text" or "markdown".
+
+
+
+   .. py:method:: show_predicate(predicate: str, format: str = 'text') -> str
+
+      Everything about one predicate in every graph that has it: counts, object types, the
+      most common objects, literal ranges and languages, and the classes that use it.
+
+      :param predicate: The predicate as an IRI, <IRI> or prefix:local with a prefix of the report.
+      :param format: "text" or "markdown".
+
+
+
+   .. py:method:: to_dict(max_rows: Optional[int] = None, max_graphs: Optional[int] = None) -> dict
+
+      The summary as plain dicts and lists, e.g. for JSON or as context for a language model.
+
+      :param max_rows: Keep at most this many rows per table and graph (the largest first).
+      :param max_graphs: Keep only the this many largest graphs.
+
+
+
+   .. py:method:: to_markdown(**kwargs) -> str
+
+      The report as Markdown, with a table per section: to_text(format="markdown", ...).
+
+
+
+   .. py:method:: to_text(graphs: Optional[List[Optional[str]]] = None, sections: Optional[List[str]] = None, max_graphs: Optional[int] = 5, max_rows: Optional[int] = 15, max_chars: Optional[int] = None, format: str = 'text', width: Optional[int] = 100) -> str
+
+      The report: a table of the graphs, then for each of the largest graphs a table per
+      section. Its length does not grow with the model: the overview has the largest max_rows
+      graphs, max_graphs graphs are detailed, and each table has at most max_rows rows, the
+      largest first. Graphs with the same predicates as a graph already detailed are only
+      named. What is left out is counted in "... n more" lines. Printing the description is
+      to_text(max_chars=20_000).
+
+      To see more, raise the limits (None for no limit), ask for one graph or section, read
+      the DataFrames, or use show_class and show_predicate.
+
+      :param graphs: Detail these graphs (None in the list is the default graph) instead of the
+          largest.
+      :param sections: Only these sections of the details.
+      :param max_graphs: The number of graphs to detail.
+      :param max_rows: The number of rows per table.
+      :param max_chars: Halve max_rows, then max_graphs, until the report is at most this long.
+      :param format: "text" for aligned columns, "markdown" for Markdown headings and tables.
+      :param width: The longest line of the text format: the widest columns of a table that is
+          wider are cut with an ellipsis (the DataFrames and Markdown have the cells in full).
+          Headers are not cut, so a table with many columns can stay wider than a small
+          width. None for no limit.
+
+
+
+   .. py:attribute:: class_predicates
+
+
+   .. py:attribute:: classes
+
+
+   .. py:attribute:: dangling
+
+
+   .. py:attribute:: graphs
+
+
+   .. py:attribute:: languages
+
+
+   .. py:attribute:: links
+
+
+   .. py:attribute:: literals
+
+
+   .. py:attribute:: namespaces
+
+
+   .. py:attribute:: overlap
+
+
+   .. py:attribute:: predicates
+
+
+   .. py:attribute:: sections
+
+
+.. py:function:: describe(m, graphs: Optional[List[Optional[str]]] = None, sections: Union[None, str, Sequence[str]] = None, exact: bool = False, max_overlap_graphs: int = 6) -> ModelDescription
+
+   See Model.describe.
+
+
+.. py:function:: namespace_of(iri: str) -> str
+
+   The namespace of an IRI: up to and including the last '#', else the last '/', else the
+   last ':'.
+
+
+.. py:data:: DEFAULT_SECTIONS
+   :value: ('predicates', 'classes', 'namespaces')
+
+
+.. py:data:: EXTRA_SECTIONS
+   :value: ('subjects', 'class_predicates', 'links', 'literals', 'examples', 'dangling', 'overlap',...
+
+
+.. py:data:: OWL
+   :value: 'http://www.w3.org/2002/07/owl#'
+
+
+.. py:data:: RDF
+   :value: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
+
+
+.. py:data:: RDFS
+   :value: 'http://www.w3.org/2000/01/rdf-schema#'
+
+
+.. py:data:: RDF_TYPE
+   :value: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'
+
+
+.. py:data:: SECTIONS
+   :value: ('predicates', 'classes', 'namespaces', 'subjects', 'class_predicates', 'links', 'literals',...
+
+
+.. py:data:: XSD
+   :value: 'http://www.w3.org/2001/XMLSchema#'
+
+

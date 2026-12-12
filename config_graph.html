@@ -1,0 +1,927 @@
+
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Vocabulary" href="vocab.html"><link rel="prev" title="fastrdf API usage guide" href="usage.html">
+
+    <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
+        <title>The config graph - fastrdf 0.36.2</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">fastrdf 0.36.2</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">fastrdf 0.36.2</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">What’s new</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">fastrdf API usage guide</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">The config graph</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vocab.html">Vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config vocabulary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="migration.html">Migrating from maplib to fastrdf</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skill.html">Claude Code skill</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changes.html">Change log</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/fastrdf/index.html">fastrdf</a><input aria-label="Toggle navigation of fastrdf" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/cim/index.html">fastrdf.cim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/config/index.html">fastrdf.config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/describe/index.html">fastrdf.describe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/ip21/index.html">fastrdf.ip21</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/fastrdf/opcua/index.html">fastrdf.opcua</a><input aria-label="Toggle navigation of fastrdf.opcua" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/fastrdf/opcua/history/index.html">fastrdf.opcua.history</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/outbound/index.html">fastrdf.outbound</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/serve/index.html">fastrdf.serve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/storage/index.html">fastrdf.storage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/studio_app/index.html">fastrdf.studio_app</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/virtualization/index.html">fastrdf.virtualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/fastrdf/vq/index.html">fastrdf.vq</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="the-config-graph">
+<h1>The config graph<a class="headerlink" href="#the-config-graph" title="Link to this heading">¶</a></h1>
+<p>fastrdf keeps the configuration of a model as triples in the model itself, in a named graph of its
+own: the <strong>config graph</strong>. It holds what fastrdf Studio sets up for a project: the databases the
+model virtualizes, its indexes, its common questions and its prefixes. The configuration travels with the
+model: it is written, serialized, served and queried like any other graph, and applied with
+<code class="docutils literal notranslate"><span class="pre">fastrdf.config.apply_config</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Namespace</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/config#</span></code> (prefix <code class="docutils literal notranslate"><span class="pre">mcfg:</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Graph</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:ConfigGraph</span></code>, i.e. <code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/config#ConfigGraph</span></code> (<code class="docutils literal notranslate"><span class="pre">fastrdf.config.CONFIG_GRAPH</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.config</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The namespace is separate from fastrdf’s vocabulary (<code class="docutils literal notranslate"><span class="pre">https://datatreehouse.github.io/fastrdf/vocab#</span></code>,
+used for e.g. full text search and validation reports): the config namespace is only for
+configuration.</p>
+<section id="principles">
+<h2>Principles<a class="headerlink" href="#principles" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Only what fastrdf Studio configures goes here.</strong> Virtualizations, indexes, common questions
+and prefixes, read and written by <code class="docutils literal notranslate"><span class="pre">fastrdf.config</span></code>. The query result cache of a running model is
+given to the model itself, with <code class="docutils literal notranslate"><span class="pre">Model.set_query_cache</span></code>, and is not in the config graph.</p></li>
+<li><p><strong>No secrets.</strong> A secret is configured by the name of the environment variable that holds it
+(<code class="docutils literal notranslate"><span class="pre">mcfg:secret</span></code>), read when the configuration is applied. Passwords, tokens and client secrets
+never enter the model, so a model can be shared or serialized with its configuration.</p></li>
+<li><p><strong>Replaceable items.</strong> An item (e.g. a virtualization) is its IRI and the IRIs starting with
+<code class="docutils literal notranslate"><span class="pre">&lt;its</span> <span class="pre">IRI&gt;/</span></code>, which name its parts (parameters, resources). Writing an item replaces all of these,
+so an item is always written whole.</p></li>
+<li><p><strong>Plain SPARQL to read.</strong> Anything that reads the configuration (e.g. fastrdf Studio) can query
+the config graph: <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">*</span> <span class="pre">WHERE</span> <span class="pre">{</span> <span class="pre">GRAPH</span> <span class="pre">mcfg:ConfigGraph</span> <span class="pre">{</span> <span class="pre">?s</span> <span class="pre">?p</span> <span class="pre">?o</span> <span class="pre">}</span> <span class="pre">}</span></code>.</p></li>
+</ul>
+</section>
+<section id="virtualizations">
+<h2>Virtualizations<a class="headerlink" href="#virtualizations" title="Link to this heading">¶</a></h2>
+<p>A virtualized database: fastrdf (chrontext) answers the parts of SPARQL queries over its resources
+by querying the database, so the data is not copied into the model.</p>
+<div class="highlight-turtle notranslate"><div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">mcfg:</span><span class="w"> </span><span class="nv">&lt;https://datatreehouse.github.io/fastrdf/config#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
+
+<span class="nv">&lt;urn:fastrdf:config:virtualization:readings&gt;</span> <span class="kt">a</span> <span class="nn">mcfg</span><span class="p">:</span><span class="nt">Virtualization</span> <span class="p">,</span> <span class="nn">mcfg</span><span class="p">:</span><span class="nt">SnowflakeDatabase</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Meter readings"</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">enabled</span> <span class="l">true</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">sqlDialect</span> <span class="s">"snowflake"</span> <span class="p">;</span>                     <span class="c"># optional, overrides the database's dialect</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">parameter</span> <span class="nv">&lt;urn:fastrdf:config:virtualization:readings/parameter/account&gt;</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">secret</span> <span class="nv">&lt;urn:fastrdf:config:virtualization:readings/secret/password&gt;</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">resource</span> <span class="nv">&lt;urn:fastrdf:config:virtualization:readings/resource/readings&gt;</span> <span class="p">.</span>
+
+<span class="nv">&lt;urn:fastrdf:config:virtualization:readings/parameter/account&gt;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">key</span> <span class="s">"account"</span> <span class="p">;</span> <span class="nn">mcfg</span><span class="p">:</span><span class="nt">value</span> <span class="s">"acme"</span> <span class="p">.</span>
+
+<span class="nv">&lt;urn:fastrdf:config:virtualization:readings/secret/password&gt;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">key</span> <span class="s">"password"</span> <span class="p">;</span> <span class="nn">mcfg</span><span class="p">:</span><span class="nt">environmentVariable</span> <span class="s">"SNOWFLAKE_PASSWORD"</span> <span class="p">.</span>
+
+<span class="nv">&lt;urn:fastrdf:config:virtualization:readings/resource/readings&gt;</span> <span class="kt">a</span> <span class="nn">mcfg</span><span class="p">:</span><span class="nt">Resource</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">resourceName</span> <span class="s">"readings"</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">sql</span> <span class="s">"SELECT meter_id AS id, ts AS timestamp, value FROM readings"</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">templateDocument</span> <span class="s">"""@prefix fastrdf: &lt;https://datatreehouse.github.io/fastrdf/vocab#&gt; . ..."""</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">property</span> <span class="nv">&lt;urn:fastrdf:config:virtualization:readings/resource/readings/property/0&gt;</span> <span class="p">.</span>
+
+<span class="nv">&lt;urn:fastrdf:config:virtualization:readings/resource/readings/property/0&gt;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">predicate</span> <span class="nv">&lt;http://iec.ch/TC57/2013/CIM-schema-cim16#Measurement.unitSymbol&gt;</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">object</span> <span class="nv">&lt;http://iec.ch/TC57/2013/CIM-schema-cim16#UnitSymbol.W&gt;</span> <span class="p">.</span>
+</pre></div>
+</div>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>Database</p></th>
+<th class="head"><p>Built with</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Virtualization</span></code></p></td>
+<td><p>every virtualized database also has this type</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:SQLDatabase</span></code></p></td>
+<td><p>any SQL database SQLAlchemy can reach (PostgreSQL, SQL Server, Oracle, MySQL, …), with its dialect in <code class="docutils literal notranslate"><span class="pre">mcfg:sqlDialect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.config.SQLAlchemyDatabase</span></code> (needs <code class="docutils literal notranslate"><span class="pre">sqlalchemy</span></code> and the database’s driver)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:DuckDBDatabase</span></code></p></td>
+<td><p>DuckDB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.DuckDBDatabase</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:SnowflakeDatabase</span></code></p></td>
+<td><p>Snowflake</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.SnowflakeDatabase</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:BigQueryDatabase</span></code></p></td>
+<td><p>BigQuery</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.BigQueryDatabase</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:DatabricksDatabase</span></code></p></td>
+<td><p>Databricks SQL warehouse</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.DatabricksDatabase</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:TimescaleDatabase</span></code></p></td>
+<td><p>TimescaleDB (PostgreSQL), with psycopg</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.TimescaleDatabase</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:FabricLakehouseDatabase</span></code></p></td>
+<td><p>Microsoft Fabric Lakehouse, its Delta tables read from OneLake (name <code class="docutils literal notranslate"><span class="pre">fabric_lakehouse</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.FabricLakehouseDatabase</span></code>: DuckDB with the delta and azure extensions; each table is a view, so resource SQL is DuckDB SQL over the table names</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:FabricDatabase</span></code></p></td>
+<td><p>Microsoft Fabric Warehouse, or a Lakehouse’s SQL analytics endpoint (name <code class="docutils literal notranslate"><span class="pre">fabric_warehouse</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.FabricDatabase</span></code>: T-SQL, with mssql-python or pyodbc</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:KustoDatabase</span></code></p></td>
+<td><p>Azure Data Explorer, or a Microsoft Fabric Eventhouse’s KQL database (name <code class="docutils literal notranslate"><span class="pre">kusto</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.KustoDatabase</span></code>: queried in KQL with azure-kusto-data; resources are KQL tabular expressions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:InfluxDBDatabase</span></code></p></td>
+<td><p>InfluxDB 3: Core, Enterprise, Cloud Dedicated, Cloud Serverless, Clustered (name <code class="docutils literal notranslate"><span class="pre">influxdb</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.InfluxDBDatabase</span></code>: SQL (Apache DataFusion) over Arrow Flight with influxdb3-python; resource SQL selects from measurements, e.g. <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">sensor</span> <span class="pre">AS</span> <span class="pre">id,</span> <span class="pre">time</span> <span class="pre">AS</span> <span class="pre">timestamp,</span> <span class="pre">value</span> <span class="pre">FROM</span> <span class="pre">readings</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:InfluxDB2Database</span></code></p></td>
+<td><p>InfluxDB 2, InfluxDB Cloud (TSM) and InfluxDB 1.8 (name <code class="docutils literal notranslate"><span class="pre">influxdb2</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.virtualization.InfluxDB2Database</span></code>: Flux with influxdb-client; resources are measurements, not SQL</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:OPCUADatabase</span></code></p></td>
+<td><p>OPC UA Historical Access</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.opcua.OPCUAHistoryDatabase</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:CogniteDatabase</span></code></p></td>
+<td><p>Cognite Data Fusion time series</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VirtualizedDatabase.Cognite</span></code> with a cognite-sdk <code class="docutils literal notranslate"><span class="pre">CogniteClient</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:OSIPIDatabase</span></code></p></td>
+<td><p>OSIsoft (AVEVA) PI, through the PI Web API</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Model.map_osipi</span></code>: reads the Asset Framework into the model and virtualizes its time series (no resources to configure)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:PIPointsDatabase</span></code></p></td>
+<td><p>OSIsoft (AVEVA) PI Data Archive (the PI historian), through the PI Web API</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Model.map_pi_points</span></code>: reads the PI Points (tags) into the model and virtualizes their recorded values (no resources to configure)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:IP21Database</span></code></p></td>
+<td><p>AspenTech InfoPlus.21, through the aspenONE Process Data REST API</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fastrdf.ip21.map_ip21</span></code>: adds the tags found by the tag filter to the model and virtualizes their history (no resources to configure)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:InsightsHubDatabase</span></code></p></td>
+<td><p>Siemens Insights Hub (formerly MindSphere), through Asset Management, IoT Time Series and IoT Time Series Aggregates (name <code class="docutils literal notranslate"><span class="pre">insights_hub</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Model.map_insights_hub</span></code>: reads the assets, asset types, aspects and variables into the model and virtualizes the time series of the variables of dynamic aspects (no resources to configure)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code></p></td>
+<td><p>a resource of a virtualized database</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Indexing</span></code></p></td>
+<td><p>the indexes of the model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IndexingOptions</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The SQL databases, the OPC UA history database and the Cognite client need their client libraries,
+e.g. <code class="docutils literal notranslate"><span class="pre">snowflake-connector-python</span></code> and <code class="docutils literal notranslate"><span class="pre">cognite-sdk</span></code>.</p>
+</section>
+<section id="properties">
+<h3>Properties<a class="headerlink" href="#properties" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>On</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rdfs:label</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Virtualization</span></code></p></td>
+<td><p>a name for people</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:enabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Virtualization</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xsd:boolean</span></code>; <code class="docutils literal notranslate"><span class="pre">apply_config</span></code> skips disabled ones</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:sqlDialect</span></code></p></td>
+<td><p>SQL databases</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;duckdb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;postgres&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;snowflake&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bigquery&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;databricks&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:parameter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Virtualization</span></code></p></td>
+<td><p>a connection parameter (<code class="docutils literal notranslate"><span class="pre">mcfg:key</span></code>, <code class="docutils literal notranslate"><span class="pre">mcfg:value</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:secret</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Virtualization</span></code></p></td>
+<td><p>a secret parameter (<code class="docutils literal notranslate"><span class="pre">mcfg:key</span></code>, <code class="docutils literal notranslate"><span class="pre">mcfg:environmentVariable</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:resource</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Virtualization</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:resourceName</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code></p></td>
+<td><p>the value of <code class="docutils literal notranslate"><span class="pre">fastrdf:hasResource</span></code> on the objects it virtualizes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:sql</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code> of an SQL database</p></td>
+<td><p>the query giving its rows, with columns named as the template’s parameters (an <code class="docutils literal notranslate"><span class="pre">id</span></code> column for the identifiers): SQL, or for <code class="docutils literal notranslate"><span class="pre">mcfg:KustoDatabase</span></code> a KQL tabular expression such as <code class="docutils literal notranslate"><span class="pre">Telemetry</span> <span class="pre">|</span> <span class="pre">project</span> <span class="pre">id=DeviceId,</span> <span class="pre">timestamp=Timestamp,</span> <span class="pre">value=Value</span></code> (<code class="docutils literal notranslate"><span class="pre">fastrdf.config.QUERY_LANGUAGES</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:templateDocument</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code></p></td>
+<td><p>the template, as a stOTTR document</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:template</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code></p></td>
+<td><p>the IRI of a template already in the model (instead of <code class="docutils literal notranslate"><span class="pre">mcfg:templateDocument</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:option</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code></p></td>
+<td><p>a setting of the resource (<code class="docutils literal notranslate"><span class="pre">mcfg:key</span></code>, <code class="docutils literal notranslate"><span class="pre">mcfg:value</span></code>), e.g. for CDF</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:property</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:Resource</span></code></p></td>
+<td><p>a static property of the objects it virtualizes (<code class="docutils literal notranslate"><span class="pre">mcfg:predicate</span></code>, <code class="docutils literal notranslate"><span class="pre">mcfg:object</span></code>), e.g. a unit; see below</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:predicate</span></code>, <code class="docutils literal notranslate"><span class="pre">mcfg:object</span></code></p></td>
+<td><p>properties</p></td>
+<td><p>IRIs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:key</span></code>, <code class="docutils literal notranslate"><span class="pre">mcfg:value</span></code></p></td>
+<td><p>parameters, options</p></td>
+<td><p>strings</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:environmentVariable</span></code></p></td>
+<td><p>secrets</p></td>
+<td><p>the name of the environment variable</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parameters-per-database">
+<h3>Parameters per database<a class="headerlink" href="#parameters-per-database" title="Link to this heading">¶</a></h3>
+<p>The parameters are the keyword arguments of the database’s constructor.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Database</p></th>
+<th class="head"><p>Parameters</p></th>
+<th class="head"><p>Secrets</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>General SQL</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (a SQLAlchemy URL without the password, e.g. <code class="docutils literal notranslate"><span class="pre">postgresql+psycopg://fastrdf&#64;db:5432/plant</span></code>); <code class="docutils literal notranslate"><span class="pre">mcfg:sqlDialect</span></code> is required</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">password</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>DuckDB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">database</span></code> (file), <code class="docutils literal notranslate"><span class="pre">timezone</span></code>, <code class="docutils literal notranslate"><span class="pre">sandbox</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code>: the resource SQL can not read other local files, attach databases or reach the network; recommended when users configure it), <code class="docutils literal notranslate"><span class="pre">allowed_directories</span></code>, <code class="docutils literal notranslate"><span class="pre">allowed_paths</span></code> (comma separated, still readable in the sandbox)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Snowflake</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">account</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code>, <code class="docutils literal notranslate"><span class="pre">warehouse</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">schema</span></code>, <code class="docutils literal notranslate"><span class="pre">role</span></code>, <code class="docutils literal notranslate"><span class="pre">authenticator</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">password</span></code>, <code class="docutils literal notranslate"><span class="pre">private_key_file_pwd</span></code>, <code class="docutils literal notranslate"><span class="pre">token</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>BigQuery</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">location</span></code> (credentials from the environment, e.g. <code class="docutils literal notranslate"><span class="pre">GOOGLE_APPLICATION_CREDENTIALS</span></code>)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>Databricks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">server_hostname</span></code>, <code class="docutils literal notranslate"><span class="pre">http_path</span></code>, <code class="docutils literal notranslate"><span class="pre">catalog</span></code>, <code class="docutils literal notranslate"><span class="pre">schema</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">access_token</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>TimescaleDB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (a libpq URL such as <code class="docutils literal notranslate"><span class="pre">postgresql://reader&#64;db:5432/plant</span></code>, without the password), or <code class="docutils literal notranslate"><span class="pre">host</span></code>, <code class="docutils literal notranslate"><span class="pre">port</span></code>, <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">user</span></code>; <code class="docutils literal notranslate"><span class="pre">sslmode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">password</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Fabric Lakehouse</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">workspace</span></code>, <code class="docutils literal notranslate"><span class="pre">lakehouse</span></code> (names or ids), <code class="docutils literal notranslate"><span class="pre">authentication</span></code> (<code class="docutils literal notranslate"><span class="pre">service_principal</span></code>, <code class="docutils literal notranslate"><span class="pre">credential_chain</span></code>, <code class="docutils literal notranslate"><span class="pre">azure_cli</span></code>, <code class="docutils literal notranslate"><span class="pre">managed_identity</span></code>), <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code>, <code class="docutils literal notranslate"><span class="pre">client_id</span></code>, <code class="docutils literal notranslate"><span class="pre">chain</span></code> (for <code class="docutils literal notranslate"><span class="pre">credential_chain</span></code>: <code class="docutils literal notranslate"><span class="pre">cli</span></code>, <code class="docutils literal notranslate"><span class="pre">managed_identity</span></code>, <code class="docutils literal notranslate"><span class="pre">env</span></code> or <code class="docutils literal notranslate"><span class="pre">workload_identity</span></code>), <code class="docutils literal notranslate"><span class="pre">tables</span></code> (comma separated, default all)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">client_secret</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fabric Warehouse</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">server</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;.datawarehouse.fabric.microsoft.com</span></code>), <code class="docutils literal notranslate"><span class="pre">database</span></code> (the warehouse or lakehouse), <code class="docutils literal notranslate"><span class="pre">authentication</span></code> (<code class="docutils literal notranslate"><span class="pre">service_principal</span></code>, <code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">interactive</span></code>, <code class="docutils literal notranslate"><span class="pre">azure_cli</span></code>), <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code>, <code class="docutils literal notranslate"><span class="pre">client_id</span></code>, <code class="docutils literal notranslate"><span class="pre">driver</span></code> (<code class="docutils literal notranslate"><span class="pre">mssql-python</span></code> or <code class="docutils literal notranslate"><span class="pre">pyodbc</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">client_secret</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Azure Data Explorer / Fabric Eventhouse</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cluster</span></code> (the query URI, e.g. <code class="docutils literal notranslate"><span class="pre">https://&lt;cluster&gt;.&lt;region&gt;.kusto.windows.net</span></code> or <code class="docutils literal notranslate"><span class="pre">https://&lt;id&gt;.&lt;region&gt;.kusto.fabric.microsoft.com</span></code>), <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">tenant_id</span></code>, <code class="docutils literal notranslate"><span class="pre">client_id</span></code>, <code class="docutils literal notranslate"><span class="pre">authentication</span></code> (<code class="docutils literal notranslate"><span class="pre">service_principal</span></code>, <code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">azure_cli</span></code>, <code class="docutils literal notranslate"><span class="pre">none</span></code>; by default a service principal when <code class="docutils literal notranslate"><span class="pre">client_id</span></code> and the secret are given, else the default Azure credentials)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">client_secret</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>InfluxDB 3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">host</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">http://influxdb:8181</span></code>), <code class="docutils literal notranslate"><span class="pre">database</span></code>, <code class="docutils literal notranslate"><span class="pre">org</span></code> (some InfluxDB Cloud versions)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">token</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>InfluxDB 2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">http://influxdb:8086</span></code>), <code class="docutils literal notranslate"><span class="pre">org</span></code>, <code class="docutils literal notranslate"><span class="pre">bucket</span></code> (InfluxDB 1.8: <code class="docutils literal notranslate"><span class="pre">database/retention_policy</span></code>), <code class="docutils literal notranslate"><span class="pre">measurement</span></code>, <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">field</span></code> (defaults for the resources, see below), <code class="docutils literal notranslate"><span class="pre">timeout</span></code> (milliseconds)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">token</span></code> (InfluxDB 1.8: <code class="docutils literal notranslate"><span class="pre">username:password</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>OPC UA</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">endpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>, <code class="docutils literal notranslate"><span class="pre">timestamp_parameter</span></code>, <code class="docutils literal notranslate"><span class="pre">value_parameter</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">password</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>CDF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">project</span></code>, <code class="docutils literal notranslate"><span class="pre">base_url</span></code> (the cluster, e.g. <code class="docutils literal notranslate"><span class="pre">https://westeurope-1.cognitedata.com</span></code>), <code class="docutils literal notranslate"><span class="pre">token_url</span></code>, <code class="docutils literal notranslate"><span class="pre">client_id</span></code>, <code class="docutils literal notranslate"><span class="pre">scopes</span></code>, <code class="docutils literal notranslate"><span class="pre">client_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">client_secret</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>OSIsoft PI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (the PI Web API, e.g. <code class="docutils literal notranslate"><span class="pre">https://pi/piwebapi</span></code>), <code class="docutils literal notranslate"><span class="pre">asset_server</span></code>, <code class="docutils literal notranslate"><span class="pre">asset_database</span></code>, <code class="docutils literal notranslate"><span class="pre">root_element</span></code>, <code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">verify_ssl</span></code>, <code class="docutils literal notranslate"><span class="pre">graph</span></code>, <code class="docutils literal notranslate"><span class="pre">base_iri</span></code>, <code class="docutils literal notranslate"><span class="pre">default_start_time</span></code>, <code class="docutils literal notranslate"><span class="pre">default_end_time</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code> (the arguments of <code class="docutils literal notranslate"><span class="pre">Model.map_osipi</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">password</span></code> or <code class="docutils literal notranslate"><span class="pre">token</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>PI Data Archive</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (the PI Web API), <code class="docutils literal notranslate"><span class="pre">data_server</span></code> (name or <code class="docutils literal notranslate"><span class="pre">\\server</span></code> path), <code class="docutils literal notranslate"><span class="pre">name_filter</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">FIC*</span></code>), <code class="docutils literal notranslate"><span class="pre">source_filter</span></code> (point source), <code class="docutils literal notranslate"><span class="pre">point_attributes</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">pointsource,</span> <span class="pre">location1</span></code>), <code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">verify_ssl</span></code>, <code class="docutils literal notranslate"><span class="pre">graph</span></code>, <code class="docutils literal notranslate"><span class="pre">base_iri</span></code>, <code class="docutils literal notranslate"><span class="pre">default_start_time</span></code>, <code class="docutils literal notranslate"><span class="pre">default_end_time</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code> (the arguments of <code class="docutils literal notranslate"><span class="pre">Model.map_pi_points</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">password</span></code> or <code class="docutils literal notranslate"><span class="pre">token</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>AspenTech IP.21</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (the Process Data REST API, e.g. <code class="docutils literal notranslate"><span class="pre">https://ip21/ProcessData/AtProcessDataREST.dll</span></code>), <code class="docutils literal notranslate"><span class="pre">data_source</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">IP21</span></code>), <code class="docutils literal notranslate"><span class="pre">tag_filter</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">FIC*</span></code>), <code class="docutils literal notranslate"><span class="pre">username</span></code>, <code class="docutils literal notranslate"><span class="pre">verify_ssl</span></code>, <code class="docutils literal notranslate"><span class="pre">graph</span></code>, <code class="docutils literal notranslate"><span class="pre">base_iri</span></code>, <code class="docutils literal notranslate"><span class="pre">default_start_time</span></code>, <code class="docutils literal notranslate"><span class="pre">default_end_time</span></code>, <code class="docutils literal notranslate"><span class="pre">read_metadata</span></code>, <code class="docutils literal notranslate"><span class="pre">max_tags</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code> (the arguments of <code class="docutils literal notranslate"><span class="pre">fastrdf.ip21.map_ip21</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">password</span></code> or <code class="docutils literal notranslate"><span class="pre">token</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Siemens Insights Hub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">host</span></code> (the region’s gateway, e.g. <code class="docutils literal notranslate"><span class="pre">gateway.eu1.mindsphere.io</span></code>), <code class="docutils literal notranslate"><span class="pre">tenant</span></code>, <code class="docutils literal notranslate"><span class="pre">client_id</span></code>, <code class="docutils literal notranslate"><span class="pre">token_url</span></code> (default <code class="docutils literal notranslate"><span class="pre">https://{tenant}.piam.{region}.{domain}/oauth/token</span></code>), <code class="docutils literal notranslate"><span class="pre">app_name</span></code>, <code class="docutils literal notranslate"><span class="pre">app_version</span></code>, <code class="docutils literal notranslate"><span class="pre">user_tenant</span></code> (app credentials, through the Technical Token Manager), <code class="docutils literal notranslate"><span class="pre">root_asset</span></code> (an asset id), <code class="docutils literal notranslate"><span class="pre">graph</span></code>, <code class="docutils literal notranslate"><span class="pre">base_iri</span></code>, <code class="docutils literal notranslate"><span class="pre">default_start_time</span></code>, <code class="docutils literal notranslate"><span class="pre">default_end_time</span></code> (ISO 8601 timestamps, or durations before now such as <code class="docutils literal notranslate"><span class="pre">P7D</span></code>), <code class="docutils literal notranslate"><span class="pre">aggregate_pushdown</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code> reads time bucketed aggregates from IoT Time Series Aggregates), <code class="docutils literal notranslate"><span class="pre">page_size</span></code>, <code class="docutils literal notranslate"><span class="pre">max_concurrency</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>, <code class="docutils literal notranslate"><span class="pre">verify_ssl</span></code> (the arguments of <code class="docutils literal notranslate"><span class="pre">Model.map_insights_hub</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">client_secret</span></code> or <code class="docutils literal notranslate"><span class="pre">token</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CDF resources take the options of cognite-sdk’s resource map: <code class="docutils literal notranslate"><span class="pre">id_type</span></code> (<code class="docutils literal notranslate"><span class="pre">external_id</span></code>, <code class="docutils literal notranslate"><span class="pre">id</span></code> or
+<code class="docutils literal notranslate"><span class="pre">instance_id</span></code>), and <code class="docutils literal notranslate"><span class="pre">timestamp</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code> (the template parameters of the datapoints’ timestamp
+and value).</p>
+<p>InfluxDB 2 resources are measurements: the options <code class="docutils literal notranslate"><span class="pre">measurement</span></code>, <code class="docutils literal notranslate"><span class="pre">id</span></code> (the column with the
+external ids of the time series: a tag, <code class="docutils literal notranslate"><span class="pre">_field</span></code> (the default) when each field is a time series,
+or <code class="docutils literal notranslate"><span class="pre">_measurement</span></code>) and <code class="docutils literal notranslate"><span class="pre">field</span></code> (only the values of this field). A resource without them takes
+the connection parameters of the same names. The templates have the parameters <code class="docutils literal notranslate"><span class="pre">id</span></code>,
+<code class="docutils literal notranslate"><span class="pre">timestamp</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code>; other parameters are read from the tags with the same names.</p>
+</section>
+<section id="static-properties-of-resources-e-g-units">
+<span id="static-properties-of-resources-eg-units"></span><h3>Static properties of resources (e.g. units)<a class="headerlink" href="#static-properties-of-resources-e-g-units" title="Link to this heading">¶</a></h3>
+<p>Facts that are the same for every row of a resource, such as the unit of a measurement, are not
+triples of its template: chrontext does not support constant triples in a virtualized template (a
+query for them finds nothing). They are resource properties instead
+(<code class="docutils literal notranslate"><span class="pre">VirtualizationResource.properties</span></code>, predicate IRI to object IRI). Applying the virtualization
+writes each as an ordinary triple, in the default graph, on every object with <code class="docutils literal notranslate"><span class="pre">fastrdf:hasResource</span></code> the
+resource name, replacing the values those objects had for the predicate:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">CIM</span> <span class="o">=</span> <span class="s2">"http://iec.ch/TC57/2013/CIM-schema-cim16#"</span>
+<span class="n">VirtualizationResource</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"readings"</span><span class="p">,</span> <span class="n">sql</span><span class="o">=...</span><span class="p">,</span> <span class="n">template</span><span class="o">=...</span><span class="p">,</span> <span class="n">properties</span><span class="o">=</span><span class="p">{</span>
+    <span class="n">CIM</span> <span class="o">+</span> <span class="s2">"Measurement.unitSymbol"</span><span class="p">:</span> <span class="n">CIM</span> <span class="o">+</span> <span class="s2">"UnitSymbol.W"</span><span class="p">,</span>
+    <span class="n">CIM</span> <span class="o">+</span> <span class="s2">"Measurement.unitMultiplier"</span><span class="p">:</span> <span class="n">CIM</span> <span class="o">+</span> <span class="s2">"UnitMultiplier.k"</span><span class="p">,</span>
+<span class="p">})</span>
+</pre></div>
+</div>
+<p>So <code class="docutils literal notranslate"><span class="pre">?m</span> <span class="pre">cim:Measurement.unitSymbol</span> <span class="pre">?u</span> <span class="pre">;</span> <span class="pre">cim:Analog.AnalogValues</span> <span class="pre">?p</span> <span class="pre">.</span> <span class="pre">?p</span> <span class="pre">cim:AnalogValue.value</span> <span class="pre">?v</span></code>
+joins the static unit with the virtualized values. The properties are on the objects, not on their
+data points (the data points exist only in query results); a QUDT unit (<code class="docutils literal notranslate"><span class="pre">qudt:unit</span></code>) is put on the
+object too. <code class="docutils literal notranslate"><span class="pre">apply_properties(m,</span> <span class="pre">config)</span></code> writes them without connecting to the database.</p>
+<p>In a virtualized template, name the data point with a variable that is not a parameter (<code class="docutils literal notranslate"><span class="pre">?point</span></code>),
+not a blank node (<code class="docutils literal notranslate"><span class="pre">_:point</span></code>): with a blank node chrontext binds none of the data point’s values.</p>
+</section>
+</section>
+<section id="indexing">
+<h2>Indexing<a class="headerlink" href="#indexing" title="Link to this heading">¶</a></h2>
+<div class="highlight-turtle notranslate"><div class="highlight"><pre><span></span><span class="nn">mcfg</span><span class="p">:</span><span class="nt">indexing</span> <span class="kt">a</span> <span class="nn">mcfg</span><span class="p">:</span><span class="nt">Indexing</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">fts</span> <span class="l">true</span> <span class="p">;</span>                    <span class="c"># full text search</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">geo</span> <span class="l">false</span> <span class="p">;</span>                   <span class="c"># GeoSPARQL (fastrdf EE)</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">objectIndexAll</span> <span class="l">false</span> <span class="p">;</span>        <span class="c"># object indexes for all suitable predicates</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">objectIndexPredicate</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="p">,</span> <span class="nv">&lt;http://example.org/serialNumber&gt;</span> <span class="p">.</span>  <span class="c"># or for these only</span>
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">IndexingOptions</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:fts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xsd:boolean</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fts</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:geo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xsd:boolean</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geo</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:objectIndexAll</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xsd:boolean</span></code>: index all suitable predicates by object (about twice the memory)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">object_sort_all</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:objectIndexPredicate</span></code></p></td>
+<td><p>a predicate IRI to index by object (any number)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">object_sort_some</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Subjects are always indexed. Object indexes make lookups by value fast (e.g. <code class="docutils literal notranslate"><span class="pre">?s</span> <span class="pre">ex:serialNumber</span> <span class="pre">&quot;123&quot;</span></code>).
+Without <code class="docutils literal notranslate"><span class="pre">mcfg:objectIndexAll</span></code> or <code class="docutils literal notranslate"><span class="pre">mcfg:objectIndexPredicate</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf:type</span></code> and <code class="docutils literal notranslate"><span class="pre">rdfs:label</span></code> have object
+indexes. <code class="docutils literal notranslate"><span class="pre">mcfg:objectIndexPredicate</span></code> replaces these defaults, so list them too to keep them.
+<code class="docutils literal notranslate"><span class="pre">apply_config</span></code> creates the configured indexes (<code class="docutils literal notranslate"><span class="pre">Model.create_index(IndexingConfig.options())</span></code>), also
+for the triples already in the model, which can take some time for a large model.</p>
+</section>
+<section id="common-questions">
+<h2>Common questions<a class="headerlink" href="#common-questions" title="Link to this heading">¶</a></h2>
+<p>A common question is a saved SPARQL query with a name and a description: a question people often
+ask the model (“Which substations are there, and at which voltages?”). It is a SHACL Advanced
+Features <a class="reference external" href="https://www.w3.org/TR/shacl-af/#SPARQLExecutable">SPARQL executable</a>, named and described
+with Dublin Core terms, and linked to the vocabulary of the data it is about.</p>
+<div class="highlight-turtle notranslate"><div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">mcfg:</span><span class="w"> </span><span class="nv">&lt;https://datatreehouse.github.io/fastrdf/config#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">sh:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/shacl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dcterms:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/terms/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+
+<span class="nv">&lt;urn:fastrdf:config:question:cim:lines-lengths&gt;</span> <span class="kt">a</span> <span class="nn">mcfg</span><span class="p">:</span><span class="nt">CommonQuestion</span> <span class="p">,</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">SPARQLSelectExecutable</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">title</span> <span class="s">"Lines and their lengths"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Lines and their lengths"</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">description</span> <span class="s">"The AC line segments with their length (km), voltage and impedance, longest first."</span> <span class="p">;</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">select</span> <span class="s">"""PREFIX cim16: &lt;http://iec.ch/TC57/2013/CIM-schema-cim16#&gt;</span>
+<span class="s">SELECT ?segment ?name ?length WHERE { ... }"""</span> <span class="p">;</span>
+    <span class="nn">mcfg</span><span class="p">:</span><span class="nt">appliesTo</span> <span class="nv">&lt;http://iec.ch/TC57/2013/CIM-schema-cim16#&gt;</span> <span class="p">;</span>   <span class="c"># optional: about CIM16 data</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">order</span> <span class="mi">1</span> <span class="p">.</span>                                                   <span class="c"># optional: listed by order, then name</span>
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>On</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:CommonQuestion</span></code></p></td>
+<td><p>class</p></td>
+<td><p>a common question; also typed with its SHACL-AF executable class</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sh:SPARQLSelectExecutable</span></code>, <code class="docutils literal notranslate"><span class="pre">sh:SPARQLConstructExecutable</span></code>, <code class="docutils literal notranslate"><span class="pre">sh:SPARQLAskExecutable</span></code></p></td>
+<td><p>class</p></td>
+<td><p>the query form, with the query in <code class="docutils literal notranslate"><span class="pre">sh:select</span></code>, <code class="docutils literal notranslate"><span class="pre">sh:construct</span></code> or <code class="docutils literal notranslate"><span class="pre">sh:ask</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:SPARQLDescribeExecutable</span></code></p></td>
+<td><p>class</p></td>
+<td><p>a DESCRIBE query (<code class="docutils literal notranslate"><span class="pre">rdfs:subClassOf</span> <span class="pre">sh:SPARQLExecutable</span></code>; SHACL-AF has none), the query in <code class="docutils literal notranslate"><span class="pre">mcfg:describe</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sh:select</span></code>, <code class="docutils literal notranslate"><span class="pre">sh:construct</span></code>, <code class="docutils literal notranslate"><span class="pre">sh:ask</span></code>, <code class="docutils literal notranslate"><span class="pre">mcfg:describe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:CommonQuestion</span></code></p></td>
+<td><p>the query, a string with its own <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code> declarations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dcterms:title</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:CommonQuestion</span></code></p></td>
+<td><p>the name (also written as <code class="docutils literal notranslate"><span class="pre">rdfs:label</span></code>, for tools that show labels)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dcterms:description</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:CommonQuestion</span></code></p></td>
+<td><p>what it answers (optional)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcfg:appliesTo</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:CommonQuestion</span></code></p></td>
+<td><p>the vocabulary (namespace IRI) of the data it is about; none for a question about any model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sh:order</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:CommonQuestion</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xsd:integer</span></code>: where it is listed, lowest first</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="prefixes">
+<h2>Prefixes<a class="headerlink" href="#prefixes" title="Link to this heading">¶</a></h2>
+<p>The prefixes of the model: short names for namespaces, used to write and show IRIs (<code class="docutils literal notranslate"><span class="pre">ex:Pump</span></code> for
+<code class="docutils literal notranslate"><span class="pre">http://example.org/Pump</span></code>). They are SHACL prefix declarations
+(<a class="reference external" href="https://www.w3.org/TR/shacl/#sparql-prefixes">SHACL 5.2.1</a>), declared with <code class="docutils literal notranslate"><span class="pre">sh:declare</span></code> by the
+<code class="docutils literal notranslate"><span class="pre">owl:Ontology</span></code> <code class="docutils literal notranslate"><span class="pre">mcfg:prefixes</span></code>:</p>
+<div class="highlight-turtle notranslate"><div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">mcfg:</span><span class="w"> </span><span class="nv">&lt;https://datatreehouse.github.io/fastrdf/config#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">sh:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/shacl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
+
+<span class="nn">mcfg</span><span class="p">:</span><span class="nt">prefixes</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Ontology</span> <span class="p">;</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">declare</span> <span class="nv">&lt;https://datatreehouse.github.io/fastrdf/config#prefixes/plant&gt;</span> <span class="p">.</span>
+
+<span class="nv">&lt;https://datatreehouse.github.io/fastrdf/config#prefixes/plant&gt;</span> <span class="kt">a</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">PrefixDeclaration</span> <span class="p">;</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">prefix</span> <span class="s">"plant"</span> <span class="p">;</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">namespace</span> <span class="s">"http://example.org/plant/"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">anyURI</span> <span class="p">.</span>
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>On</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sh:declare</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mcfg:prefixes</span></code></p></td>
+<td><p>a prefix declaration (any number)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sh:prefix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sh:PrefixDeclaration</span></code></p></td>
+<td><p>the name, e.g. <code class="docutils literal notranslate"><span class="pre">&quot;plant&quot;</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sh:namespace</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sh:PrefixDeclaration</span></code></p></td>
+<td><p>the namespace, an <code class="docutils literal notranslate"><span class="pre">xsd:anyURI</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A name has one namespace and a namespace one name. Since these are ordinary SHACL declarations,
+anything that reads <code class="docutils literal notranslate"><span class="pre">sh:declare</span></code>d prefixes finds them. <code class="docutils literal notranslate"><span class="pre">apply_config</span></code> makes them known to the model (<code class="docutils literal notranslate"><span class="pre">Model.add_prefixes</span></code>), so SPARQL,
+Datalog and OTTR given to the model can use them without <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code> declarations.</p>
+<section id="well-known-prefixes">
+<h3>Well-known prefixes<a class="headerlink" href="#well-known-prefixes" title="Link to this heading">¶</a></h3>
+<p>fastrdf has one table of default prefixes, in Rust (<code class="docutils literal notranslate"><span class="pre">representation::prefixes::WELL_KNOWN_PREFIXES</span></code>),
+read in Python with <code class="docutils literal notranslate"><span class="pre">fastrdf.well_known_prefixes()</span></code> (name to namespace). Every model knows them when
+parsing SPARQL, Datalog and OTTR and writes with them, and template generation and the RDF/XML
+writer name namespaces with them. They are not in the config graph. <code class="docutils literal notranslate"><span class="pre">cim</span></code> is always CIM100 (CGMES 3); CIM16 (CGMES 2.4.15) is
+<code class="docutils literal notranslate"><span class="pre">cim16</span></code>. Applications extend this table rather than keeping their own.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastrdf.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">PrefixConfig</span><span class="p">,</span> <span class="n">write_prefix</span><span class="p">,</span> <span class="n">read_prefixes</span><span class="p">,</span> <span class="n">remove_prefix</span>
+
+<span class="n">write_prefix</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">PrefixConfig</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"plant"</span><span class="p">,</span> <span class="n">namespace</span><span class="o">=</span><span class="s2">"http://example.org/plant/"</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">read_prefixes</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">namespace</span><span class="p">)</span>
+<span class="n">remove_prefix</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="s2">"plant"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="python">
+<h2>Python<a class="headerlink" href="#python" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastrdf.config</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CommonQuestion</span><span class="p">,</span> <span class="n">write_question</span><span class="p">,</span> <span class="n">read_questions</span><span class="p">,</span> <span class="n">remove_question</span><span class="p">,</span> <span class="n">question_iri</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">write_question</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">CommonQuestion</span><span class="p">(</span>
+    <span class="n">iri</span><span class="o">=</span><span class="n">question_iri</span><span class="p">(</span><span class="s2">"Labels"</span><span class="p">),</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Labels"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Everything with a label"</span><span class="p">,</span>
+    <span class="n">query</span><span class="o">=</span><span class="s2">"PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="se">\n</span><span class="s2">SELECT ?s ?label WHERE { ?s rdfs:label ?label }"</span><span class="p">,</span>
+<span class="p">))</span>
+<span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">read_questions</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">q</span><span class="o">.</span><span class="n">form</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">query</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>The configuration in general:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fastrdf.config</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CONFIG_GRAPH</span><span class="p">,</span> <span class="n">VirtualizationConfig</span><span class="p">,</span> <span class="n">VirtualizationResource</span><span class="p">,</span> <span class="n">IndexingConfig</span><span class="p">,</span>
+    <span class="n">write_virtualization</span><span class="p">,</span> <span class="n">remove_virtualization</span><span class="p">,</span> <span class="n">read_virtualizations</span><span class="p">,</span>
+    <span class="n">write_indexing</span><span class="p">,</span> <span class="n">read_indexing</span><span class="p">,</span> <span class="n">apply_virtualization</span><span class="p">,</span> <span class="n">apply_properties</span><span class="p">,</span> <span class="n">apply_config</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">write_virtualization</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">VirtualizationConfig</span><span class="p">(</span>
+    <span class="n">iri</span><span class="o">=</span><span class="s2">"urn:fastrdf:config:virtualization:plant"</span><span class="p">,</span>
+    <span class="n">database</span><span class="o">=</span><span class="s2">"opcua"</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s2">"endpoint"</span><span class="p">:</span> <span class="s2">"opc.tcp://plant:4840/"</span><span class="p">,</span> <span class="s2">"username"</span><span class="p">:</span> <span class="s2">"fastrdf"</span><span class="p">},</span>
+    <span class="n">secrets</span><span class="o">=</span><span class="p">{</span><span class="s2">"password"</span><span class="p">:</span> <span class="s2">"OPCUA_PASSWORD"</span><span class="p">},</span>
+    <span class="n">resources</span><span class="o">=</span><span class="p">[</span><span class="n">VirtualizationResource</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"history"</span><span class="p">,</span> <span class="n">template</span><span class="o">=</span><span class="n">HISTORY_TEMPLATE</span><span class="p">)],</span>
+<span class="p">))</span>
+<span class="n">write_indexing</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">IndexingConfig</span><span class="p">(</span><span class="n">fts</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">m</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"model.trig"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"trig"</span><span class="p">)</span>   <span class="c1"># the configuration is in the file too</span>
+
+<span class="n">m2</span> <span class="o">=</span> <span class="n">Model</span><span class="p">();</span> <span class="n">m2</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"model.trig"</span><span class="p">)</span>
+<span class="n">apply_config</span><span class="p">(</span><span class="n">m2</span><span class="p">)</span>                       <span class="c1"># connects (secrets from the environment) and virtualizes</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">apply_config(m,</span> <span class="pre">environ=...)</span></code> takes the secrets from another mapping than <code class="docutils literal notranslate"><span class="pre">os.environ</span></code>, and raises
+<code class="docutils literal notranslate"><span class="pre">KeyError</span></code> naming the variable when a secret is missing.</p>
+</section>
+<section id="fastrdf-studio">
+<h2>fastrdf Studio<a class="headerlink" href="#fastrdf-studio" title="Link to this heading">¶</a></h2>
+<p>Each project of fastrdf Studio is a fastrdf model of its own, and Studio keeps the project’s
+prefixes, the text queries of its SPARQL library (as common questions,
+<code class="docutils literal notranslate"><span class="pre">urn:fastrdf:config:question:studio:&lt;key&gt;</span></code>) and its Databricks connections (as disabled
+virtualizations, <code class="docutils literal notranslate"><span class="pre">urn:fastrdf:config:virtualization:studio:&lt;id&gt;</span></code>, with the token named by the
+environment variable the source was given in Studio) in the project’s config graph, through
+<code class="docutils literal notranslate"><span class="pre">fastrdf.config</span></code>. Its Settings page writes the indexes (<code class="docutils literal notranslate"><span class="pre">mcfg:Indexing</span></code>), and its Virtualization page writes virtualizations of any of the databases above to
+the same graph and applies them to the project’s model. See “A project is a fastrdf model, with the
+config graph” in <a class="reference external" href="https://github.com/DataTreehouse/fastrdf/blob/main/STUDIO.md">STUDIO.md</a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="vocab.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Vocabulary</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="usage.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">fastrdf API usage guide</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">Copyright &#169; Data Treehouse AS</div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">The config graph</a><ul>
+<li><a class="reference internal" href="#principles">Principles</a></li>
+<li><a class="reference internal" href="#virtualizations">Virtualizations</a><ul>
+<li><a class="reference internal" href="#classes">Classes</a></li>
+<li><a class="reference internal" href="#properties">Properties</a></li>
+<li><a class="reference internal" href="#parameters-per-database">Parameters per database</a></li>
+<li><a class="reference internal" href="#static-properties-of-resources-e-g-units">Static properties of resources (e.g. units)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#indexing">Indexing</a></li>
+<li><a class="reference internal" href="#common-questions">Common questions</a></li>
+<li><a class="reference internal" href="#prefixes">Prefixes</a><ul>
+<li><a class="reference internal" href="#well-known-prefixes">Well-known prefixes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#python">Python</a></li>
+<li><a class="reference internal" href="#fastrdf-studio">fastrdf Studio</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=cbe4e893"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>
