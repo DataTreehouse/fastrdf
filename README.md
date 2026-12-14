@@ -10,6 +10,7 @@
   <a href="https://pypi.org/project/fastrdf/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/fastrdf.svg"></a>
   <a href="LICENSE"><img alt="License: BUSL 1.1" src="https://img.shields.io/badge/license-BUSL%201.1-blue.svg"></a>
   <a href="https://datatreehouse.github.io/fastrdf/"><img alt="Documentation" src="https://img.shields.io/badge/docs-website-green.svg"></a>
+  <a href="#claude-code-skill"><img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-d97757.svg"></a>
 </p>
 
 fastrdf is a knowledge graph engine that runs inside your Python process. It turns DataFrames, CSV, JSON, XML and RDF files into a knowledge graph, which you can query with SPARQL and GeoSPARQL, enrich with Datalog rules and reasoning, validate with SHACL and write out in any standard RDF format. You don't need a server or a database: `pip install fastrdf`, create a `Model`, and query results come back as Polars DataFrames.
@@ -30,6 +31,13 @@ On x86_64 Linux, the `fastrdf` package needs a CPU with AVX2 (Intel since 2013, 
 
 ```shell
 pip install fastrdf-lts
+```
+
+Do you write code with Claude Code? Install the [fastrdf skill](#claude-code-skill) too, with two commands, and Claude knows the fastrdf API:
+
+```
+/plugin marketplace add DataTreehouse/fastrdf
+/plugin install fastrdf@fastrdf
 ```
 
 ## Quickstart
@@ -221,7 +229,7 @@ A `Model` can be shared between threads: queries and writes to file run concurre
 
 ## Claude Code skill
 
-The repository [DataTreehouse/fastrdf](https://github.com/DataTreehouse/fastrdf) is also a Claude Code plugin with one skill, [`using-fastrdf`](https://github.com/DataTreehouse/fastrdf/tree/main/skills/using-fastrdf). With it, Claude uses fastrdf where it would otherwise use rdflib, pyshacl, owlrl or SPARQLWrapper, and knows the fastrdf API: templates and `map` for DataFrames, SPARQL with DataFrame results, reasoning, SHACL validation, and how to translate rdflib code.
+The repository [DataTreehouse/fastrdf](https://github.com/DataTreehouse/fastrdf) is also a Claude Code plugin with one skill, [`using-fastrdf`](https://github.com/DataTreehouse/fastrdf/tree/main/skills/using-fastrdf). With it, Claude uses fastrdf where it would otherwise use rdflib, pyshacl, owlrl or SPARQLWrapper, and knows the fastrdf API: templates and `map` for DataFrames, SPARQL with DataFrame results, reading and writing RDF files, saving and loading a model, reasoning, SHACL validation, and how to translate rdflib code.
 
 Install it in Claude Code:
 
@@ -248,6 +256,7 @@ fastrdf is licensed under the Business Source License 1.1 (`BUSL-1.1`); see [LIC
 
 - [Documentation site](https://datatreehouse.github.io/fastrdf/): the guides and the API reference, searchable
 - [API usage guide with examples](https://datatreehouse.github.io/fastrdf/usage.html)
+- [Claude Code skill](https://datatreehouse.github.io/fastrdf/skill.html): what the skill covers and how to install it
 - [API reference](https://datatreehouse.github.io/fastrdf/api/fastrdf/index.html), generated from the type stubs and docstrings
 - [Migrating from maplib to fastrdf](https://datatreehouse.github.io/fastrdf/migration.html)
 - [Changelog](https://datatreehouse.github.io/fastrdf/changes.html)
