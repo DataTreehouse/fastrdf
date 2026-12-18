@@ -1,0 +1,147 @@
+fastrdf.studio_app
+==================
+
+.. py:module:: fastrdf.studio_app
+
+.. autoapi-nested-parse::
+
+   fastrdf Studio, the web workbench for knowledge graphs that the wheel ships: ``fastrdf.studio()``.
+
+   Studio models ontologies, concept and data catalogues, maps tables to triples, runs rules and SPARQL
+   and validates with SHACL, all in fastrdf. Everything it keeps (users, projects, the change log) is
+   triples in a fastrdf model saved with ``GraphSnapshots``; uploaded source files lie next to it.
+
+       python -m fastrdf.studio_app --data ./studio --port 8000
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.studio_app.StudioServer
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fastrdf.studio_app.explore
+   fastrdf.studio_app.studio
+
+
+Module Contents
+---------------
+
+.. py:class:: StudioServer(server, thread: threading.Thread, url: str, data: str, model_url: str, project_id: Optional[str] = None)
+
+   fastrdf Studio running in a background thread, returned by :func:`studio`.
+
+
+   .. py:method:: stop() -> None
+
+      Stops the server. What Studio has written is already saved.
+
+
+
+   .. py:method:: wait(timeout: Optional[float] = None) -> bool
+
+      Blocks until the server stops (or the timeout). True if it stopped.
+
+
+
+   .. py:attribute:: base_url
+
+
+   .. py:attribute:: data
+
+
+   .. py:attribute:: model_url
+
+
+   .. py:attribute:: project_id
+      :value: None
+
+
+
+   .. py:property:: running
+      :type: bool
+
+
+
+   .. py:attribute:: url
+
+
+.. py:function:: explore(model, host: str = 'localhost', port: int = 8000, bind: str = '127.0.0.1', label: Optional[str] = None, data: Optional[Union[str, pathlib.Path]] = None, page: str = 'explore') -> StudioServer
+
+   Opens fastrdf Studio on a model: ``Model.explore()`` (on its Explore page) and
+   ``Model.studio()`` (on its overview).
+
+   Studio runs in this process, without login, and gets a project that works on the model as it
+   is: the Explore page shows the graph as nodes and edges, to search and navigate, the SPARQL
+   library queries the model's default graph and named graphs, and what is made
+   in Studio (the ontology, concepts, saved queries, connections) is written to graphs of its own
+   in the model. The model stays yours: Studio does not save it, so save it (`m.save`) to keep what was
+   made. Exploring several models gives each a project in the same Studio.
+
+   >>> s = m.explore()
+   >>> s.url          # the model's Explore page in Studio, open it in a browser
+   >>> s.stop()
+
+   :param model: The model.
+   :param host: The host name in the address.
+   :param port: The port, when Studio is not running in this process already.
+   :param bind: The address to listen on, which must be this machine's own (127.0.0.1, localhost
+       or ::1): Studio has no login here. Use fastrdf.studio(auth=...) for a Studio that others reach.
+   :param label: The name of the project, by default "Model".
+   :param data: The folder for Studio's own data (who the local user is, uploaded files), by
+       default a temporary folder, so that nothing of it is kept.
+   :param page: The page of the project that ``url`` points to: ``"explore"``, ``"overview"`` or
+       another of Studio's pages.
+   :return: The running server, with ``url`` the page of the model's project.
+
+
+.. py:function:: studio(host: str = '127.0.0.1', port: int = 8000, data: Optional[Union[str, pathlib.Path]] = None, model_url: Optional[str] = None, block: bool = False, auth: Optional[str] = None, proxy_headers: bool = False) -> StudioServer
+
+   Runs fastrdf Studio and returns at once, with the server in a background thread.
+
+   >>> import fastrdf
+   >>> s = fastrdf.studio(data="./studio")
+   >>> s.url
+   'http://127.0.0.1:8000'
+   >>> s.stop()
+
+   On your own machine there are no accounts and nothing to log in to: Studio opens on your projects,
+   as one local user. A Studio that others reach needs ``auth``, which says who signs people in.
+   Studio never does that itself and keeps no passwords, only which projects each person may see:
+
+   * ``"iap"``: Google Cloud Identity-Aware Proxy in front of the service (Cloud Run). Needs
+     ``STUDIO_IAP_AUDIENCE`` in the environment.
+   * ``"azure"``: the built-in authentication of Azure Container Apps (Microsoft Entra ID, and GitHub
+     when it is enabled there).
+   * ``"github"``: GitHub accounts, with OAuth from Studio itself. Needs ``GITHUB_CLIENT_ID``,
+     ``GITHUB_CLIENT_SECRET`` and ``PUBLIC_URL``. Only the administrator and invited addresses get in.
+
+   A deployment also sets ``JWT_SECRET`` and ``ADMIN_EMAIL`` (and ``APP_ENV=production``), see
+   deploy/studio/README.md.
+
+   :param host: The address to listen on, ``"0.0.0.0"`` for all.
+   :param port: The port.
+   :param data: The folder Studio keeps its data in: the model (unless ``model_url`` is given),
+       uploaded source files and screenshots. Defaults to the environment variable
+       ``STUDIO_DATA_DIR``, else ``./fastrdf_studio_data``.
+   :param model_url: Where the fastrdf model with users, projects and the change log is kept, as
+       for ``GraphSnapshots``: a path or a ``gs://``, ``az://`` or ``s3://`` URL. Defaults to the
+       environment variable ``STUDIO_MODEL_URL``, else ``<data>/model``.
+   :param block: Serve until the process is interrupted instead of returning.
+   :param auth: Who signs people in: ``"none"``, ``"iap"``, ``"azure"`` or ``"github"``.
+       ``None`` takes the environment variable ``STUDIO_AUTH``, else ``"none"`` when ``host`` is
+       ``127.0.0.1``, ``localhost`` or ``::1``. For any other host it has to be given: without login,
+       everyone who can reach the server is the local user.
+   :param proxy_headers: Trust the ``X-Forwarded-*`` headers of a proxy in front of the server, for a
+       deployment behind the platform's HTTPS proxy (see deploy/studio).
+   :return: The running server.
+
+

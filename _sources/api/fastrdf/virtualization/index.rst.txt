@@ -1,0 +1,612 @@
+fastrdf.virtualization
+======================
+
+.. py:module:: fastrdf.virtualization
+
+.. autoapi-nested-parse::
+
+   Ready-made databases and SQL dialects for virtualizing data in SQL databases with VirtualizedDatabase,
+   and KustoDatabase for Azure Data Explorer and Microsoft Fabric Eventhouses, which are queried in KQL.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   fastrdf.virtualization.DIALECTS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.virtualization.BigQueryDatabase
+   fastrdf.virtualization.BigQueryDialect
+   fastrdf.virtualization.DatabricksDatabase
+   fastrdf.virtualization.DatabricksDialect
+   fastrdf.virtualization.DuckDBDatabase
+   fastrdf.virtualization.DuckDBDialect
+   fastrdf.virtualization.FabricDatabase
+   fastrdf.virtualization.FabricDialect
+   fastrdf.virtualization.FabricLakehouseDatabase
+   fastrdf.virtualization.FluxRequest
+   fastrdf.virtualization.InfluxDB2Database
+   fastrdf.virtualization.InfluxDBDatabase
+   fastrdf.virtualization.InfluxDBDialect
+   fastrdf.virtualization.KQLDialect
+   fastrdf.virtualization.KustoDatabase
+   fastrdf.virtualization.MSSQLDialect
+   fastrdf.virtualization.PostgresDialect
+   fastrdf.virtualization.SQLDatabase
+   fastrdf.virtualization.SQLDialect
+   fastrdf.virtualization.SnowflakeDatabase
+   fastrdf.virtualization.SnowflakeDialect
+   fastrdf.virtualization.TimescaleDatabase
+   fastrdf.virtualization.TimescaleDialect
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   fastrdf.virtualization.get_dialect
+   fastrdf.virtualization.translate_kql
+   fastrdf.virtualization.translate_sql
+
+
+Module Contents
+---------------
+
+.. py:class:: BigQueryDatabase(client: Any = None, sql_dialect: Union[str, SQLDialect] = 'bigquery', **client_kwargs: Any)
+
+   Bases: :py:obj:`SQLDatabase`
+
+
+   A BigQuery database, queried with google-cloud-bigquery. Generating the SQL needs sqlalchemy-bigquery.
+
+
+   .. py:attribute:: client
+      :type:  Any
+
+
+.. py:class:: BigQueryDialect
+
+   Bases: :py:obj:`SQLDialect`
+
+
+   The database specific parts of the translation from virtualized queries to SQL.
+   Subclass a dialect and override its methods to change the SQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+.. py:class:: DatabricksDatabase(connection: Any = None, sql_dialect: Union[str, SQLDialect] = 'databricks', **connect_kwargs: Any)
+
+   Bases: :py:obj:`SQLDatabase`
+
+
+   A Databricks SQL warehouse, queried with databricks-sql-connector. Generating the SQL needs databricks-sqlalchemy.
+
+
+   .. py:attribute:: connection
+      :type:  Any
+
+
+.. py:class:: DatabricksDialect
+
+   Bases: :py:obj:`SQLDialect`
+
+
+   The database specific parts of the translation from virtualized queries to SQL.
+   Subclass a dialect and override its methods to change the SQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+.. py:class:: DuckDBDatabase(connection: Any = None, database: str = ':memory:', timezone: Optional[str] = 'UTC', sql_dialect: Union[str, SQLDialect] = 'duckdb', sandbox: Union[bool, str, None] = None, allowed_directories: Union[str, List[str], None] = None, allowed_paths: Union[str, List[str], None] = None)
+
+   Bases: :py:obj:`SQLDatabase`
+
+
+   A DuckDB database.
+
+
+   .. py:attribute:: connection
+      :type:  Any
+
+
+   .. py:attribute:: sandbox
+      :type:  bool
+
+
+.. py:class:: DuckDBDialect
+
+   Bases: :py:obj:`PostgresDialect`
+
+
+   The database specific parts of the translation from virtualized queries to SQL.
+   Subclass a dialect and override its methods to change the SQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+.. py:class:: FabricDatabase(server: Optional[str] = None, database: Optional[str] = None, authentication: str = 'default', tenant_id: Optional[str] = None, client_id: Optional[str] = None, client_secret: Optional[str] = None, driver: str = 'mssql-python', odbc_driver: str = 'ODBC Driver 18 for SQL Server', timezone: Optional[str] = 'UTC', credential: Any = None, connection: Any = None, sql_dialect: Union[str, SQLDialect] = 'fabric')
+
+   Bases: :py:obj:`SQLDatabase`
+
+
+   A Microsoft Fabric Warehouse, or the SQL analytics endpoint of a Fabric Lakehouse, signed in to with
+   Microsoft Entra ID. Resource SQL is T-SQL. Needs azure-identity, and mssql-python or pyodbc.
+
+
+   .. py:method:: close() -> None
+
+
+   .. py:method:: connect() -> Any
+
+      Connect to the SQL endpoint, and return the DB-API connection.
+
+
+
+   .. py:method:: connection_string() -> str
+
+      The connection string, without credentials.
+
+
+
+   .. py:property:: connection
+      :type: Any
+
+
+
+   .. py:attribute:: database
+      :type:  Optional[str]
+
+
+   .. py:attribute:: driver
+      :type:  str
+
+
+   .. py:attribute:: server
+      :type:  Optional[str]
+
+
+   .. py:attribute:: timezone
+      :type:  Optional[str]
+
+
+.. py:class:: FabricDialect
+
+   Bases: :py:obj:`MSSQLDialect`
+
+
+   T-SQL for Microsoft Fabric Warehouses and Lakehouse SQL analytics endpoints ("fabric").
+
+
+.. py:class:: FabricLakehouseDatabase(workspace: Optional[str] = None, lakehouse: Optional[str] = None, authentication: Optional[str] = None, tenant_id: Optional[str] = None, client_id: Optional[str] = None, client_secret: Optional[str] = None, chain: str = 'cli', tables: Union[str, Sequence[str], None] = None, root: Optional[str] = None, endpoint: str = 'onelake.dfs.fabric.microsoft.com', azure_transport: Optional[str] = None, connection: Any = None, timezone: Optional[str] = 'UTC', sql_dialect: Union[str, SQLDialect] = 'duckdb')
+
+   Bases: :py:obj:`DuckDBDatabase`
+
+
+   The Delta tables of a Microsoft Fabric Lakehouse, read directly from OneLake with DuckDB's delta and azure
+   extensions, signed in to with Microsoft Entra ID. Each table is a view in the DuckDB connection, so resource SQL
+   is DuckDB SQL over the table names, e.g. "SELECT sensor_id AS id, ts AS timestamp, value FROM readings".
+   Tables of lakehouses with schemas are views in that schema ("dbo.readings"), and also have their plain name
+   when it is unique.
+
+
+   .. py:method:: add_tables(tables: Sequence[str]) -> None
+
+      Make views of the given tables.
+
+
+
+   .. py:method:: list_tables() -> Sequence[str]
+
+      The tables in the lakehouse ("name" or "schema/name"), found by listing the Tables folder.
+
+
+
+   .. py:method:: table_url(table: str) -> str
+
+      The URL (or path) of a table of the lakehouse, e.g. "readings" or "dbo/readings".
+
+
+
+   .. py:method:: workspace_url() -> str
+
+      The OneLake URL of the workspace.
+
+
+
+   .. py:attribute:: endpoint
+      :type:  str
+
+
+   .. py:attribute:: lakehouse
+      :type:  Optional[str]
+
+
+   .. py:attribute:: root
+      :type:  str
+
+
+   .. py:attribute:: table_urls
+      :type:  Dict[str, str]
+
+
+   .. py:attribute:: workspace
+      :type:  Optional[str]
+
+
+.. py:class:: FluxRequest
+
+   What InfluxDB2Database reads with Flux for a basic query: the times are [start_ns, stop_ns).
+
+
+   .. py:method:: flux() -> str
+
+      The Flux query.
+
+
+
+   .. py:attribute:: bucket
+      :type:  str
+
+
+   .. py:attribute:: extra_columns
+      :type:  List[str]
+
+
+   .. py:attribute:: field
+      :type:  Optional[str]
+
+
+   .. py:attribute:: id_column
+      :type:  str
+
+
+   .. py:attribute:: ids
+      :type:  List[str]
+
+
+   .. py:attribute:: measurement
+      :type:  str
+
+
+   .. py:attribute:: start_ns
+      :type:  int
+
+
+   .. py:attribute:: stop_ns
+      :type:  int
+
+
+.. py:class:: InfluxDB2Database(url: Optional[str] = None, token: Optional[str] = None, org: Optional[str] = None, bucket: Optional[str] = None, resources: Optional[Mapping[str, Mapping[str, str]]] = None, client: Any = None, timeout: int = 60000, timestamp_parameter: str = 'timestamp', value_parameter: str = 'value', **client_kwargs: Any)
+
+   InfluxDB 2, InfluxDB Cloud (TSM) or InfluxDB 1.8 (2.0 compatible API), queried with Flux through influxdb-client.
+   Use it without a resource_sql_map. Each resource is a measurement:
+   ``resources={"my_resource": {"measurement": "readings", "id": "sensor", "field": "value"}}``, where id is the
+   column with the external ids (a tag, "_field" (the default) or "_measurement") and field optionally restricts
+   the values to one field. The resource templates have the parameters id, timestamp and value; other parameters
+   are read from the tags with the same names. The time range of the filters and the ids are sent to InfluxDB,
+   everything else is evaluated by fastrdf.
+
+
+   .. py:method:: flux_request(basic: fastrdf.vq.VirtualizedQuery, filters: List[Any]) -> Optional[FluxRequest]
+
+      What to read for a basic query and the filters above it, or None when nothing can match.
+
+
+
+   .. py:method:: query(vq: fastrdf.vq.VirtualizedQuery) -> polars.DataFrame
+
+
+   .. py:attribute:: bucket
+      :type:  str
+
+
+   .. py:attribute:: client
+      :type:  Any
+
+
+   .. py:attribute:: pushdowns
+      :type:  List[str]
+
+
+   .. py:attribute:: resources
+      :type:  Dict[str, Dict[str, Optional[str]]]
+
+
+.. py:class:: InfluxDBDatabase(client: Any = None, host: Optional[str] = None, database: Optional[str] = None, token: Optional[str] = None, org: Optional[str] = None, sql_dialect: Union[str, SQLDialect] = 'influxdb', **client_kwargs: Any)
+
+   Bases: :py:obj:`SQLDatabase`
+
+
+   InfluxDB 3 (Core, Enterprise, Cloud Dedicated, Cloud Serverless, Clustered), queried with SQL over Arrow Flight
+   with influxdb3-python. The resource SQL selects from measurements, e.g.
+   ``SELECT sensor AS id, time AS timestamp, value FROM readings``. Timestamps without a time zone are returned as UTC.
+
+
+   .. py:attribute:: client
+      :type:  Any
+
+
+.. py:class:: InfluxDBDialect
+
+   Bases: :py:obj:`PostgresDialect`
+
+
+   InfluxDB 3 SQL (Apache DataFusion), by the names "influxdb", "influxdb3" and "datafusion".
+
+
+.. py:class:: KQLDialect(column_types: Optional[Callable[[str, str], Optional[Mapping[str, str]]]] = None)
+
+   The translation from virtualized queries to KQL. Subclass it to change the KQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+   .. py:method:: date_literal(value: Any) -> str
+
+
+   .. py:method:: datetime_literal(value: Any) -> str
+
+
+   .. py:method:: decimal_literal(value: Any) -> str
+
+
+   .. py:method:: real_literal(value: float) -> str
+
+
+   .. py:method:: string_literal(value: str) -> str
+
+
+   .. py:method:: timespan_literal(value: fastrdf.vq.XSDDuration) -> str
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: query_language
+      :type:  str
+
+
+.. py:class:: KustoDatabase(cluster: Optional[str] = None, database: Optional[str] = None, tenant_id: Optional[str] = None, client_id: Optional[str] = None, client_secret: Optional[str] = None, authentication: Optional[str] = None, client: Any = None, sql_dialect: Optional[KQLDialect] = None, max_ids_per_query: Optional[int] = 2000, max_concurrent_queries: int = 4)
+
+   An Azure Data Explorer (Kusto) database or a Microsoft Fabric Eventhouse KQL database, queried in KQL
+   with the azure-kusto-data package (and azure-identity for default credentials).
+
+   The resources in resource_sql_map are KQL tabular expressions with an id column of type string and a
+   column for each of the other template parameters, e.g.
+   "Telemetry | project id=DeviceId, timestamp=Timestamp, value=Value".
+
+
+   .. py:method:: column_types(resource: str, kql: str) -> Dict[str, str]
+
+      The Kusto types of the columns of a resource expression, from getschema.
+
+
+
+   .. py:method:: query(kql: str) -> polars.DataFrame
+
+      Run a KQL query and return the result as a polars DataFrame.
+
+
+
+   .. py:attribute:: client
+      :type:  Any
+
+
+   .. py:attribute:: cluster
+      :type:  Optional[str]
+
+
+   .. py:attribute:: database
+      :type:  str
+
+
+   .. py:attribute:: max_concurrent_queries
+      :type:  int
+
+
+   .. py:attribute:: max_ids_per_query
+      :type:  Optional[int]
+
+
+   .. py:attribute:: sql_dialect
+      :type:  KQLDialect
+
+
+.. py:class:: MSSQLDialect
+
+   Bases: :py:obj:`SQLDialect`
+
+
+   T-SQL for SQL Server 2022 and later, Azure SQL Database and Managed Instance ("mssql", "sqlserver", "tsql").
+
+
+.. py:class:: PostgresDialect
+
+   Bases: :py:obj:`SQLDialect`
+
+
+   The database specific parts of the translation from virtualized queries to SQL.
+   Subclass a dialect and override its methods to change the SQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+.. py:class:: SQLDatabase
+
+   A database that runs SQL and returns polars DataFrames.
+   Subclass it to virtualize another database: set sql_dialect and implement query.
+
+
+   .. py:method:: query(sql: str) -> polars.DataFrame
+
+      Run the SQL and return the result as a polars DataFrame.
+
+
+
+   .. py:attribute:: sql_dialect
+      :type:  Union[str, SQLDialect, None]
+
+
+.. py:class:: SQLDialect
+
+   The database specific parts of the translation from virtualized queries to SQL.
+   Subclass a dialect and override its methods to change the SQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+   .. py:method:: any_value(expression: Any) -> Any
+
+
+   .. py:method:: as_value(expression: Any) -> Any
+
+      An expression used as a selected value (BIND), e.g. a condition as a value where there are no booleans.
+
+
+
+   .. py:method:: avg_argument(expression: Any) -> Any
+
+
+   .. py:method:: ceil(expression: Any) -> Any
+
+
+   .. py:method:: compile(statement: Any) -> str
+
+
+   .. py:method:: contains(haystack: Any, needle: Any) -> Any
+
+
+   .. py:method:: date_bin(stride: fastrdf.vq.XSDDuration, timestamp: Any, origin: Any) -> Any
+
+
+   .. py:method:: date_literal(value: Any) -> Any
+
+
+   .. py:method:: date_part(part: str, timestamp: Any) -> Any
+
+
+   .. py:method:: duration_literal(value: fastrdf.vq.XSDDuration) -> Any
+
+
+   .. py:method:: ends_with(s: Any, suffix: Any) -> Any
+
+
+   .. py:method:: epoch_seconds(timestamp: Any) -> Any
+
+
+   .. py:method:: floor_to_seconds_interval(timestamp: Any, seconds: Any) -> Any
+
+
+   .. py:method:: from_epoch_seconds(seconds: Any) -> Any
+
+
+   .. py:method:: id_grouping_table(rows: Sequence[Tuple[str, int]], grouping_column_name: str, name: str) -> Any
+
+
+   .. py:method:: round(expression: Any) -> Any
+
+
+   .. py:method:: sqlalchemy_dialect() -> Any
+
+      The SQLAlchemy dialect used to compile queries.
+
+
+
+   .. py:method:: starts_with(s: Any, prefix: Any) -> Any
+
+
+   .. py:method:: string_agg(expression: Any, separator: str) -> Any
+
+
+   .. py:method:: string_literal(value: str) -> Any
+
+
+   .. py:method:: timestamp_literal(value: Any) -> Any
+
+
+   .. py:attribute:: limit_for_offset_only
+      :type:  Optional[int]
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: offset_requires_order_by
+      :type:  bool
+
+
+.. py:class:: SnowflakeDatabase(connection: Any = None, sql_dialect: Union[str, SQLDialect] = 'snowflake', **connect_kwargs: Any)
+
+   Bases: :py:obj:`SQLDatabase`
+
+
+   A Snowflake database, queried with snowflake-connector-python. Generating the SQL needs snowflake-sqlalchemy.
+
+
+   .. py:attribute:: connection
+      :type:  Any
+
+
+.. py:class:: SnowflakeDialect
+
+   Bases: :py:obj:`SQLDialect`
+
+
+   The database specific parts of the translation from virtualized queries to SQL.
+   Subclass a dialect and override its methods to change the SQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+.. py:class:: TimescaleDatabase(url: Optional[str] = None, host: Optional[str] = None, port: Union[int, str, None] = None, database: Optional[str] = None, user: Optional[str] = None, password: Optional[str] = None, sslmode: Optional[str] = None, connection: Any = None, timezone: Optional[str] = 'UTC', sql_dialect: Union[str, SQLDialect] = 'timescale', **connect_kwargs: Any)
+
+   Bases: :py:obj:`SQLDatabase`
+
+
+   A TimescaleDB (PostgreSQL) database, queried with psycopg (version 3).
+   Time buckets are computed with TimescaleDB's time_bucket.
+
+
+   .. py:method:: close() -> None
+
+      Close the connection.
+
+
+
+   .. py:attribute:: connection
+      :type:  Any
+
+
+.. py:class:: TimescaleDialect
+
+   Bases: :py:obj:`PostgresDialect`
+
+
+   The database specific parts of the translation from virtualized queries to SQL.
+   Subclass a dialect and override its methods to change the SQL that is generated,
+   then pass an instance as sql_dialect.
+
+
+.. py:function:: get_dialect(dialect: Union[str, SQLDialect, Type[SQLDialect]]) -> SQLDialect
+
+   Look up a dialect by name, or return the SQLDialect given.
+
+
+.. py:function:: translate_kql(vq: fastrdf.vq.VirtualizedQuery, dialect: Union[str, KQLDialect, None], resource_kql_map: Mapping[str, str]) -> str
+
+   Translate a virtualized query to KQL.
+
+
+.. py:function:: translate_sql(vq: fastrdf.vq.VirtualizedQuery, dialect: Union[str, SQLDialect], resource_sql_map: Mapping[str, Any]) -> str
+
+   Translate a virtualized query to SQL in the given dialect.
+
+
+.. py:data:: DIALECTS
+   :type:  Dict[str, Type[SQLDialect]]
+

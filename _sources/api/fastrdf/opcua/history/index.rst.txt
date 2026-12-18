@@ -1,0 +1,76 @@
+fastrdf.opcua.history
+=====================
+
+.. py:module:: fastrdf.opcua.history
+
+.. autoapi-nested-parse::
+
+   A virtualized database reading raw time series values from an OPC UA server with History Access.
+
+   Requires the asyncua package (pip install asyncua).
+
+   Usage::
+
+       from fastrdf import Model, VirtualizedDatabase
+       from fastrdf.opcua import OPCUAHistoryDatabase
+
+       vdb = VirtualizedDatabase(database=OPCUAHistoryDatabase("opc.tcp://localhost:4840/"))
+       m = Model()
+       m.add_virtualization(virtualized_database=vdb, resources=resources)
+
+   The external ids of the time series are OPC UA node ids, e.g. "ns=2;s=ts1".
+   The resource templates must have the parameters id, timestamp and value.
+   Conditions on the timestamp narrow the time range that is read from the server.
+   All other conditions, and all aggregations, are evaluated by fastrdf afterwards.
+
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.opcua.history.OPCUAHistoryDatabase
+
+
+Module Contents
+---------------
+
+.. py:class:: OPCUAHistoryDatabase(endpoint: str, username: Optional[str] = None, password: Optional[str] = None, timeout: float = 30.0, timestamp_parameter: str = 'timestamp', value_parameter: str = 'value')
+
+   .. py:method:: query(vq: fastrdf.vq.VirtualizedQuery) -> polars.DataFrame
+
+
+   .. py:attribute:: endpoint
+
+
+   .. py:attribute:: password
+      :value: None
+
+
+
+   .. py:attribute:: pushdowns
+      :value: ['value_conditions']
+
+
+
+   .. py:attribute:: timeout
+      :value: 30.0
+
+
+
+   .. py:attribute:: timestamp_parameter
+      :value: 'timestamp'
+
+
+
+   .. py:attribute:: username
+      :value: None
+
+
+
+   .. py:attribute:: value_parameter
+      :value: 'value'
+
+
+
