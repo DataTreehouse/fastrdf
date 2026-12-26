@@ -1,0 +1,889 @@
+fastrdf.vq
+==========
+
+.. py:module:: fastrdf.vq
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   fastrdf.vq.AggregateExpression
+   fastrdf.vq.Expression
+   fastrdf.vq.IRI
+   fastrdf.vq.Literal
+   fastrdf.vq.OrderExpression
+   fastrdf.vq.PyExpression__Add
+   fastrdf.vq.PyExpression__And
+   fastrdf.vq.PyExpression__Bound
+   fastrdf.vq.PyExpression__Coalesce
+   fastrdf.vq.PyExpression__Divide
+   fastrdf.vq.PyExpression__Equal
+   fastrdf.vq.PyExpression__FunctionCall
+   fastrdf.vq.PyExpression__Greater
+   fastrdf.vq.PyExpression__GreaterOrEqual
+   fastrdf.vq.PyExpression__IRI
+   fastrdf.vq.PyExpression__If
+   fastrdf.vq.PyExpression__In
+   fastrdf.vq.PyExpression__Less
+   fastrdf.vq.PyExpression__LessOrEqual
+   fastrdf.vq.PyExpression__Literal
+   fastrdf.vq.PyExpression__Multiply
+   fastrdf.vq.PyExpression__Not
+   fastrdf.vq.PyExpression__Or
+   fastrdf.vq.PyExpression__Subtract
+   fastrdf.vq.PyExpression__UnaryMinus
+   fastrdf.vq.PyExpression__UnaryPlus
+   fastrdf.vq.PyExpression__Variable
+   fastrdf.vq.PyVirtualizedQuery__Basic
+   fastrdf.vq.PyVirtualizedQuery__ExpressionAs
+   fastrdf.vq.PyVirtualizedQuery__Filtered
+   fastrdf.vq.PyVirtualizedQuery__Grouped
+   fastrdf.vq.PyVirtualizedQuery__InnerJoin
+   fastrdf.vq.PyVirtualizedQuery__Ordered
+   fastrdf.vq.PyVirtualizedQuery__Sliced
+   fastrdf.vq.Variable
+   fastrdf.vq.VirtualizedQuery
+   fastrdf.vq.XSDDuration
+
+
+Package Contents
+----------------
+
+.. py:class:: AggregateExpression
+
+   An aggregate (e.g. sum, count, group_concat) in a Grouped virtualized query.
+
+
+   .. py:attribute:: distinct
+      :type:  bool
+
+
+   .. py:attribute:: expression
+      :type:  Optional[Expression]
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+   .. py:attribute:: separator
+      :type:  Optional[str]
+
+
+.. py:class:: Expression
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:method:: expression_type() -> Literal['Greater', 'Less', 'GreaterOrEqual', 'LessOrEqual', 'Equal', 'And', 'Or', 'Not', 'UnaryMinus', 'UnaryPlus', 'Bound', 'If', 'Variable', 'IRI', 'Literal', 'FunctionCall', 'Divide', 'Add', 'Subtract', 'Multiply', 'In', 'Coalesce']
+
+      The name of the expression variant (workaround for pyo3 issue with matching on enums).
+
+
+
+   .. py:attribute:: Add
+      :type:  Type[PyExpression__Add]
+
+
+   .. py:attribute:: And
+      :type:  Type[PyExpression__And]
+
+
+   .. py:attribute:: Bound
+      :type:  Type[PyExpression__Bound]
+
+
+   .. py:attribute:: Coalesce
+      :type:  Type[PyExpression__Coalesce]
+
+
+   .. py:attribute:: Divide
+      :type:  Type[PyExpression__Divide]
+
+
+   .. py:attribute:: Equal
+      :type:  Type[PyExpression__Equal]
+
+
+   .. py:attribute:: FunctionCall
+      :type:  Type[PyExpression__FunctionCall]
+
+
+   .. py:attribute:: Greater
+      :type:  Type[PyExpression__Greater]
+
+
+   .. py:attribute:: GreaterOrEqual
+      :type:  Type[PyExpression__GreaterOrEqual]
+
+
+   .. py:attribute:: IRI
+      :type:  Type[PyExpression__IRI]
+
+
+   .. py:attribute:: If
+      :type:  Type[PyExpression__If]
+
+
+   .. py:attribute:: In
+      :type:  Type[PyExpression__In]
+
+
+   .. py:attribute:: Less
+      :type:  Type[PyExpression__Less]
+
+
+   .. py:attribute:: LessOrEqual
+      :type:  Type[PyExpression__LessOrEqual]
+
+
+   .. py:attribute:: Literal
+      :type:  Type[PyExpression__Literal]
+
+
+   .. py:attribute:: Multiply
+      :type:  Type[PyExpression__Multiply]
+
+
+   .. py:attribute:: Not
+      :type:  Type[PyExpression__Not]
+
+
+   .. py:attribute:: Or
+      :type:  Type[PyExpression__Or]
+
+
+   .. py:attribute:: Subtract
+      :type:  Type[PyExpression__Subtract]
+
+
+   .. py:attribute:: UnaryMinus
+      :type:  Type[PyExpression__UnaryMinus]
+
+
+   .. py:attribute:: UnaryPlus
+      :type:  Type[PyExpression__UnaryPlus]
+
+
+   .. py:attribute:: Variable
+      :type:  Type[PyExpression__Variable]
+
+
+   .. py:attribute:: arguments
+      :type:  Optional[List[Expression]]
+
+
+   .. py:attribute:: expression
+      :type:  Optional[Expression]
+
+
+   .. py:attribute:: expressions
+      :type:  Optional[List[Expression]]
+
+
+   .. py:attribute:: function
+      :type:  Optional[str]
+
+
+   .. py:attribute:: iri
+      :type:  Optional[Expression.IRI]
+
+
+   .. py:attribute:: left
+      :type:  Optional[Expression]
+
+
+   .. py:attribute:: literal
+      :type:  Optional[Expression.Literal]
+
+
+   .. py:attribute:: middle
+      :type:  Optional[Expression]
+
+
+   .. py:attribute:: right
+      :type:  Optional[Expression]
+
+
+   .. py:attribute:: variable
+      :type:  Optional[Expression.Variable]
+
+
+.. py:class:: IRI(iri: str)
+
+   .. py:attribute:: iri
+      :type:  str
+
+      An IRI.
+
+
+
+.. py:class:: Literal(value: str, data_type: Optional[IRI] = None, language: Optional[str] = None)
+
+   An RDF literal.
+
+
+   .. py:method:: to_native() -> Union[int, float, bool, str, datetime.datetime, datetime.date]
+
+      :return:
+
+
+
+   .. py:attribute:: datatype
+      :type:  IRI
+
+      The datatype IRI (xsd:string for plain literals, rdf:langString for language-tagged literals).
+
+
+
+   .. py:attribute:: language
+      :type:  Optional[str]
+
+
+   .. py:attribute:: value
+      :type:  str
+
+
+.. py:class:: OrderExpression
+
+   An expression with a sort direction, used in Ordered virtualized queries.
+
+
+   .. py:attribute:: ascending
+      :type:  bool
+
+
+   .. py:attribute:: expression
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Add
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__And
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Bound
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: variable
+      :type:  fastrdf.Variable
+
+
+.. py:class:: PyExpression__Coalesce
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: expressions
+      :type:  List[Expression]
+
+
+.. py:class:: PyExpression__Divide
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Equal
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__FunctionCall
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: arguments
+      :type:  List[Expression]
+
+
+   .. py:attribute:: function
+      :type:  str
+
+
+.. py:class:: PyExpression__Greater
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__GreaterOrEqual
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__IRI
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: iri
+      :type:  fastrdf.IRI
+
+
+.. py:class:: PyExpression__If
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: middle
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__In
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: expression
+      :type:  Expression
+
+
+   .. py:attribute:: expressions
+      :type:  List[Expression]
+
+
+.. py:class:: PyExpression__Less
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__LessOrEqual
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Literal
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: literal
+      :type:  fastrdf.Literal
+
+
+.. py:class:: PyExpression__Multiply
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Not
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: expression
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Or
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Subtract
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: left
+      :type:  Expression
+
+
+   .. py:attribute:: right
+      :type:  Expression
+
+
+.. py:class:: PyExpression__UnaryMinus
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: expression
+      :type:  Expression
+
+
+.. py:class:: PyExpression__UnaryPlus
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: expression
+      :type:  Expression
+
+
+.. py:class:: PyExpression__Variable
+
+   Bases: :py:obj:`Expression`
+
+
+   A SPARQL expression in a virtualized query. Each variant is a subclass, e.g. Expression.And.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:attribute:: variable
+      :type:  fastrdf.Variable
+
+
+.. py:class:: PyVirtualizedQuery__Basic
+
+   Bases: :py:obj:`VirtualizedQuery`
+
+
+   Basic Virtualized Query
+
+
+   .. py:attribute:: column_mapping
+      :type:  Dict[str, str]
+
+
+   .. py:attribute:: grouping_column_name
+      :type:  Optional[str]
+
+
+   .. py:attribute:: id_grouping_tuples
+      :type:  Optional[List[Tuple[str, int]]]
+
+
+   .. py:attribute:: identifier_name
+      :type:  str
+
+
+   .. py:attribute:: ids
+      :type:  List[str]
+
+
+   .. py:attribute:: resource
+      :type:  str
+
+
+.. py:class:: PyVirtualizedQuery__ExpressionAs
+
+   Bases: :py:obj:`VirtualizedQuery`
+
+
+   ExpressionAs Virtualized Query
+
+
+   .. py:attribute:: expression
+      :type:  Expression
+
+
+   .. py:attribute:: query
+      :type:  VirtualizedQuery
+
+
+   .. py:attribute:: variable
+      :type:  fastrdf.Variable
+
+
+.. py:class:: PyVirtualizedQuery__Filtered
+
+   Bases: :py:obj:`VirtualizedQuery`
+
+
+   Filtered Virtualized Query
+
+
+   .. py:attribute:: filter
+      :type:  Expression
+
+
+   .. py:attribute:: query
+      :type:  VirtualizedQuery
+
+
+.. py:class:: PyVirtualizedQuery__Grouped
+
+   Bases: :py:obj:`VirtualizedQuery`
+
+
+   Grouped Virtualized Query
+
+
+   .. py:attribute:: aggregations
+      :type:  List[Tuple[fastrdf.Variable, AggregateExpression]]
+
+
+   .. py:attribute:: by
+      :type:  List[fastrdf.Variable]
+
+
+   .. py:attribute:: query
+      :type:  VirtualizedQuery
+
+
+.. py:class:: PyVirtualizedQuery__InnerJoin
+
+   Bases: :py:obj:`VirtualizedQuery`
+
+
+   Inner join of Virtualized Queries
+
+
+   .. py:attribute:: queries
+      :type:  List[VirtualizedQuery]
+
+
+.. py:class:: PyVirtualizedQuery__Ordered
+
+   Bases: :py:obj:`VirtualizedQuery`
+
+
+   Ordered Virtualized Query
+
+
+   .. py:attribute:: ordering
+      :type:  List[OrderExpression]
+
+
+   .. py:attribute:: query
+      :type:  VirtualizedQuery
+
+
+.. py:class:: PyVirtualizedQuery__Sliced
+
+   Bases: :py:obj:`VirtualizedQuery`
+
+
+   Sliced (offset/limit) Virtualized Query
+
+
+   .. py:attribute:: limit
+      :type:  Optional[int]
+
+
+   .. py:attribute:: offset
+      :type:  int
+
+
+   .. py:attribute:: query
+      :type:  VirtualizedQuery
+
+
+.. py:class:: Variable(name: str)
+
+   A variable in a template.
+
+
+   .. py:attribute:: name
+      :type:  str
+
+
+.. py:class:: VirtualizedQuery
+
+   A query to be executed by a virtualized database. Each variant is a subclass, e.g. VirtualizedQuery.Basic.
+   Fields that do not apply to the variant are None.
+
+
+   .. py:method:: type_name() -> Literal['Basic', 'Filtered', 'Grouped', 'ExpressionAs', 'InnerJoin', 'Ordered', 'Sliced']
+
+      The name of the query variant.
+
+
+
+   .. py:attribute:: Basic
+      :type:  Type[PyVirtualizedQuery__Basic]
+
+
+   .. py:attribute:: ExpressionAs
+      :type:  Type[PyVirtualizedQuery__ExpressionAs]
+
+
+   .. py:attribute:: Filtered
+      :type:  Type[PyVirtualizedQuery__Filtered]
+
+
+   .. py:attribute:: Grouped
+      :type:  Type[PyVirtualizedQuery__Grouped]
+
+
+   .. py:attribute:: InnerJoin
+      :type:  Type[PyVirtualizedQuery__InnerJoin]
+
+
+   .. py:attribute:: Ordered
+      :type:  Type[PyVirtualizedQuery__Ordered]
+
+
+   .. py:attribute:: Sliced
+      :type:  Type[PyVirtualizedQuery__Sliced]
+
+
+   .. py:attribute:: aggregations
+      :type:  Optional[List[Tuple[fastrdf.Variable, AggregateExpression]]]
+
+
+   .. py:attribute:: by
+      :type:  Optional[List[fastrdf.Variable]]
+
+
+   .. py:attribute:: column_mapping
+      :type:  Optional[Dict[str, str]]
+
+
+   .. py:attribute:: expression
+      :type:  Optional[Expression]
+
+
+   .. py:attribute:: filter
+      :type:  Optional[Expression]
+
+
+   .. py:attribute:: grouping_column_name
+      :type:  Optional[str]
+
+
+   .. py:attribute:: id_grouping_tuples
+      :type:  Optional[List[Tuple[str, int]]]
+
+
+   .. py:attribute:: identifier_name
+      :type:  Optional[str]
+
+
+   .. py:attribute:: ids
+      :type:  Optional[List[str]]
+
+
+   .. py:attribute:: limit
+      :type:  Optional[int]
+
+
+   .. py:attribute:: offset
+      :type:  Optional[int]
+
+
+   .. py:attribute:: ordering
+      :type:  Optional[List[OrderExpression]]
+
+
+   .. py:attribute:: queries
+      :type:  Optional[List[VirtualizedQuery]]
+
+
+   .. py:attribute:: query
+      :type:  Optional[VirtualizedQuery]
+
+
+   .. py:attribute:: resource
+      :type:  Optional[str]
+
+
+   .. py:attribute:: variable
+      :type:  Optional[fastrdf.Variable]
+
+
+.. py:class:: XSDDuration
+
+   An xsd:duration value.
+
+
+   .. py:attribute:: days
+      :type:  int
+
+
+   .. py:attribute:: hours
+      :type:  int
+
+
+   .. py:attribute:: minutes
+      :type:  int
+
+
+   .. py:attribute:: months
+      :type:  int
+
+
+   .. py:attribute:: seconds
+      :type:  Tuple[int, int]
+
+      Whole seconds and the fraction in nanoseconds, both with the sign of the duration.
+
+
+
+   .. py:attribute:: years
+      :type:  int
+
+
