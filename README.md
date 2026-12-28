@@ -33,12 +33,7 @@ On x86_64 Linux, the `fastrdf` package needs a CPU with AVX2 (Intel since 2013, 
 pip install fastrdf-lts
 ```
 
-Do you write code with Claude Code? Install the [fastrdf skill](#claude-code-skill) too, with two commands, and Claude knows the fastrdf API:
-
-```
-/plugin marketplace add DataTreehouse/fastrdf
-/plugin install fastrdf@fastrdf
-```
+Do you write code with Claude Code? See the [fastrdf skill](#claude-code-skill).
 
 ## Quickstart
 
@@ -71,7 +66,7 @@ ORDER BY ?pump
 print(df)
 
 # Save the graph
-m.write("plant.ttl", format="turtle")
+m.write("plant.ttl")
 ```
 
 ```text
@@ -149,14 +144,14 @@ For worked examples of every method, see **[API_USAGE.md](https://datatreehouse.
 
 | Method | What it does |
 |---|---|
-| [`m.read(source, format=None, graph=None)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Reads Turtle, N-Triples, N-Quads, TriG, RDF/XML, JSON-LD, HDT, Jelly or CIM/XML from a path, an object storage URL, bytes or a file-like object. N-Triples, N-Quads, RDF/XML and CIM/XML are parsed in parallel by default, Turtle with `parallel=True`. |
+| [`m.read(source, format=None, graph=None)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Reads Turtle, N-Triples, N-Quads, TriG, RDF/XML, JSON-LD, HDT, Jelly or CIM/XML from a path, an object storage URL, bytes or a file-like object. |
 | [`m.reads(string, format)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Reads triples from a string. |
 | [`m.write(target, format, graph=None)`](https://datatreehouse.github.io/fastrdf/usage.html#formats) | Writes Turtle (pretty-printed), N-Triples, N-Quads, TriG, RDF/XML, JSON-LD, HDT or Jelly to a path, an object storage URL or a binary file-like object. For dataset formats, `graph` can be a list of graphs. |
 | [`m.writes(format)`](https://datatreehouse.github.io/fastrdf/usage.html#bytes-and-file-like-objects), [`m.write_bytes(format)`](https://datatreehouse.github.io/fastrdf/usage.html#bytes-and-file-like-objects) | Write to a string, or to bytes (any format, including HDT). |
 | [`m.canonicalize()`](https://datatreehouse.github.io/fastrdf/usage.html#canonical-form-canonicalize) | Canonical N-Quads, blank node labels and hash with RDFC-1.0. |
 | [`m.write_cim_xml(path, profile_graph)`](https://datatreehouse.github.io/fastrdf/usage.html#cimxml) | Writes IEC 61970-552 / CGMES-compliant CIM/XML, driven by the profile ontologies. |
 | [`m.cim`](https://datatreehouse.github.io/fastrdf/usage.html#cutting-a-part-of-a-cim-grid) | The CIM grid tools bound to the model: cutting out part of a grid (`m.cim.cut_to_graph`), serves relations, and [time series of measurements and meter readings, and events such as earth faults and meter events](https://datatreehouse.github.io/fastrdf/usage.html#cim-time-series-mcim), virtualized from a database. |
-| [`m.save(path)`](https://datatreehouse.github.io/fastrdf/usage.html#save-and-load), [`Model.load(path)`](https://datatreehouse.github.io/fastrdf/usage.html#save-and-load) | Save and load a whole model in fastrdf's own Parquet-based format, by default as one `.fastrdf` file, which is much faster to reload than RDF text. A folder (`single_file=False`) is used where it is by `Model.load(path, storage="disk")`, without copying or loading it. |
+| [`m.save(path)`](https://datatreehouse.github.io/fastrdf/usage.html#save-and-load), [`Model.load(path)`](https://datatreehouse.github.io/fastrdf/usage.html#save-and-load) | Save and load a whole model in fastrdf's own format, much faster than RDF text. |
 
 **[Object storage](https://datatreehouse.github.io/fastrdf/usage.html#object-storage).** `read`, `read_template`, `write`, `write_cim_xml`, `save` and `load` also take `s3://`, `gs://`, `az://`/`abfss://`, `https://` and `file://` URLs, with credentials from the environment or `storage_options`.
 
@@ -164,13 +159,13 @@ For worked examples of every method, see **[API_USAGE.md](https://datatreehouse.
 
 | Method | What it does |
 |---|---|
-| [`m.query(sparql)`](https://datatreehouse.github.io/fastrdf/usage.html#8-querying) | Runs SPARQL 1.1 `SELECT` (returns a DataFrame), `CONSTRUCT` and `DESCRIBE` (a list of DataFrames of triples) or `ASK` (a bool). Options include `bindings=` for parameterised queries, `return_format="json"` or `"turtle"`, `graph=` and `include_graphs=`, and `endpoint=` to send the query to a remote SPARQL endpoint. |
+| [`m.query(sparql)`](https://datatreehouse.github.io/fastrdf/usage.html#8-querying) | Runs SPARQL 1.1 `SELECT` (a DataFrame), `CONSTRUCT` and `DESCRIBE` (DataFrames of triples) or `ASK` (a bool), with `bindings=`, `return_format=`, `graph=` and `timeout=`. |
 | [`m.insert(construct)`](https://datatreehouse.github.io/fastrdf/usage.html#insert) | Runs a `CONSTRUCT` and adds the resulting triples, returning only the new ones. Use `query` first to inspect the triples, then `insert` the same string to commit them. |
 | [`m.update(sparql_update)`](https://datatreehouse.github.io/fastrdf/usage.html#update) | Runs SPARQL 1.1 Update (`INSERT`/`DELETE … WHERE`, `CLEAR`, `DROP`, `LOAD`, …). |
 | [`m.query_external(sparql, endpoint)`](https://datatreehouse.github.io/fastrdf/usage.html#other-endpoints-endpoint-and-query_external) | Queries another SPARQL endpoint and returns a DataFrame. |
 | [`m.set_federation(allowed_endpoints=[...])`](https://datatreehouse.github.io/fastrdf/usage.html#federation-service-and-load) | Enables SPARQL 1.1 Federated Query (`SERVICE`) and `LOAD` for the listed endpoints, using bind joins so remote endpoints only return matching rows. |
 | [`m.add_udf(iri, func, output_type)`](https://datatreehouse.github.io/fastrdf/usage.html#add_udf-and-list_udfs), [`m.list_udfs()`](https://datatreehouse.github.io/fastrdf/usage.html#add_udf-and-list_udfs) | Register a Polars function that SPARQL can call, and list the registered ones. |
-| [`m.set_query_cache(...)`](https://datatreehouse.github.io/fastrdf/usage.html#the-query-cache), [`get_query_cache()`](https://datatreehouse.github.io/fastrdf/usage.html#the-query-cache), [`query_cache_stats()`](https://datatreehouse.github.io/fastrdf/usage.html#the-query-cache), [`clear_query_cache()`](https://datatreehouse.github.io/fastrdf/usage.html#the-query-cache) | Cache query results, invalidating each one only when a write touches the graphs and predicates the query reads. |
+| [`m.set_query_cache(...)`](https://datatreehouse.github.io/fastrdf/usage.html#the-query-cache), [`m.query_cache`](https://datatreehouse.github.io/fastrdf/usage.html#the-query-cache) | Cache query results until a write changes what they read. |
 
 Beyond standard SPARQL 1.1, fastrdf supports:
 - length-constrained paths ([`ex:p{2,4}`](https://datatreehouse.github.io/fastrdf/usage.html#bounded-paths-nm));
@@ -185,11 +180,10 @@ Ctrl-C stops a running query, and syntax errors show the offending source with a
 
 | Method | What it does |
 |---|---|
-| [`m.infer_rdfs()`](https://datatreehouse.github.io/fastrdf/usage.html#infer_rdfs) | Applies RDFS entailment (subclass, subproperty, domain and range) and puts the inferred triples in the transient graph. |
-| [`m.infer(rules)`](https://datatreehouse.github.io/fastrdf/usage.html#datalog-infer) | Runs Datalog rules to a fixpoint. |
-| [`m.infer(profile=...)`](https://datatreehouse.github.io/fastrdf/usage.html#reasoning-profiles-inferprofile) | Materializes a built-in reasoning profile with the Datalog engine: `"owl-rl"` (OWL 2 RL), `"rdfs-plus"` or `"rdfs"` (all RDFS entailment rules). Puts the inferred triples in the transient graph and returns a `ReasoningResult` with the count and the consistency violations. |
-| [`m.infer(shape_graph=...)`](https://datatreehouse.github.io/fastrdf/usage.html#shacl-rules-infershape_graph) | Runs the SHACL rules of a shape graph without validating, and puts the inferred triples in the transient graph or in `target_graph`. |
-| [`m.validate(shape_graph=...)`](https://datatreehouse.github.io/fastrdf/usage.html#shacl-validate) | Validates the graph with SHACL Core and SHACL-SPARQL, evaluating shapes in parallel, and runs SHACL rules (`sh:rule`). Returns a `ValidationReport` with `.conforms`, `.results()` and `.details()` as DataFrames, and can also write the report as RDF. |
+| [`m.infer(rules)`](https://datatreehouse.github.io/fastrdf/usage.html#datalog-infer) | Runs Datalog rules to a fixpoint, adding the triples to the graph or to `target_graph`. |
+| [`m.infer(profile=...)`](https://datatreehouse.github.io/fastrdf/usage.html#reasoning-profiles-inferprofile) | Materializes `"owl-rl"` (OWL 2 RL), `"rdfs-plus"` or `"rdfs"` in the transient graph or `target_graph`, and checks consistency. |
+| [`m.infer(shapes_graph=...)`](https://datatreehouse.github.io/fastrdf/usage.html#shacl-rules-infershapes_graph) | Runs the SHACL rules of a shapes graph without validating, into the transient graph or `target_graph`. |
+| [`m.validate(shapes_graph=...)`](https://datatreehouse.github.io/fastrdf/usage.html#shacl-validate) | Validates with SHACL Core, SHACL-SPARQL and SHACL 1.2, after running its rules. Returns a `ValidationReport` with `.conforms` and `.results()`. |
 
 ### Virtualize time series
 
@@ -203,7 +197,7 @@ Leave large time series in the databases that hold them, and query them in SPARQ
 | [`m.map_osipi(url, ...)`](https://datatreehouse.github.io/fastrdf/usage.html#industrial-sources-map_cdf-map_osipi-map_pi_points-map_insights_hub-and-fastrdfip21), [`m.map_pi_points(url, ...)`](https://datatreehouse.github.io/fastrdf/usage.html#industrial-sources-map_cdf-map_osipi-map_pi_points-map_insights_hub-and-fastrdfip21) | Read an OSIsoft/AVEVA PI Asset Framework model or the PI Points of a PI Data Archive, and virtualize their recorded values. |
 | [`m.map_insights_hub(host, tenant, ...)`](https://datatreehouse.github.io/fastrdf/usage.html#industrial-sources-map_cdf-map_osipi-map_pi_points-map_insights_hub-and-fastrdfip21) | Reads a Siemens Insights Hub asset model and virtualizes its time series. |
 | [`fastrdf.ip21.map_ip21(m, url, data_source)`](https://datatreehouse.github.io/fastrdf/usage.html#industrial-sources-map_cdf-map_osipi-map_pi_points-map_insights_hub-and-fastrdfip21) | Adds the tags of an AspenTech InfoPlus.21 historian and virtualizes their values. |
-| [`fastrdf.config`](https://datatreehouse.github.io/fastrdf/usage.html#fastrdfconfig) | Stores a model's virtualizations, indexes, query cache settings and saved questions as triples in its own config graph, and applies them with `apply_config(m)`. Secrets are read from environment variables. |
+| [`fastrdf.config`](https://datatreehouse.github.io/fastrdf/usage.html#fastrdfconfig) | Stores a model's virtualizations, indexes, prefixes and saved questions in its config graph, and applies them with `apply_config(m)`. Secrets come from environment variables. |
 
 ### Serve and explore
 
@@ -217,13 +211,14 @@ Leave large time series in the databases that hold them, and query them in SPARQ
 
 | Method | What it does |
 |---|---|
-| [`Model(storage=..., storage_folder=...)`](https://datatreehouse.github.io/fastrdf/usage.html#storage-modes) | Chooses `"memory"` (the default) or, with, `"hybrid"` (dictionaries on disk) or `"disk"` (triple tables on disk as Parquet too) for graphs larger than RAM. |
+| [`Model(storage=..., storage_folder=...)`](https://datatreehouse.github.io/fastrdf/usage.html#storage-modes) | `"memory"` (the default), `"hybrid"` (IRIs and literals on disk) or `"disk"` (everything on disk, for graphs larger than memory). |
 | [`m.size(graph)`](https://datatreehouse.github.io/fastrdf/usage.html#introspection) | Count the triples of a graph. |
 | [`m.add_graph(other, ...)`](https://datatreehouse.github.io/fastrdf/usage.html#copying-detaching-and-emptying-graphs), [`fastrdf.add_triples(...)`](https://datatreehouse.github.io/fastrdf/usage.html#copying-triples-between-models-add_triples) | Copy a graph from another model into this one. |
-| [`m.detach_graph(graph)`](https://datatreehouse.github.io/fastrdf/usage.html#copying-detaching-and-emptying-graphs), [`m.truncate_graph(graph)`](https://datatreehouse.github.io/fastrdf/usage.html#copying-detaching-and-emptying-graphs) | Split a named graph off into its own model, or empty it. |
+| [`m.detach_graph(graph)`](https://datatreehouse.github.io/fastrdf/usage.html#copying-detaching-and-emptying-graphs), [`m.drop_graphs(*graphs)`](https://datatreehouse.github.io/fastrdf/usage.html#copying-detaching-and-emptying-graphs) | Split a graph off into its own model, or remove graphs. |
 | [`m.isomorphic(other, ...)`](https://datatreehouse.github.io/fastrdf/usage.html#comparing-graphs-isomorphic-and-blank_node_mapping), [`m.blank_node_mapping(other, ...)`](https://datatreehouse.github.io/fastrdf/usage.html#comparing-graphs-isomorphic-and-blank_node_mapping) | Tell whether two graphs or datasets are the same up to blank node labels, and get the renaming of blank nodes that shows it. |
 | [`m.create_index(IndexingOptions(...))`](https://datatreehouse.github.io/fastrdf/usage.html#indexes-and-compaction), [`m.compact()`](https://datatreehouse.github.io/fastrdf/usage.html#indexes-and-compaction) | Build object, full-text and geo indexes, and merge stored segments. |
 | [`fastrdf.set_memory_limit(...)`](https://datatreehouse.github.io/fastrdf/usage.html#memory-limit), [`memory_usage()`](https://datatreehouse.github.io/fastrdf/usage.html#memory-limit), [`memory_limit()`](https://datatreehouse.github.io/fastrdf/usage.html#memory-limit) | Bound the memory queries may use (80% of system memory by default). Over the limit, joins, sorts and aggregations spill to disk. |
+| [`m.memory_report()`](https://datatreehouse.github.io/fastrdf/usage.html#introspection), [`m.release_caches()`](https://datatreehouse.github.io/fastrdf/usage.html#introspection) | What the model holds in memory, and freeing its caches. |
 
 A `Model` can be shared between threads: queries and writes to file run concurrently, while changes take an exclusive lock.
 
